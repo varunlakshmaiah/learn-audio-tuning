@@ -19,33 +19,46 @@ Your EQ can be imported and exported as Equalizer APO text, or exported as XML f
 
 ## Get started
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
+1. Download `index.html` from the latest GitHub release, or build it yourself (see below).
+2. Open it in a modern browser. It is one self-contained file and works offline, straight from disk.
 3. Put on headphones, start at a low volume, and tap a zone on the sound map.
 
-There is nothing to install. To host it yourself, serve `index.html` from any static host, such as GitHub Pages.
+## Develop
+
+You need Node 20 or newer.
+
+```
+npm install
+npm run dev      # live-reloading dev server
+npm test         # filter maths, import and export formats, saved progress, single-file build
+npm run lint
+npm run smoke    # builds, then clicks through every screen in a local Chromium browser
+npm run build    # writes dist/index.html, one self-contained file
+npm run deploy   # builds and deploys to Cloudflare Workers (static assets)
+```
+
+`npm run smoke` uses Brave at its default macOS path. Set `CHROME` to another Chromium browser's executable to use that instead.
 
 ## Project structure
 
 | Path | Purpose |
 |---|---|
-| `index.html` | The built app, in one file. Do not edit it by hand |
-| `src/head.html` | Page layout and styles |
-| `src/engine.js` | Filter maths, audio engine, practice song and analysis |
-| `src/lessons.js` | Lessons, repair jobs, symptoms and glossary |
-| `src/app.js` | Screens, EQ editor, games, coach, import and export |
-| `src/example-car.json` | Made-up car response used for practice |
-| `build.py` | Joins `src/` into `index.html` |
+| `index.html` | Page markup and the Vite entry |
+| `src/main.js` | Starts the app: loads every screen and routes to the current page |
+| `src/audio/` | Filter maths, audio engine, practice song and song analysis |
+| `src/content/` | Lessons, repair jobs, symptoms, glossary and the example car |
+| `src/ui/` | Shared pieces: EQ graph and editor, sound map, player bar, controls |
+| `src/views/` | One file per section: learn, ear, fix, studio, toolbox |
+| `src/io/formats.js` | Equalizer APO text, FiiO XML and REW import |
+| `src/styles/` | Styles and the bundled Archivo font |
+| `tests/` | `node --test` suites; `tests/fixtures/golden.json` holds the v1 reference numbers |
+| `wrangler.jsonc` | Cloudflare Workers config |
 
-It uses plain JavaScript and the Web Audio API, with no dependencies. After changing anything in `src/`, rebuild with Python 3:
-
-```
-python3 build.py
-```
+It uses plain JavaScript and the Web Audio API, with no runtime dependencies. Vite, Wrangler and the test tools are development-only.
 
 ## Contributing
 
-Issues and pull requests are welcome. Clearer lesson wording, new repair jobs and browser fixes are especially useful. Edit the files in `src/`, run the build, and commit the rebuilt `index.html` with your change.
+Issues and pull requests are welcome. Clearer lesson wording, new repair jobs and browser fixes are especially useful. Run `npm test` and `npm run lint` before opening a pull request.
 
 ## Limits
 
@@ -53,7 +66,6 @@ Issues and pull requests are welcome. Clearer lesson wording, new repair jobs an
 - The "typical mix" used in song analysis is an approximation, and loudness readings are estimates.
 - The FiiO XML layout is not officially documented. It was tried on a Snowsky Retro Nano. Check the values in FiiO Control after loading, and before listening.
 - Progress is stored in one browser. Clearing its site data removes it.
-- The page loads the Archivo font from Google Fonts. Offline, it falls back to a system font.
 
 ## Hearing safety
 

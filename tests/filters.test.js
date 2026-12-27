@@ -27,10 +27,18 @@ test('zoneOf and hz match v1', () => {
 });
 
 test('analyse matches v1 on a synthetic stereo sine', () => {
-  const n = 96000, sr = 48000;
-  const ch = a => Float32Array.from({ length: n }, (_, i) => a * Math.sin(2 * Math.PI * 1000 * i / sr));
-  const L = ch(0.5), R = ch(0.25);
-  const out = analyse({ numberOfChannels: 2, sampleRate: sr, length: n, duration: n / sr, getChannelData: i => (i ? R : L) });
+  const n = 96000,
+    sr = 48000;
+  const ch = (a) => Float32Array.from({ length: n }, (_, i) => a * Math.sin((2 * Math.PI * 1000 * i) / sr));
+  const L = ch(0.5),
+    R = ch(0.25);
+  const out = analyse({
+    numberOfChannels: 2,
+    sampleRate: sr,
+    length: n,
+    duration: n / sr,
+    getChannelData: (i) => (i ? R : L),
+  });
   const cmp = (a, b, path) => {
     if (typeof b === 'number') near(a, b, 1e-6, path);
     else if (b && typeof b === 'object') for (const k of Object.keys(b)) cmp(a?.[k], b[k], `${path}.${k}`);

@@ -1,3 +1,4 @@
+import { formatApo, formatFiioXml, parseApo, parseRew } from '../io/formats.js';
 import exampleCar from '../content/example-car.json';
 import { POP, analyse } from '../audio/analysis.js';
 import { A, ensure } from '../audio/engine.js';
@@ -480,12 +481,8 @@ $('mfile').onchange = async (e) => {
   const f = e.target.files[0];
   e.target.value = '';
   if (!f) return;
-  const p = [];
-  for (const l of (await f.text()).split(/\r?\n/)) {
-    const m = /^\s*(\d[\d.]*)[\s,;]+(-?[\d.]+)/.exec(l);
-    if (m && +m[1] >= 15 && +m[1] <= 22000 && isFinite(+m[2])) p.push([+m[1], +m[2]]);
-  }
-  if (p.length < 20) {
+  const p = parseRew(await f.text());
+  if (!p.length) {
     $('mname').textContent =
       'I could not find frequency and dB columns. In REW use File, Export, Export measurement as text.';
     return;
@@ -525,38 +522,12 @@ $('mexample').onclick = () => {
 /* import and export */
 export const live = () => sed.b.filter((b) => b.on !== false),
   pre = () => autopre(live()) - 0.049;
-export const apo = () =>
-  `Preamp: ${pstr()} dB\n` +
-  live()
-    .map(
-      (b, i) =>
-        `Filter ${i + 1}: ON ${{ PK: 'PK', LS: 'LSC', HS: 'HSC', HP: 'HPQ', LP: 'LPQ' }[b.t]} Fc ${b.f} Hz${b.t === 'HP' || b.t === 'LP' ? '' : ` Gain ${b.g.toFixed(1)} dB`} Q ${(b.t === 'LS' || b.t === 'HS' ? 0.71 : b.q).toFixed(2)}`,
-    )
-    .join('\n') +
-  '\n';
+export const apo = () => formatApo(live(), pstr());
 export const pstr = () => (autopre(live()) > -0.05 ? '0.0' : pre().toFixed(1));
 export function text() {
   $('apo').value = apo();
 }
-export function xml() {
-  const b = live();
-  if (b.length > 9) throw Error('The XML holds 9 filters. Remove one first.');
-  if (b.some((x) => x.t === 'HP' || x.t === 'LP'))
-    throw Error('Replace pass filters with a shelf first. Their FiiO code is not confirmed.');
-  if (b.some((x) => Math.abs(x.g) > 12)) throw Error('FiiO allows 12 dB at most per filter.');
-  const c = [...b];
-  while (c.length < 10) c.push(pk(c.length === 9 ? 16000 : 1000, 0, 1));
-  return (
-    `<?xml version="1.0" encoding="UTF-8"?>\n<FiiO_DSP model="RETRO NANO" version="0.0.1">\n  <module name="EQ">\n    <eqGroup>\n      <param name="masterGain">${pstr()}</param>\n      <eqList>\n` +
-    c
-      .map(
-        (x, i) =>
-          `        <eq index="${i}">\n          <param name="type">${{ PK: 0, LS: 1, HS: 2 }[x.t]}</param>\n          <param name="freq">${x.f}</param>\n          <param name="gain">${x.g.toFixed(1)}</param>\n          <param name="q">${(x.t === 'PK' ? x.q : 0.7).toFixed(2)}</param>\n        </eq>\n`,
-      )
-      .join('') +
-    `      </eqList>\n    </eqGroup>\n  </module>\n  <styleName>My tuning</styleName>\n  <description>Made with Learn audio tuning</description>\n</FiiO_DSP>\n`
-  );
-}
+export const xml = () => formatFiioXml(live(), pstr());
 export const io = async (f) => {
   try {
     $('iomsg').textContent = (await f()) || '';
@@ -566,21 +537,7 @@ export const io = async (f) => {
 };
 $('apoload').onclick = () =>
   io(() => {
-    const b = [];
-    for (const m of $('apo').value.matchAll(
-      /ON\s+(PK|PEQ|LSC?|LSQ|HSC?|HSQ|HPQ?|LPQ?)\s+Fc\s+([\d.]+)\s*Hz(?:\s+Gain\s+([-+\d.]+)\s*dB)?(?:\s+Q\s+([\d.]+))?/gi,
-    )) {
-      const k = m[1].toUpperCase(),
-        t = k[0] === 'P' ? 'PK' : k.slice(0, 2);
-      b.push({
-        t,
-        f: clamp(+m[2], 20, 20000),
-        g: clamp(+(m[3] || 0), -18, 18),
-        q: clamp(+(m[4] || 0.71), 0.3, 8),
-      });
-    }
-    if (!b.length)
-      throw Error('No filters found. Each line should look like: Filter 1: ON PK Fc 100 Hz Gain -3.0 dB Q 1.00');
+    const b = parseApo($('apo').value);
     sed.load(b);
     return `${Math.min(10, b.length)} filters loaded.`;
   });

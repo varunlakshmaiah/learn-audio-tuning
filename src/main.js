@@ -1,4 +1,5 @@
 // Entry point: loads every screen, wires progress refreshes, then routes to the current hash.
+import './styles/font.css';
 import './styles/app.css';
 import './ui/player.js';
 import './views/fix.js';
