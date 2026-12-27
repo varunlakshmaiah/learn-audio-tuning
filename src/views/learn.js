@@ -150,8 +150,8 @@ export function openLesson(i) {
     'Fix it': ['#fix', 'Put it to work in a repair job'],
   };
   [$('lpractice').href, $('lpractice').textContent] = PRACTICE[l.s] || PRACTICE['Hear it'];
+  lessonStep('read');
   $('lquiz').replaceChildren(
-    el('h2', { textContent: 'Check yourself' }),
     ...l.q.map(([q, o, a, w]) => {
       const fb = el('p', { role: 'status' }),
         bs = o.map((t, k) =>
@@ -246,3 +246,20 @@ addEventListener('keydown', (e) => {
     opts[n - 1].focus();
   }
 });
+
+// a lesson is three steps shown one at a time: Read, Try it, Check yourself
+function lessonStep(step) {
+  for (const k of ['read', 'try', 'check']) {
+    $('ls-' + k).hidden = k !== step;
+    $('lt-' + k).setAttribute('aria-selected', k === step);
+    $('lt-' + k).className = k === step ? 'on' : '';
+  }
+}
+document.querySelectorAll('.lsteps button').forEach((b) => (b.onclick = () => lessonStep(b.dataset.step)));
+document.querySelectorAll('#lesson [data-go]').forEach(
+  (b) =>
+    (b.onclick = () => {
+      lessonStep(b.dataset.go);
+      $('ltitle').scrollIntoView({ block: 'start' });
+    }),
+);

@@ -708,3 +708,90 @@ nav.crumbs {
 .learn2 .paper-zone.alt {
   fill: transparent;
 }
+
+/* ---- simplified Lesson: Read, Try it, Check yourself, one at a time ---- */
+.lesson {
+  max-width: 820px;
+}
+.lsteps {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--rule-strong);
+  flex-wrap: wrap;
+}
+.lsteps button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.lsteps button.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  background: none;
+}
+.lstep {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lstep[hidden] {
+  display: none;
+}
+.lstep > p {
+  margin: 0;
+}
+.deeper {
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.deeper summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+}
+.deeper summary::-webkit-details-marker {
+  display: none;
+}
+.deeper summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(-45deg);
+}
+.deeper[open] summary::before {
+  transform: rotate(45deg);
+}
+.deeper .tech {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) 1fr;
+  gap: 10px 20px;
+  margin: 0 0 16px;
+}
+.deeper .tech dt {
+  margin: 0;
+  font-weight: 700;
+}
+.deeper .tech dd {
+  margin: 0;
+}
+.lstep .lesson-demo {
+  position: static;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.lstep .quiz {
+  border: 0;
+  padding: 0;
+}

@@ -57,15 +57,25 @@
    <div class="ldots" id="ldots" aria-hidden="true"></div>
   </div>
   <h1 id="ltitle"></h1>
-  <div class="lesson-cols">
-   <article class="lesson-main">
-    <div id="lidea"></div>
-    <section class="lesson-tech"><h2>Must-know technical part</h2><dl class="tech" id="ltech"></dl></section>
-    <section class="quiz" id="lquiz"></section>
-    <div class="lesson-nav"><button id="lprev"></button><a class="link" id="lpractice" href="#ear"></a><button id="lnext" class="pri"></button></div>
-   </article>
-   <aside class="demo lesson-demo" aria-label="Try it now"><h2>Try it now</h2><div id="ldemo"></div><p class="safe-note">Boosts above +6 dB get loud fast. Keep your volume low.</p></aside>
+  <div class="lsteps" role="tablist" aria-label="Lesson steps">
+   <button role="tab" id="lt-read" data-step="read">1 Read</button>
+   <button role="tab" id="lt-try" data-step="try">2 Try it</button>
+   <button role="tab" id="lt-check" data-step="check">3 Check yourself</button>
   </div>
+  <section class="lstep" id="ls-read" role="tabpanel" aria-labelledby="lt-read">
+   <div id="lidea"></div>
+   <details class="deeper"><summary>Go deeper: the technical part</summary><dl class="tech" id="ltech"></dl></details>
+   <p><button class="pri" data-go="try">Next: try it</button></p>
+  </section>
+  <section class="lstep" id="ls-try" role="tabpanel" aria-labelledby="lt-try" hidden>
+   <div class="demo lesson-demo"><div id="ldemo"></div></div>
+   <p class="safe-note">Boosts above +6 dB get loud fast. Keep your volume low.</p>
+   <p><button data-go="check">Next: check yourself</button></p>
+  </section>
+  <section class="lstep" id="ls-check" role="tabpanel" aria-labelledby="lt-check" hidden>
+   <section class="quiz" id="lquiz"></section>
+   <div class="lesson-nav"><button id="lprev"></button><a class="link" id="lpractice" href="#ear"></a><button id="lnext" class="pri"></button></div>
+  </section>
  </div></div>
 </section>
 <section class="view" id="v-ear"><div class="band"><div class="in">
