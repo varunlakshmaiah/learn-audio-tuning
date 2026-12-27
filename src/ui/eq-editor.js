@@ -173,10 +173,13 @@ export function Ed(root, o) {
     hold = 0;
     e.show();
   };
+  const chipText = (b, i) => `${i + 1} · ${hz(b.f)} · ${isPass(b) ? TN[b.t] : sgn(b.g)}`;
   const fin = (fast) => {
     e.sum = curve(e.b);
     o.change?.(e);
     e.paint(fast);
+    // keep the selected chip in step while dragging or nudging
+    if (fast && e.b[e.i] && chips.children[e.i]) chips.children[e.i].textContent = chipText(e.b[e.i], e.i);
   };
   e.paint = (fast) => {
     e.sum = curve(e.b);
@@ -217,11 +220,7 @@ export function Ed(root, o) {
     const b = e.b[e.i];
     chips.replaceChildren(
       ...e.b.map((b, i) => {
-        const x = btn(
-          `${i + 1} · ${hz(b.f)} · ${isPass(b) ? TN[b.t] : sgn(b.g)}`,
-          () => select(i),
-          i === e.i ? 'on' : '',
-        );
+        const x = btn(chipText(b, i), () => select(i), i === e.i ? 'on' : '');
         x.setAttribute('aria-pressed', i === e.i);
         return x;
       }),
