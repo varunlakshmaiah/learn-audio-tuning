@@ -298,3 +298,15 @@ body {
     padding-bottom: 64px;
   }
 }
+@media (max-width: 1000px) {
+  .bar .lbl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .bar .psrc select {
+    max-width: 170px;
+  }
+}
