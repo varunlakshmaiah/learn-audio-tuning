@@ -11,6 +11,7 @@ import './styles/learn.css';
 import './styles/ear.css';
 import './styles/repair.css';
 import './styles/studio.css';
+import './styles/toolbox.css';
 import './ui/player.js';
 import './views/fix.js';
 import './views/studio.js';

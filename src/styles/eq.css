@@ -167,3 +167,10 @@ svg .eq-label {
   border-color: var(--ink);
   background: var(--paper);
 }
+/* the v1 ".sl input" rule spans range inputs across the row; the readout stays beside its label */
+.sl input.slv {
+  grid-column: auto;
+  justify-self: end;
+  height: auto;
+  width: 7.5em;
+}

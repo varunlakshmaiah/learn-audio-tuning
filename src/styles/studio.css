@@ -88,4 +88,6 @@
   }
 }
 
-input[type='checkbox'] { accent-color: var(--ink); }
+input[type='checkbox'] {
+  accent-color: var(--ink);
+}

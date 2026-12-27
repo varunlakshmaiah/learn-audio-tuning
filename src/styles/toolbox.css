@@ -1,0 +1,79 @@
+/* Toolbox v3: filters, problem cards on the axis, readable calculator results. */
+.symf {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.symf button {
+  min-height: 40px;
+  border-radius: 20px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.symf button.on {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+#sym {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 6px 32px;
+}
+.sym-card {
+  border-top: 2px solid var(--ink);
+  padding: 14px 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sym-card > span {
+  color: var(--ink-soft);
+}
+.sym-card .axis {
+  position: relative;
+  height: 10px;
+  background: var(--paper-2);
+  border-radius: 2px;
+}
+.sym-card .axis i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--ink);
+  border-radius: 2px;
+}
+.sym-card .axis.none {
+  background: none;
+  border: 1px dashed var(--rule-strong);
+}
+.sym-card button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+.sym-card a {
+  font-weight: 600;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.calc-out {
+  font: 720 22px/1.3 var(--display);
+  font-stretch: 108%;
+  min-height: 3.2em;
+  margin-top: 8px;
+}
+#find {
+  max-width: 520px;
+}
+/* the v1 ".sym div" divider rule must not reach the card's own parts */
+#sym .sym-card div {
+  border-top: 0;
+  padding: 0;
+}
+#sym .sym-card .axis {
+  height: 10px;
+}
