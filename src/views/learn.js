@@ -98,14 +98,14 @@ export function home() {
       { href: '#ear', className: 'practice-card' },
       el('b', { textContent: 'Train your ear' }),
       el('span', { textContent: t[1] ? `${t[0]} of ${t[1]} answers right so far` : 'Ten minutes a day works best' }),
-      el('strong', { textContent: 'Start a round →' }),
+      el('strong', { textContent: 'Start a round' }),
     ),
     el(
       'a',
       { href: '#fix', className: 'practice-card' },
       el('b', { textContent: 'Repair jobs' }),
       el('span', { textContent: `${j} of ${JOBS.length} passed` }),
-      el('strong', { textContent: 'See the jobs →' }),
+      el('strong', { textContent: 'See the jobs' }),
     ),
   );
 }
@@ -164,8 +164,8 @@ export function openLesson(i) {
     }),
   );
   $('lprev').disabled = !i;
-  $('lprev').textContent = i ? `← ${LS[i - 1].n}` : '← Previous';
-  $('lnext').textContent = i < LS.length - 1 ? `Next: ${LS[i + 1].n} →` : 'Go to repair jobs →';
+  $('lprev').textContent = i ? `Previous: ${LS[i - 1].n}` : 'Previous';
+  $('lnext').textContent = i < LS.length - 1 ? `Next: ${LS[i + 1].n}` : 'Go to repair jobs';
   scrollTo(0, 0);
 }
 $('lback').onclick = () => go('learn');
@@ -195,7 +195,7 @@ export const abBtn = (a, b, fa, fb) => {
       const on = k === side,
         playing = on && !!A.src;
       x.setAttribute('aria-pressed', on);
-      x.className = on ? 'on' : '';
+      x.className = playing ? 'on' : on ? 'sel' : '';
       x.replaceChildren(icon(playing ? 'pause' : 'play'), ` ${k ? b : a} `, el('kbd', { textContent: k ? 'B' : 'A' }));
     });
     status.textContent = A.src
@@ -211,14 +211,19 @@ export const abBtn = (a, b, fa, fb) => {
     }
     side = k;
     (k ? fb : fa)();
-    if (!A.buf.song) status.textContent = 'Preparing the practice song\u2026';
     A.play();
     paint();
+    if (!A.buf.song) status.textContent = 'Preparing the practice song\u2026';
   }
   document.addEventListener('playstate', paint);
   group.append(...sides);
   r.append(group, status);
   r.choose = choose;
+  r.set = (k) => {
+    side = k;
+    paint();
+  };
+  Object.defineProperty(r, 'side', { get: () => side });
   paint();
   return r;
 };
@@ -228,7 +233,8 @@ $('levelslot').replaceChildren(levelCard());
 
 // number keys answer the lesson question while a lesson is open
 addEventListener('keydown', (e) => {
-  if (cur < 0 || $('lesson').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (cur < 0 || $('lesson').hidden || !$('v-learn').classList.contains('show') || e.altKey || e.ctrlKey || e.metaKey)
+    return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   const n = +e.key;
   const opts = $('lquiz').querySelectorAll('button');

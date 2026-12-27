@@ -246,3 +246,34 @@ svg .err-label {
     font-size: 28px;
   }
 }
+/* review fix: short head-unit screens keep the graph and Compare in the first screen */
+@media (min-width: 761px) and (max-height: 620px) {
+  .job-rail h1,
+  .job-brief,
+  .steps {
+    display: none;
+  }
+  #jt {
+    font-size: 24px;
+  }
+  .job-main {
+    gap: 10px;
+  }
+  .repair {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px), (min-width: 761px) and (max-height: 620px) {
+  .job {
+    white-space: nowrap;
+  }
+}
+#jobs > div {
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 760px), (min-width: 761px) and (max-height: 620px) {
+  #jobs > div {
+    flex: none;
+  }
+}

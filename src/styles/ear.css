@@ -266,3 +266,53 @@ kbd {
     display: none;
   }
 }
+
+/* review fixes: only the playing side is marked, with an ink underline; nothing is filled */
+.cmp button.on {
+  background: var(--ink-hover);
+  color: var(--ink);
+  box-shadow: inset 0 -4px 0 var(--ink);
+}
+.cmp button.on kbd {
+  color: var(--ink-soft);
+  border-color: var(--rule-strong);
+  background: var(--paper);
+}
+.cmp button.sel {
+  box-shadow: inset 0 -2px 0 var(--rule-strong);
+}
+/* the quiet-level check comes before the game on phones and short screens */
+@media (max-width: 760px), (min-width: 761px) and (max-height: 620px) {
+  .ear-side {
+    display: flex;
+    order: -1;
+    flex-basis: 100%;
+  }
+  .ear-side .keys-card {
+    display: none;
+  }
+  .ear-side .level-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+  .ear-side .level-card h2 {
+    font-size: 15px;
+    flex: 1 1 140px;
+  }
+  .ear-side .level-card p {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-height: 620px) {
+  .ans button {
+    min-height: 48px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .ans small {
+    display: none;
+  }
+}

@@ -164,6 +164,7 @@ export function sui() {
   $('songbox').hidden = S.mode !== 'song';
   $('measbox').hidden = S.mode !== 'meas';
   $('mname').textContent = S.mn;
+  if ($('sab').firstChild && $('sab').firstChild.side !== +S.on) $('sab').firstChild.set(+S.on);
   if (!$('sab').firstChild)
     $('sab').append(
       abBtn(

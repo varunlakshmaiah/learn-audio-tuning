@@ -111,15 +111,12 @@ export function ask() {
   G.replaceChildren();
   const L = lvl(),
     fb = el('div', { className: 'fb', role: 'status' }),
-    head = (t) =>
-      G.append(
-        el('p', { className: 'q-meta', textContent: `${MODES[E.mode]} · Level ${L} of 6` }),
-        el('h2', { className: 'q-text', textContent: t }),
-      ),
+    head = (t) => G.append(el('h2', { className: 'q-text', textContent: t })),
     next = () => {
       const b = btn('Next question ', ask, 'pri');
       b.append(el('kbd', { textContent: 'Enter' }));
       E.next = b;
+      queueMicrotask(() => b.isConnected && b.focus({ preventScroll: true })); // Enter goes on, even after a mouse answer
       return b;
     };
   E.ab = null;
@@ -324,6 +321,7 @@ const DESC = {
   match: 'Match a hidden EQ by ear',
 };
 function paintModes() {
+  const had = [...$('modes').children].indexOf(document.activeElement);
   $('modes').replaceChildren(
     ...Object.entries(MODES).map(([k, name]) => {
       const b = el(
@@ -346,6 +344,7 @@ function paintModes() {
       return b;
     }),
   );
+  if (had >= 0) $('modes').children[had].focus();
 }
 enter.ear = () => {
   paintModes();

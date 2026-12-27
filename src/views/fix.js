@@ -39,7 +39,6 @@ export function job(k) {
   J.ed = Ed($('jed'), {
     bands: [],
     lines: (e) => [
-      ...(J.see ? [{ y: FLAT, c: 'var(--target)', dash: '7 5', w: 2, n: 'Target: flat' }] : []),
       ...(J.see
         ? [
             { y: fy, c: 'var(--ink-soft)', dash: '6 5', w: 1.8, n: 'Broken system' },
@@ -52,6 +51,7 @@ export function job(k) {
           ]
         : []),
       { y: e.sum, c: 'var(--hot)', tc: 'var(--hott)', w: 2, n: 'Your EQ' },
+      ...(J.see ? [{ y: FLAT, c: 'var(--target)', dash: '7 5', w: 2, n: 'Target: flat' }] : []),
     ],
     marks: (g) => {
       if (!J.err) return;
@@ -67,6 +67,7 @@ export function job(k) {
       );
     },
     change: (e) => {
+      J.err = null; // the last check described a different curve
       if (J.fresh && e.b.length) {
         J.fresh = false;
         $('jfb').textContent = '';
@@ -79,20 +80,22 @@ export function job(k) {
 }
 const FLAT = FR.map(() => 0);
 function paintJobs() {
+  const had = [...$('jobs').children].findIndex((d) => d.contains(document.activeElement));
   $('jobs').replaceChildren(
     ...JOBS.map((x, i) => {
       const s = P.job[i],
         b = el(
           'button',
-          { type: 'button', className: 'job' + (i === J.k ? ' on' : ''), role: 'listitem' },
+          { type: 'button', className: 'job' + (i === J.k ? ' on' : '') },
           el('span', { textContent: `${i + 1}. ${x.n}` }),
           el('small', {}, ...(s >= 70 ? [icon('check'), String(s)] : [s ? `best ${s}` : 'new'])),
         );
       if (i === J.k) b.setAttribute('aria-current', 'true');
       b.onclick = () => job(i);
-      return b;
+      return el('div', { role: 'listitem' }, b);
     }),
   );
+  if (had >= 0) $('jobs').children[had]?.firstChild.focus();
 }
 export function jui() {
   if (!$('jab').firstChild || $('jab').dataset.job !== String(J.k)) {
@@ -112,6 +115,8 @@ export function jui() {
       ),
     );
   }
+  const cmp = $('jab').firstChild;
+  if (cmp && cmp.side !== +J.on) cmp.set(+J.on);
   $('jshow').textContent = J.see ? 'Hide measurement' : 'Show measurement';
   const st = {
     listen: J.heardIt ? 'done' : 'cur',
@@ -120,7 +125,11 @@ export function jui() {
   };
   $('jsteps')
     .querySelectorAll('li')
-    .forEach((li) => (li.className = st[li.dataset.s]));
+    .forEach((li) => {
+      li.className = st[li.dataset.s];
+      if (st[li.dataset.s] === 'cur') li.setAttribute('aria-current', 'step');
+      else li.removeAttribute('aria-current');
+    });
   const m = $('jmeter');
   m.firstChild.style.width = `${J.score || 0}%`;
   m.setAttribute('aria-label', J.score == null ? 'No check yet' : `Last check ${J.score} of 100, pass at 70`);

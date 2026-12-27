@@ -85,9 +85,6 @@ export function paintMap() {
     q = Z[k];
   $('mapgo').textContent =
     solo < 0 ? `or tap a zone to hear it alone, such as ${q.n.toLowerCase()}` : 'Back to the whole song';
-  // the facts card sits over the map, next to the chosen zone
-  const mid = (logX(q.lo, 0, 100) + logX(q.hi, 0, 100)) / 2;
-  $('zinfo').style.left = `clamp(8px, calc(${mid}% - 160px), calc(100% - 328px))`;
   $('mapgo').onclick = () => hearZone(k);
   $('zinfo').replaceChildren(
     el(

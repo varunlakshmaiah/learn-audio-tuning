@@ -5,7 +5,13 @@ export const db = (x) => 10 * Math.log10(Math.max(x, 1e-20));
 export const amp = (d) => 10 ** (d / 20);
 
 export const el = (tag, props = {}, ...kids) => {
-  const e = Object.assign(document.createElement(tag), props);
+  const e = document.createElement(tag);
+  for (const k in props) {
+    // ariaLabel/role as attributes: property reflection only arrived in Chrome 81 and Firefox 119
+    if (k === 'role') e.setAttribute('role', props[k]);
+    else if (k.startsWith('aria')) e.setAttribute('aria-' + k.slice(4).toLowerCase(), props[k]);
+    else e[k] = props[k];
+  }
   e.append(...kids);
   return e;
 };

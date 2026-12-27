@@ -42,6 +42,7 @@ export function tools() {
     hit = (a) => a.join(' ').toLowerCase().includes(q),
     inGroup = GROUPS.find((g) => g[0] === group)[2];
   const s = SYM.filter((x) => inGroup(x[2]) && hit([x[0], x[1], Z[x[2]]?.n || '']));
+  const had = [...$('symf').children].indexOf(document.activeElement);
   $('symf').replaceChildren(
     ...GROUPS.map(([k, label, f]) => {
       const b = el('button', {
@@ -57,6 +58,7 @@ export function tools() {
       return b;
     }),
   );
+  if (had >= 0) $('symf').children[had].focus();
   $('sym').replaceChildren(...s.map(card));
   if (!s.length) $('sym').textContent = 'No match. Try a simpler word, such as bass, voice or sharp.';
   $('gl').replaceChildren(...GL.filter(hit).map(([a, b]) => el('p', {}, el('strong', { textContent: a + '. ' }), b)));
