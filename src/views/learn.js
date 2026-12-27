@@ -73,10 +73,10 @@ export function home() {
       const items = LS.map((l, k) => [l, k]).filter((x) => x[0].s === grp),
         done = items.filter(([, k]) => P.les[k]).length,
         here = items.some(([, k]) => k === nextLesson);
-      return el(
-        'li',
+      const d = el(
+        'details',
         { className: 'route-group' + (done === items.length ? ' done' : here ? ' here' : '') },
-        el('h3', {}, grp, el('small', { textContent: `${done} of ${items.length}` })),
+        el('summary', {}, el('b', { textContent: grp }), el('small', { textContent: `${done} of ${items.length}` })),
         el(
           'ol',
           {},
@@ -90,6 +90,8 @@ export function home() {
           }),
         ),
       );
+      d.open = here || (nextLesson < 0 && grp === 'Fix it');
+      return d;
     }),
   );
   $('practice').replaceChildren(
@@ -229,7 +231,7 @@ export const abBtn = (a, b, fa, fb) => {
 };
 
 // the quiet-level card on the Learn first screen
-$('levelslot').replaceChildren(levelCard());
+$('levelslot').replaceChildren(levelCard({ inline: true }));
 
 // number keys answer the lesson question while a lesson is open
 addEventListener('keydown', (e) => {

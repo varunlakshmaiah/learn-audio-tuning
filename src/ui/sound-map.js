@@ -61,6 +61,7 @@ function paintSheet(sel) {
   svg.querySelector('.sheet-wash').style.display = sel < 0 ? 'none' : '';
 }
 
+const SHORT = ['Sub', 'Bass', 'Mud', 'Body', 'Nasal', 'Pres', 'Sharp', 'Air'];
 export function paintMap() {
   paintSheet(solo);
   const had = [...$('map').children].indexOf(document.activeElement);
@@ -71,6 +72,7 @@ export function paintMap() {
           'button',
           { className: i === solo ? 'sel' : '', ariaLabel: `${z.n}, ${hz(z.lo)} to ${hz(z.hi)}` },
           el('span', { className: 'zn', textContent: z.n }),
+          el('span', { className: 'zs', ariaHidden: 'true', textContent: SHORT[i] }),
           el('span', { className: 'zr', textContent: `${hz(z.lo)}–${hz(z.hi)}` }),
         );
       b.style.left = left + '%';
@@ -86,25 +88,14 @@ export function paintMap() {
   $('mapgo').textContent =
     solo < 0 ? `or tap a zone to hear it alone, such as ${q.n.toLowerCase()}` : 'Back to the whole song';
   $('mapgo').onclick = () => hearZone(k);
-  // no zone chosen: a neutral card, so it never names a zone the sheet doesn't show
-  $('zinfo').classList.toggle('neutral', solo < 0);
+  // the facts strip under the map appears only once a zone is chosen
+  $('zinfo').hidden = solo < 0;
+  if (solo < 0) return $('zinfo').replaceChildren();
+  const stop = el('button', { type: 'button', className: 'link', textContent: 'Back to the whole song' });
+  stop.onclick = () => hearZone(solo);
   $('zinfo').replaceChildren(
-    el(
-      'ul',
-      { className: 'sheet-key', ariaLabel: 'Key' },
-      el('li', {}, el('i', { className: 'k-ink' }), 'A typical song'),
-      ...(solo < 0 ? [] : [el('li', {}, el('i', { className: 'k-pencil' }), 'What you hear')]),
-    ),
-    ...(solo < 0
-      ? [
-          el('p', {
-            textContent:
-              'Tap a zone on the map to hear it alone. What it does, and how too much or too little sounds, appears here.',
-          }),
-        ]
-      : [
-          el('p', {}, el('strong', { textContent: `${q.n}, ${hz(q.lo)} to ${hz(q.hi)}. ` }), q.feel + '. ' + q.is),
-          el('p', { textContent: `Too much: ${q.much} Too little: ${q.little} Tap it again to hear the whole song.` }),
-        ]),
+    el('p', {}, el('strong', { textContent: `${q.n}, ${hz(q.lo)} to ${hz(q.hi)}. ` }), q.feel + '. ' + q.is),
+    el('p', { className: 'mute', textContent: `Too much: ${q.much} Too little: ${q.little}` }),
+    stop,
   );
 }

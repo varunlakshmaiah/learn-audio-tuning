@@ -28,26 +28,28 @@
 
 <main id="main" tabindex="-1">
 <section class="view show" id="v-learn">
- <div class="band" id="hero"><div class="in">
-  <div class="sheet-head">
-   <div class="sheet-intro">
-    <h1>Learn to tune sound</h1>
-    <p>Every sound you hear sits somewhere on the map below, from deep rumble on the left to sparkle on the right. Use headphones if you can, because phone speakers can't play the first two zones.</p>
-    <p class="next-row"><button class="pri" id="next">Start</button> <span class="mute" id="nextwhy"></span></p>
-    <p class="map-go"><button class="link" id="mapgo"></button></p>
-   </div>
-   <div class="sheet-side"><aside class="sheet-card" id="zinfo" aria-live="polite"></aside><div id="levelslot"></div></div>
+ <div class="band" id="hero"><div class="in learn2">
+  <div class="learn-intro">
+   <h1>Learn to tune sound</h1>
+   <p>Every sound sits somewhere on the map below, from deep rumble on the left to sparkle on the right.</p>
+   <p class="next-row"><button class="pri" id="next">Start</button> <span class="mute" id="nextwhy"></span></p>
+   <div id="levelslot"></div>
   </div>
-  <div class="sheet" id="sheet">
-   <div class="sheet-plot">
-    <svg id="sheetsvg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <div class="map" id="map" role="group" aria-label="Map of sound zones. Choose a zone to hear only that part of the song."></div>
+  <div class="map-block">
+   <div class="map-head"><h2>The sound map</h2><span class="mute">Tap a zone to hear only that part of the song. Headphones help: phone speakers can't play the first two.</span></div>
+   <div class="sheet" id="sheet">
+    <div class="sheet-plot">
+     <svg id="sheetsvg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+     <div class="map" id="map" role="group" aria-label="Map of sound zones. Choose a zone to hear only that part of the song."></div>
+    </div>
    </div>
+   <div class="zone-strip" id="zinfo" aria-live="polite"></div>
+   <p class="map-go" hidden><button class="link" id="mapgo"></button></p>
   </div>
  </div></div>
  <div class="band" id="home"><div class="in course">
-  <div class="course-main"><h2>Your course</h2><ol class="route" id="path"></ol></div>
-  <aside class="course-side"><h2>Practice alongside</h2><div id="practice"></div></aside>
+  <h2>Your course</h2><div class="route" id="path"></div>
+  <div id="practice" hidden></div>
  </div></div>
  <div class="band" id="lesson" hidden><div class="in lesson">
   <div class="lesson-top">
@@ -131,12 +133,17 @@
  <div class="band"><div class="in"><h2>Words worth knowing</h2><div class="gl" id="gl"></div></div></div>
 </section>
 </main>
-<div class="bar" role="region" aria-label="Player">
+<div class="bar" role="region" aria-label="Now playing">
  <button id="play">Play</button>
  <div class="pstat"><b id="ptitle">Practice song</b><span id="ptime">Press play</span><span id="msg" role="status"></span></div>
- <label class="psrc"><span class="lbl">Source</span> <select id="src"><option value="song">Practice song</option><option value="pink">Pink noise</option><option value="mine" disabled>My song (load one in Tune my music)</option></select></label>
- <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the song">
- <label class="pvol"><span class="lbl">Volume</span> <input type="range" id="vol" min="0" max="100" value="35"><span id="volwarn" role="status"></span></label>
+ <details class="psettings"><summary>Sound</summary>
+  <div class="psettings-menu">
+   <label class="psrc">Source <select id="src"><option value="song">Practice song</option><option value="pink">Pink noise</option><option value="mine" disabled>My song (load one in Tune my music)</option></select></label>
+   <label class="pseek">Position <input type="range" id="seek" min="0" max="1000" value="0"></label>
+   <label class="pvol">Volume <input type="range" id="vol" min="0" max="100" value="35"></label>
+   <span id="volwarn" role="status"></span>
+  </div>
+ </details>
 </div>
 <script type="module" src="/src/main.js"></script>
 </body>

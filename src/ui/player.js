@@ -57,7 +57,16 @@ setInterval(() => {
     : b
       ? `${mmss(A.now())} / ${mmss(b.duration)}${A.src ? '' : ' · paused'}`
       : 'Press play';
+  showBar();
 }, 250);
+// the now-playing control appears only while something plays (or loads, or its Sound menu is open)
+function showBar() {
+  document.body.classList.toggle(
+    'audio-on',
+    !!(A.src || A.tone || $('msg').textContent || document.querySelector('.psettings[open]')),
+  );
+}
+document.addEventListener('playstate', showBar);
 addEventListener('keydown', (e) => {
   if (
     e.code === 'Space' &&

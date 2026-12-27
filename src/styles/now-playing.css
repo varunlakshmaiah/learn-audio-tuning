@@ -1,0 +1,135 @@
+/* Now playing: a small floating control that exists only while sound plays. Replaces the player bar. */
+.bar {
+  display: none;
+  position: fixed;
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+  top: auto;
+  z-index: 8;
+  width: auto;
+  max-width: calc(100vw - 40px);
+  padding: 8px 8px 8px 8px;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: nowrap;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  grid-template-columns: none;
+}
+body.audio-on .bar {
+  display: flex;
+}
+body,
+body[data-view='fix'] {
+  padding-bottom: 32px;
+}
+.bar #play {
+  min-width: 76px;
+  min-height: 44px;
+}
+.bar .pstat {
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.bar .pstat b {
+  display: block;
+  font-size: 14px;
+}
+.bar #ptime {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.psettings {
+  position: relative;
+}
+.psettings summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 14px;
+}
+.psettings summary::-webkit-details-marker {
+  display: none;
+}
+.psettings[open] summary {
+  border-color: var(--ink);
+}
+.psettings-menu {
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+  width: 300px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.psettings-menu label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.psettings-menu select {
+  width: 100%;
+  max-width: none !important;
+}
+.psettings-menu input[type='range'] {
+  width: 100%;
+  height: 36px;
+}
+.bar .lbl {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  overflow: visible;
+}
+#volwarn:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  .bar {
+    left: 10px;
+    right: 10px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .bar .pstat {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+  }
+  .bar .pstat b {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar #ptime {
+    display: block;
+  }
+  body,
+  body[data-view='fix'] {
+    padding-bottom: 84px;
+  }
+  body.audio-on {
+    padding-bottom: 150px;
+  }
+}
