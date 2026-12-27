@@ -113,7 +113,7 @@ components:
 
 **Creative North Star: "The Plotting Sheet"**
 
-The whole app is drawn on the paper a frequency response is plotted on. The ground is printed semi-log graph paper: true logarithmic vertical rulings from 20 Hz to 20 kHz, heavy at each decade and light at 2 through 9, in pale green on near-white paper. Dark green-black ink carries text, structure and measured curves. Red pencil is everything the learner owns. A second, blue ink marks targets. The dark theme is not a different skin; it is the same sheet as a night print, switched by `light-dark()` from one set of tokens.
+The whole app is drawn on the paper a frequency response is plotted on. The ground is printed semi-log graph paper: true logarithmic vertical rulings from 20 Hz to 20 kHz, heavy at each decade and light at 2 through 9, in pale green on near-white paper. Dark green-black ink carries text, structure and measured curves. Red pencil is everything the learner owns. A second, blue ink marks targets. The dark theme is not a different skin; it is the same sheet as a night print, switched by a `prefers-color-scheme` media query from one set of tokens.
 
 Density is that of a working instrument page: hairline borders, small 3px corners, tabular figures everywhere a number can change, and no decoration that is not also a measurement. Every chart, the sound map and the ear heatmap share one continuous log-frequency axis, so a zone sits in the same column wherever it appears. The system refuses the dark glowing-plugin EQ and the pastel edtech card grid.
 
