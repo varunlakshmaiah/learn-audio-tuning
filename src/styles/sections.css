@@ -1,0 +1,339 @@
+/* Section styling in the chart-paper world: ink for state, pencil for the learner's own marks. */
+
+/* Selected plain buttons are inked; pencil is kept for the learner's own work (EQ, answers, zones). */
+.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.eq-chips .on {
+  background: var(--pencil);
+  border-color: var(--pencil);
+  color: var(--on-pencil);
+}
+
+/* Train your ear */
+.game-wrap {
+  margin-top: 22px;
+  max-width: 760px;
+}
+.heat-block {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.heat-sheet {
+  position: relative;
+  height: 230px;
+  border: var(--hair) solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow: hidden;
+}
+.heat-sheet svg {
+  position: absolute;
+  inset: 0 0 56px;
+  width: 100%;
+  height: calc(100% - 56px);
+}
+.heat-sheet svg * {
+  vector-effect: non-scaling-stroke;
+}
+.heat-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 8px;
+}
+.heat-col::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  border-top: 2px solid var(--ink);
+}
+.heat-col i {
+  position: absolute;
+  left: 34%;
+  right: 34%;
+  bottom: 56px;
+  height: calc((100% - 72px) * var(--p));
+  background: var(--ink);
+  border-radius: 2px 2px 0 0;
+}
+.heat-col.low i {
+  background: var(--pencil);
+}
+.heat-col b {
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+  font-weight: 650;
+}
+.heat-col span {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.heat-col.low b {
+  color: var(--pencil-text);
+}
+@media (max-width: 640px) {
+  .heat-sheet {
+    height: 280px;
+  }
+  .heat-sheet svg {
+    inset: 0 0 110px;
+    height: calc(100% - 110px);
+  }
+  .heat-col::before,
+  .heat-col i {
+    bottom: 110px;
+  }
+  .heat-col i {
+    height: calc((100% - 126px) * var(--p));
+  }
+  .heat-col b {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 12px;
+  }
+  .heat-col span {
+    display: none;
+  }
+}
+
+/* Learn: progress figures, the lesson path and the lesson page */
+.prog b {
+  font-family: var(--display);
+  font-stretch: 116%;
+  font-weight: 720;
+}
+.path h3 {
+  font-family: var(--display);
+}
+.path button {
+  border-top-color: var(--rule-strong);
+}
+.path button:hover {
+  color: var(--pencil-text);
+}
+.path em {
+  color: var(--ok);
+}
+.demo {
+  background: var(--paper-2);
+  border: var(--hair) solid var(--rule);
+  border-radius: var(--radius);
+}
+.tech dt {
+  font-family: var(--display);
+  font-stretch: 108%;
+}
+/* quiz: a pencil tick for right, a pencil strike for wrong; the right answer stays inked */
+.good {
+  border-color: var(--ok) !important;
+  box-shadow: inset 0 0 0 2px var(--ok);
+}
+.bad {
+  border-color: var(--pencil) !important;
+  box-shadow: inset 0 0 0 2px var(--pencil);
+  text-decoration: line-through;
+  text-decoration-color: var(--pencil);
+  text-decoration-thickness: 2px;
+}
+
+/* Tune my music */
+.drop {
+  border-color: var(--line);
+  background: var(--paper);
+}
+.drop.over {
+  border-color: var(--pencil);
+  background: var(--pencil-wash);
+}
+.figs b {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 700;
+}
+.task {
+  border-top-color: var(--rule-strong);
+}
+textarea,
+input[type='search'] {
+  border-color: var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+details summary {
+  font-family: var(--display);
+}
+
+/* Toolbox */
+.sym div {
+  border-top-color: var(--rule-strong);
+}
+.soft {
+  background: var(--paper-2);
+}
+
+/* ---- finish-review fixes ---- */
+
+/* The page ground is printed paper behind every section head (and the whole Learn first screen). */
+#hero .in,
+.view > .band:first-child .in {
+  position: relative;
+}
+.ruled-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * clamp(24px, 4vw, 52px));
+  bottom: calc(-1 * clamp(24px, 4vw, 52px));
+  width: 100%;
+  height: calc(100% + 2 * clamp(24px, 4vw, 52px));
+  z-index: -1;
+  pointer-events: none;
+}
+.ruled-bg line {
+  vector-effect: non-scaling-stroke;
+}
+#hero,
+.view > .band:first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#hero {
+  min-height: calc(100svh - 62px - 70px);
+}
+
+/* Selected states are circled in pencil; solid ink stays for the one primary action. */
+.on,
+.eq-chips .on {
+  background: var(--pencil-wash);
+  border: 2px solid var(--pencil);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* Repair jobs: smaller reserved feedback space; Shape, Frequency, Gain and Q on one row when wide. */
+#jfb {
+  min-height: 3.4em;
+}
+@media (min-width: 1000px) {
+  .eq-controls {
+    grid-template-columns: minmax(220px, auto) repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phones: the name stays pinned while section links scroll under it, with a fade hinting at more. */
+nav .mark {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding-right: 12px;
+  box-shadow: 8px 0 8px -6px var(--paper);
+}
+@media (max-width: 760px) {
+  nav {
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+  nav .mark {
+    font-size: 13px;
+    margin-right: 8px;
+  }
+}
+
+/* Learn progress: one quiet line; counts live in each group heading. */
+.prog {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.prog b {
+  display: inline;
+  font: 700 15px/1.4 var(--display);
+  font-stretch: 108%;
+  color: var(--ink);
+}
+.path h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.path h3 small {
+  font:
+    600 13px/1 'Archivo Variable',
+    Archivo,
+    sans-serif;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+#home p:has(#next) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+/* Player select fits "Practice song"; drawn disclosure chevron. */
+.bar select {
+  min-width: 12.5rem;
+}
+details.io {
+  margin-top: 22px;
+}
+details.io summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 650;
+  list-style: none;
+}
+details.io summary::-webkit-details-marker {
+  display: none;
+}
+details.io summary::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(-45deg);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+details.io[open] summary::before {
+  transform: rotate(45deg);
+}
+
+/* Outside Learn the printed paper sits behind the section head only, fading out before the work area. */
+.view > .band:first-child .ruled-bg {
+  bottom: auto;
+  height: 340px;
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+#hero .ruled-bg {
+  bottom: calc(-1 * clamp(24px, 4vw, 52px));
+  height: calc(100% + 2 * clamp(24px, 4vw, 52px));
+  mask-image: linear-gradient(#000 85%, transparent);
+}
+.graph svg {
+  background: var(--paper);
+}
+
+/* Repair jobs: the feedback area takes no space until there is something to say. */
+#jfb:empty {
+  min-height: 0;
+  padding-top: 0;
+}

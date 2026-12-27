@@ -1,0 +1,23 @@
+export const GL = [
+  ['A/B', 'Switching between two versions to compare them.'],
+  ['Clipping', 'Distortion from pushing sound past the maximum level.'],
+  [
+    'Crest factor',
+    'The gap between the loudest peak and the average. Bigger means more punch, smaller means more squashed.',
+  ],
+  ['Crossover', 'A split that sends lows and highs to different speakers.'],
+  ['dBFS', 'Level inside a digital file, where 0 is the maximum.'],
+  ['DSP', 'A small computer that does EQ, delay and crossovers in real time.'],
+  ['Flat', 'Every frequency at the same level. A starting point, not always the goal.'],
+  ['House curve', 'Another name for a target curve.'],
+  ['LUFS', 'Average loudness as people hear it. Streaming services often aim near \u221214.'],
+  ['Null', 'A deep dip where sound cancels itself.'],
+  ['Null-safe habit', 'Never boost a deep, narrow dip.'],
+  ['PEQ', 'Parametric EQ. You choose the frequency, gain and width.'],
+  ['Phase', 'Where a wave is in its cycle.'],
+  ['Q', 'How narrow a filter is.'],
+  ['Resonance', 'A frequency a room, door or panel exaggerates.'],
+  ['RTA', 'Real-time analyser. A live view of level per frequency band.'],
+  ['Soundstage', 'The sense of where singers and instruments stand.'],
+  ['Sibilance', 'Sharp S and T sounds, mostly 5 to 9 kHz.'],
+];

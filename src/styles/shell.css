@@ -1,0 +1,71 @@
+/* The shell: an ink-ruled top bar and the player docked as a paper strip. */
+nav {
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  align-items: center;
+  gap: 2px;
+  padding-block: 0;
+}
+nav .mark {
+  flex: none;
+  font: 760 15px/1 var(--display);
+  font-stretch: 118%;
+  margin-right: clamp(12px, 3vw, 36px);
+  padding: 18px 0;
+  white-space: nowrap;
+}
+nav a {
+  color: var(--ink);
+  border-radius: 0;
+  padding: 17px 12px 14px;
+  border-bottom: 3px solid transparent;
+}
+nav a:hover {
+  border-bottom-color: var(--rule-strong);
+}
+nav a[aria-current] {
+  background: none;
+  color: var(--ink);
+  border-bottom-color: var(--pencil);
+}
+
+.bar {
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+}
+.bar button,
+.bar select {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.bar #play {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.bar label {
+  color: var(--ink-soft);
+}
+
+/* The Learn hero leaves its teal slab and sits on paper until the sound map is rebuilt. */
+.teal {
+  background: var(--paper);
+  color: var(--ink);
+}
+.map button {
+  color: var(--ink);
+}
+.map i {
+  background: var(--rule-strong);
+}
+.map button:hover i {
+  background: var(--line);
+}
+.zinfo {
+  background: var(--paper-2);
+  border: var(--hair) solid var(--rule-strong);
+  border-radius: var(--radius);
+}

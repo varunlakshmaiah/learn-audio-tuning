@@ -1,0 +1,151 @@
+/* Chart paper inside every graph, and the EQ editor's handles, label and A/B switch. */
+.paper-rule {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.paper-rule.decade {
+  stroke: var(--rule-strong);
+}
+.paper-zero {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+.paper-zone {
+  fill: transparent;
+}
+.paper-zone.alt {
+  fill: var(--paper-2);
+}
+.paper-zone.sel {
+  fill: color-mix(in srgb, var(--pencil) 9%, transparent);
+}
+svg .zone-name {
+  font-size: 12px;
+  fill: var(--ink-soft);
+}
+svg .zone-name.sel {
+  fill: var(--pencil-text);
+  font-weight: 680;
+}
+svg .legend {
+  font-weight: 650;
+}
+
+.handle {
+  cursor: grab;
+  outline: none;
+  transition: opacity 0.2s;
+}
+.handle:active {
+  cursor: grabbing;
+}
+.handle-shape {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+svg .handle-num {
+  font-size: 12px;
+  font-weight: 760;
+  fill: var(--ink);
+  pointer-events: none;
+}
+.handle.sel .handle-shape {
+  fill: var(--pencil);
+}
+svg .handle.sel .handle-num {
+  fill: var(--on-pencil);
+}
+.handle.off .handle-shape {
+  stroke: var(--ink-soft);
+  stroke-dasharray: 3 3;
+}
+svg .handle.off .handle-num {
+  fill: var(--ink-soft);
+}
+.handle.dim {
+  opacity: 0.55;
+}
+.handle:focus-visible {
+  opacity: 1;
+}
+.handle:focus-visible .handle-shape {
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+
+svg .eq-label {
+  font-size: 13px;
+  font-weight: 720;
+  fill: var(--pencil-text);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* The learner's EQ draws on like a pencil line after loading a set of filters. */
+.pencil-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pencil 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes pencil {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pencil-draw {
+    stroke-dashoffset: 0;
+  }
+}
+
+.eq-chips {
+  margin: 14px 0 10px;
+}
+.eq-controls {
+  gap: 4px 28px;
+}
+
+/* A/B: a real switch, so the state is visible at a glance. */
+.ab {
+  position: relative;
+  min-height: 52px;
+  padding: 10px 18px 10px 62px;
+  border: 2px solid var(--ink);
+  font-weight: 680;
+}
+.ab::before,
+.ab::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.18s;
+}
+.ab::before {
+  left: 16px;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 9px;
+  background: var(--rule-strong);
+}
+.ab::after {
+  left: 19px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.ab[data-on='true']::before {
+  background: var(--pencil);
+}
+.ab[data-on='true']::after {
+  transform: translateX(16px);
+}

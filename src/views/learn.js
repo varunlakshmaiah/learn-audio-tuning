@@ -1,0 +1,170 @@
+import { A } from '../audio/engine.js';
+import { $, el } from '../audio/util.js';
+import { Z } from '../audio/zones.js';
+import { JOBS } from '../content/jobs.js';
+import { LS } from '../content/lessons.js';
+import { P, save } from '../progress.js';
+import { go } from '../router.js';
+import { btn, pick, rich } from '../ui/controls.js';
+import { DEMO } from './demos.js';
+import { E } from './ear.js';
+import { J } from './fix.js';
+
+export function weakest() {
+  let w = -1,
+    m = 2;
+  Z.forEach((_, i) => {
+    const s = P.zone[i];
+    if (s && s[1] >= 3) {
+      const a = s[0] / s[1];
+      if (a < m) {
+        m = a;
+        w = i;
+      }
+    }
+  });
+  return [w, m];
+}
+export function home() {
+  const d = Object.keys(P.les).length,
+    t = Object.values(P.zone).reduce((s, v) => [s[0] + v[0], s[1] + v[1]], [0, 0]),
+    j = Object.values(P.job).filter((x) => x >= 70).length,
+    [w, m] = weakest();
+  $('prog').replaceChildren(
+    ...[
+      [`${d} of ${LS.length}`, 'lessons done'],
+      [t[1] ? Math.round((100 * t[0]) / t[1]) + '%' : 'Not yet', 'ear training answers right'],
+      [`${j} of ${JOBS.length}`, 'repair jobs passed'],
+    ].map(([a, b]) => el('span', {}, el('b', { textContent: a }), ' ' + b)),
+  );
+  const i = LS.findIndex((_, i) => !P.les[i]);
+  let a, why, f;
+  if (i >= 0 && (i < 3 || t[1] >= 8 * Math.floor(i / 3))) {
+    a = (d ? 'Continue: ' : 'Start: ') + LS[i].n;
+    why = 'Next lesson, about five minutes.';
+    f = () => go('lesson-' + (i + 1));
+  } else if (w >= 0 && m < 0.7) {
+    a = 'Practise ' + Z[w].n.toLowerCase();
+    why = 'Your weakest zone so far.';
+    f = () => {
+      E.focus = w;
+      go('ear');
+    };
+  } else if (j < JOBS.length && t[1] >= 16) {
+    const k = JOBS.findIndex((_, i) => !(P.job[i] >= 70));
+    a = 'Repair job: ' + JOBS[k].n;
+    why = 'Put it all together.';
+    f = () => {
+      J.k = k;
+      go('fix');
+    };
+  } else if (i >= 0 || t[1] < 200) {
+    a = 'Ten minutes of ear training';
+    why = 'Your ears need to catch up with the lessons.';
+    f = () => go('ear');
+  } else {
+    a = 'Tune your own music';
+    why = 'You have finished the course. Keep your ears sharp on real songs.';
+    f = () => go('studio');
+  }
+  $('next').textContent = a;
+  $('nextwhy').textContent = why;
+  $('next').onclick = f;
+  $('path').replaceChildren(
+    ...['Hear it', 'Shape it', 'Measure it', 'Fix it'].map((s) =>
+      el(
+        'div',
+        {},
+        el(
+          'h3',
+          {},
+          s,
+          el('small', {
+            textContent: (() => {
+              const g = LS.map((l, i) => [l, i]).filter((x) => x[0].s === s);
+              return `${g.filter(([, i]) => P.les[i]).length} of ${g.length}`;
+            })(),
+          }),
+        ),
+        el(
+          'ol',
+          {},
+          ...LS.map((l, i) => [l, i])
+            .filter((x) => x[0].s === s)
+            .map(([l, i]) => {
+              const b = btn('', () => go('lesson-' + (i + 1)));
+              b.append(el('span', { textContent: l.n }));
+              if (P.les[i]) b.append(el('em', { textContent: 'Done' }));
+              return el('li', {}, b);
+            }),
+        ),
+      ),
+    ),
+  );
+}
+
+/* lessons */
+export let cur = -1;
+export function closeLesson() {
+  if (cur >= 0) {
+    A.set({});
+    if (A.tone) A.toneOff();
+  }
+  cur = -1;
+  $('lesson').hidden = true;
+  $('hero').hidden = $('home').hidden = false;
+}
+export function openLesson(i) {
+  cur = i;
+  A.set({});
+  if (A.tone) A.toneOff();
+  const l = LS[i];
+  $('hero').hidden = $('home').hidden = true;
+  $('lesson').hidden = false;
+  $('ltitle').textContent = l.n;
+  $('lidea').replaceChildren(...l.i.map(rich));
+  $('ltech').replaceChildren(...l.t.flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })]));
+  const d = $('ldemo');
+  d.replaceChildren();
+  DEMO[l.d](d);
+  $('lquiz').replaceChildren(
+    el('h3', { textContent: 'Check yourself' }),
+    ...l.q.map(([q, o, a, w]) => {
+      const fb = el('p', { role: 'status' }),
+        bs = o.map((t, k) =>
+          btn(t, (b) => {
+            bs.forEach((x, j) => (x.className = j === a ? 'good' : x === b ? 'bad' : ''));
+            fb.textContent = (k === a ? 'Right. ' : 'Not quite. ') + w;
+            P.les[i] = 1;
+            save();
+          }),
+        );
+      return el('div', {}, el('p', { textContent: q }), ...bs, fb);
+    }),
+  );
+  $('lprev').disabled = !i;
+  $('lnext').textContent = i < LS.length - 1 ? 'Next lesson' : 'Go to repair jobs';
+  scrollTo(0, 0);
+}
+$('lback').onclick = () => go('learn');
+$('lprev').onclick = () => go('lesson-' + cur);
+$('lnext').onclick = () => go(cur < LS.length - 1 ? 'lesson-' + (cur + 2) : 'fix');
+
+/* lesson demos */
+export const note = (t) => el('p', { className: 'mute', textContent: t });
+export const abBtn = (a, b, fa, fb) => {
+  const r = el('div', { className: 'row', style: 'margin:8px 0' });
+  pick(
+    r,
+    [
+      [0, a],
+      [1, b],
+    ],
+    1,
+    (k) => {
+      (k ? fb : fa)();
+      A.play();
+    },
+  );
+  return r;
+};
