@@ -100,7 +100,7 @@ export function studio() {
           const T = interp(TG[S.t][1]);
           return [
             { y: S.meas, c: 'var(--link)', w: 1.6, n: 'Measured' },
-            { y: T, c: 'var(--mute)', dash: '5 5', w: 1.6, n: 'Target' },
+            { y: T, c: 'var(--target)', dash: '5 5', w: 1.8, n: 'Target' },
             {
               y: zero(
                 S.meas.map((v, i) => v + e.sum[i]),
@@ -164,7 +164,7 @@ export function sui() {
   $('measbox').hidden = S.mode !== 'meas';
   $('mname').textContent = S.mn;
   $('sab').textContent = S.on ? 'EQ is on' : 'EQ is off';
-  $('sab').className = S.on ? 'on' : '';
+  $('sab').dataset.on = S.on;
   $('sab').setAttribute('aria-pressed', S.on);
 }
 $('sab').onclick = () => {

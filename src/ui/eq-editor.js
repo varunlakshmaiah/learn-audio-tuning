@@ -1,80 +1,109 @@
-import { curve, pk } from '../audio/filters.js';
+// The EQ editor shared by Repair jobs and Tune my music: shaped handles on chart paper,
+// drag, keyboard, wheel and pinch, with undo/redo and the classic controls underneath.
+import { curve, pk, resp, FR } from '../audio/filters.js';
 import { clamp, el, hz, sgn } from '../audio/util.js';
-
+import { zoneOf } from '../audio/zones.js';
 import { btn, slider } from './controls.js';
-import { hitTest, handleY } from './eq-geometry.js';
+import { TN, handleAria, handleLabel, handleY, hitTest, nudge } from './eq-geometry.js';
 import { Graph, sv } from './graph.js';
 
-export const TN = {
-  PK: 'Peak',
-  LS: 'Low shelf',
-  HS: 'High shelf',
-  HP: 'High-pass',
-  LP: 'Low-pass',
-};
+export { TN };
+
+const isPass = (b) => b.t === 'HP' || b.t === 'LP';
+const ZERO = FR.map(() => 0);
+const KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '[', ']'];
+
+/** Handle outline by filter type: peak disc, shelf half-disc facing its side, pass-filter wedge. */
+function handlePath(t, r) {
+  if (t === 'LS') return `M${r * 0.35} ${-r}A${r} ${r} 0 0 0 ${r * 0.35} ${r}Z`;
+  if (t === 'HS') return `M${-r * 0.35} ${-r}A${r} ${r} 0 0 1 ${-r * 0.35} ${r}Z`;
+  if (t === 'HP') return `M${-r} ${r * 0.8}L${r} ${r * 0.8}L${r} ${-r}Z`;
+  if (t === 'LP') return `M${-r} ${-r}L${-r} ${r * 0.8}L${r} ${r * 0.8}Z`;
+  return `M${-r} 0A${r} ${r} 0 1 0 ${r} 0A${r} ${r} 0 1 0 ${-r} 0Z`;
+}
+
 export function Ed(root, o) {
-  const e = { b: o.bands || [], i: 0, u: [], r: [] },
+  const e = { b: o.bands || [], i: 0, u: [], r: [], show() {} },
     snap = () => JSON.stringify(e.b),
     mark = () => {
       e.u.push(e.last);
       if (e.u.length > 60) e.u.shift();
       e.r = [];
+    };
+  let drag = -1,
+    focusI = -1,
+    labelI = -1;
+
+  const g = Graph(root, {
+    h: o.h || 340,
+    live: 1,
+    zones: 1,
+    range: o.range,
+    label: 'Equaliser graph. Drag a handle, or Tab to it and use the arrow keys. [ and ] change Q.',
+    move: (g) => e.nodes?.forEach((n, i) => placeHandle(n, e.b[i], i, g)),
+    after: (g) => {
+      e.nodes = e.b.map((b, i) => {
+        const node = sv('g', { tabindex: 0, role: 'slider', 'aria-valuemin': 20, 'aria-valuemax': 20000 });
+        node.append(
+          sv('path', { class: 'handle-shape' }),
+          sv('text', { 'text-anchor': 'middle', class: 'handle-num' }, i + 1),
+        );
+        node.addEventListener('focus', () => {
+          focusI = i;
+          if (e.i !== i) select(i);
+          else showLabel(i);
+        });
+        node.addEventListener('blur', () => {
+          if (e.redraw) return; // the handle is being redrawn, not left
+          if (focusI === i) focusI = -1;
+          if (drag < 0) showLabel(-1);
+        });
+        node.addEventListener('keydown', (ev) => key(ev, i));
+        placeHandle(node, b, i, g);
+        g.svg.append(node);
+        return node;
+      });
+      e.label = sv('text', { class: 'eq-label' });
+      g.svg.append(e.label);
+      showLabel(labelI);
+      if (focusI >= 0) e.nodes[focusI]?.focus({ preventScroll: true });
     },
-    g = Graph(root, {
-      h: o.h || 320,
-      live: 1,
-      range: o.range,
-      label: 'Equaliser graph. Drag the round handles, or use the controls below.',
-      move: (g) => {
-        e.nodes?.forEach(([c, tx], i) => {
-          const b = e.b[i],
-            x = g.x(b.f),
-            y = handleY(b, g);
-          c.setAttribute('cx', x);
-          c.setAttribute('cy', y);
-          tx.setAttribute('x', x);
-          tx.setAttribute('y', y + 4.5);
-        });
-      },
-      after: (g) => {
-        e.nodes = [];
-        e.b.forEach((b, i) => {
-          const y = handleY(b, g),
-            x = g.x(b.f),
-            s = i === e.i;
-          const nodes = [
-            sv('circle', {
-              cx: x,
-              cy: y,
-              r: s ? 13 : 10,
-              fill: b.on === false ? 'var(--bg)' : s ? 'var(--hot)' : 'var(--tl2)',
-              stroke: s ? 'var(--ink)' : '#fff',
-              'stroke-width': 2,
-              style: 'cursor:grab',
-            }),
-            sv(
-              'text',
-              {
-                x,
-                y: y + 4.5,
-                'text-anchor': 'middle',
-                style:
-                  'pointer-events:none;font-weight:700;fill:' +
-                  (b.on === false ? 'var(--mute)' : s ? '#1d0b02' : '#fff'),
-              },
-              i + 1,
-            ),
-          ];
-          e.nodes.push(nodes);
-          g.svg.append(...nodes);
-        });
-      },
-    });
+  });
+
+  function placeHandle(node, b, i, g) {
+    const s = i === e.i,
+      r = s ? 13 : 11,
+      x = g.x(b.f),
+      y = handleY(b, g);
+    node.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    node.setAttribute(
+      'class',
+      `handle${s ? ' sel' : ''}${b.on === false ? ' off' : ''}${e.b.length > 1 && !s ? ' dim' : ''}`,
+    );
+    node.setAttribute('aria-valuenow', b.f);
+    node.setAttribute('aria-valuetext', handleAria(b, i));
+    node.firstChild.setAttribute('d', handlePath(b.t, r));
+    node.lastChild.setAttribute('y', isPass(b) ? 1 : 4.5);
+    if (i === labelI) showLabel(i);
+  }
+
+  function showLabel(i) {
+    labelI = i;
+    if (!e.label) return;
+    const b = e.b[i];
+    e.label.textContent = b ? handleLabel(b) : '';
+    if (!b) return;
+    const x = g.x(b.f),
+      y = handleY(b, g),
+      w = g.W;
+    e.label.setAttribute('x', clamp(x, 40, w - 12));
+    e.label.setAttribute('text-anchor', x < 140 ? 'start' : x > w - 140 ? 'end' : 'middle');
+    e.label.setAttribute('y', y < 64 ? y + 34 : y - 20); // stay clear of the legend row
+  }
+
   e.last = snap();
-  const chips = el('div', { className: 'row' }),
-    box = el('div', { className: 'cols' });
-  chips.style.margin = '12px 0';
-  box.style.gap = '4px 28px';
+  const chips = el('div', { className: 'row eq-chips' }),
+    box = el('div', { className: 'cols eq-controls' });
   root.append(chips, box);
   const ty = el(
       'select',
@@ -82,7 +111,7 @@ export function Ed(root, o) {
       ...Object.keys(TN).map((k) => el('option', { value: k, textContent: TN[k] })),
     ),
     on = el('input', { type: 'checkbox' });
-  on.style.cssText = 'width:22px;height:22px;accent-color:var(--hot)';
+  on.style.cssText = 'width:22px;height:22px';
   const f = slider(
       'Frequency (where)',
       20,
@@ -128,7 +157,7 @@ export function Ed(root, o) {
       hold = 1;
     }
     e.b[e.i][k] = v;
-    fin();
+    fin(k !== 't' && k !== 'on');
   };
   root.addEventListener('change', () => {
     hold = 0;
@@ -151,20 +180,46 @@ export function Ed(root, o) {
   };
   e.paint = (fast) => {
     e.sum = curve(e.b);
-    (fast ? g.update : g.set)(o.lines(e));
+    const sel = e.b[e.i];
+    if (fast) g.setZone(sel ? zoneOf(sel.f) : -1);
+    else g.selZone = sel ? zoneOf(sel.f) : -1;
+    // the selected filter's own shape, washed in pencil under everything else
+    const wash = { y: sel && sel.on !== false ? FR.map((fr) => resp(sel, fr)) : ZERO, fill: 1 };
+    const lines = o.lines(e).map((L) => (L.y === e.sum && e.drawOn ? { ...L, draw: 1 } : L));
+    e.drawOn = 0;
+    e.redraw = 1;
+    (fast ? g.update : g.set)([wash, ...lines]);
+    e.redraw = 0;
   };
+  function select(i) {
+    e.i = i;
+    e.show();
+    e.paint();
+    showLabel(i);
+  }
+  function key(ev, i) {
+    if (!KEYS.includes(ev.key)) return;
+    ev.preventDefault();
+    if (!ev.repeat) mark();
+    e.b[i] = nudge(e.b[i], ev.key, ev.shiftKey);
+    e.last = snap();
+    const b = e.b[i];
+    f.put(b.f);
+    ga.put(b.g);
+    q.put(b.q);
+    fin(true);
+    showLabel(i);
+    clearTimeout(e.chipT);
+    e.chipT = setTimeout(() => e.show(), 250);
+  }
   e.show = () => {
     e.i = clamp(e.i, 0, Math.max(0, e.b.length - 1));
     const b = e.b[e.i];
     chips.replaceChildren(
       ...e.b.map((b, i) => {
         const x = btn(
-          `${i + 1}  ${hz(b.f)}  ${b.t === 'HP' || b.t === 'LP' ? TN[b.t] : sgn(b.g)}`,
-          () => {
-            e.i = i;
-            e.show();
-            e.paint();
-          },
+          `${i + 1} · ${hz(b.f)} · ${isPass(b) ? TN[b.t] : sgn(b.g)}`,
+          () => select(i),
           i === e.i ? 'on' : '',
         );
         x.setAttribute('aria-pressed', i === e.i);
@@ -206,7 +261,7 @@ export function Ed(root, o) {
       f.put(b.f);
       ga.put(b.g);
       q.put(b.q);
-      ga.style.visibility = b.t === 'HP' || b.t === 'LP' ? 'hidden' : '';
+      ga.style.visibility = isPass(b) ? 'hidden' : '';
       q.style.visibility = b.t === 'LS' || b.t === 'HS' ? 'hidden' : '';
     }
   };
@@ -223,51 +278,100 @@ export function Ed(root, o) {
     if (!un) mark();
     e.b = b.slice(0, 10).map((x) => ({ ...x }));
     e.last = snap();
+    e.drawOn = 1;
     e.show();
     fin();
   };
-  let drag = -1;
+
+  // Pointer: drag a handle; two fingers on the graph pinch Q of the selected filter.
   const at = (ev) => {
     const r = g.svg.getBoundingClientRect();
     return [ev.clientX - r.left, ev.clientY - r.top];
   };
+  const touches = new Map();
+  let pinch = null;
+  const usesQ = (b) => b && (b.t === 'PK' || isPass(b));
   g.svg.addEventListener('pointerdown', (ev) => {
+    touches.set(ev.pointerId, at(ev));
+    if (touches.size === 2 && usesQ(e.b[e.i])) {
+      const [a, c] = [...touches.values()];
+      pinch = { d0: Math.hypot(a[0] - c[0], a[1] - c[1]), q0: e.b[e.i].q };
+      drag = -1;
+      mark();
+      return;
+    }
     const [x, y] = at(ev),
       k = hitTest(e.b, x, y, g);
     if (k < 0) return;
     ev.preventDefault();
     drag = k;
     e.i = k;
+    labelI = k;
     mark();
     g.svg.setPointerCapture(ev.pointerId);
     e.show();
     e.paint();
   });
   g.svg.addEventListener('pointermove', (ev) => {
+    if (touches.has(ev.pointerId)) touches.set(ev.pointerId, at(ev));
+    if (pinch && touches.size === 2) {
+      const [a, c] = [...touches.values()],
+        b = e.b[e.i];
+      b.q = +clamp((pinch.q0 * Math.hypot(a[0] - c[0], a[1] - c[1])) / Math.max(1, pinch.d0), 0.3, 8).toFixed(2);
+      q.put(b.q);
+      fin(true);
+      return;
+    }
     if (drag < 0) return;
     const [x, y] = at(ev),
       b = e.b[drag],
       v = g.f(x);
     b.f = Math.round(v < 200 ? v : v < 2000 ? Math.round(v / 5) * 5 : Math.round(v / 50) * 50);
-    if (b.t !== 'HP' && b.t !== 'LP') b.g = Math.round(clamp(g.d(y), -18, 18) * 2) / 2;
+    if (!isPass(b)) b.g = Math.round(clamp(g.d(y), -18, 18) * 2) / 2;
     f.put(b.f);
     ga.put(b.g);
     fin(true);
   });
   for (const n of ['pointerup', 'pointercancel'])
-    g.svg.addEventListener(n, () => {
-      if (drag >= 0) {
-        drag = -1;
+    g.svg.addEventListener(n, (ev) => {
+      touches.delete(ev.pointerId);
+      if (pinch && touches.size < 2) {
+        pinch = null;
         e.last = snap();
         e.show();
+      }
+      if (drag >= 0) {
+        drag = -1;
+        if (focusI < 0) labelI = -1;
+        e.last = snap();
+        e.show();
+        e.paint();
       }
     });
   g.svg.addEventListener(
     'touchstart',
     (ev) => {
-      const t = ev.touches[0],
-        [x, y] = at(t);
-      if (hitTest(e.b, x, y, g) >= 0) ev.preventDefault();
+      const [x, y] = at(ev.touches[0]);
+      if (ev.touches.length > 1 || hitTest(e.b, x, y, g) >= 0) ev.preventDefault();
+    },
+    { passive: false },
+  );
+  // Wheel over the selected handle changes its Q; anywhere else the page scrolls as usual.
+  g.svg.addEventListener(
+    'wheel',
+    (ev) => {
+      const [x, y] = at(ev),
+        b = e.b[e.i];
+      if (!usesQ(b) || hitTest(e.b, x, y, g) !== e.i) return;
+      ev.preventDefault();
+      if (Date.now() - (e.wheelT || 0) > 400) mark(); // one undo step per scroll gesture
+      e.wheelT = Date.now();
+      e.b[e.i] = nudge(b, ev.deltaY < 0 ? ']' : '[', false);
+      e.last = snap();
+      q.put(e.b[e.i].q);
+      fin(true);
+      labelI = e.i;
+      showLabel(e.i);
     },
     { passive: false },
   );

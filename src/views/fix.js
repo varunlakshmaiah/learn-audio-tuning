@@ -56,6 +56,7 @@ export function job(k) {
 }
 export function jui() {
   $('jab').textContent = J.on ? 'Hear without my EQ' : 'Hear with my EQ';
+  $('jab').dataset.on = J.on;
   $('jshow').textContent = J.see ? 'Hide the measurement' : 'Show the measurement';
 }
 $('jab').onclick = () => {

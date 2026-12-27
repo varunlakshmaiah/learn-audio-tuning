@@ -30,19 +30,68 @@
   --hot: var(--pencil);
   --hott: var(--pencil-text);
 }
-:root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
 
-body { font-variant-numeric: tabular-nums; caret-color: var(--pencil); scrollbar-color: var(--rule-strong) var(--paper); }
-::selection { background: var(--pencil-wash); color: var(--ink); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-h1, h2, h3 { font-family: var(--display); letter-spacing: -0.01em; }
-h1, h2 { font-weight: 720; font-stretch: 116%; }
+body {
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--pencil);
+  scrollbar-color: var(--rule-strong) var(--paper);
+}
+::selection {
+  background: var(--pencil-wash);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  letter-spacing: -0.01em;
+}
+h1,
+h2 {
+  font-weight: 720;
+  font-stretch: 116%;
+}
 
-button, select, .btn { border-radius: var(--radius); border-color: var(--line); background: var(--paper); }
-button:hover { border-color: var(--ink); }
-.pri { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.pri:hover { background: var(--ink-soft); border-color: var(--ink-soft); }
-.on { background: var(--pencil); border-color: var(--pencil); color: var(--on-pencil); }
-input[type='range'], input[type='checkbox'] { accent-color: var(--pencil); }
+button,
+select,
+.btn {
+  border-radius: var(--radius);
+  border-color: var(--line);
+  background: var(--paper);
+}
+button:hover {
+  border-color: var(--ink);
+}
+.pri {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.pri:hover {
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+.on {
+  background: var(--pencil);
+  border-color: var(--pencil);
+  color: var(--on-pencil);
+}
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--pencil);
+}

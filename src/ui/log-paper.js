@@ -36,7 +36,7 @@ export function drawPaper(group, { x0, x1, top, bottom, zones = null, selected =
           y: top,
           width: b - a,
           height: bottom - top,
-          class: i === selected ? 'paper-zone sel' : i % 2 ? 'paper-zone alt' : 'paper-zone',
+          class: `paper-zone${i % 2 ? ' alt' : ''}${i === selected ? ' sel' : ''}`,
         }),
       );
     });

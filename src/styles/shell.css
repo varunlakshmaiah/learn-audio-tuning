@@ -21,21 +21,51 @@ nav a {
   padding: 17px 12px 14px;
   border-bottom: 3px solid transparent;
 }
-nav a:hover { border-bottom-color: var(--rule-strong); }
-nav a[aria-current] { background: none; color: var(--ink); border-bottom-color: var(--pencil); }
+nav a:hover {
+  border-bottom-color: var(--rule-strong);
+}
+nav a[aria-current] {
+  background: none;
+  color: var(--ink);
+  border-bottom-color: var(--pencil);
+}
 
 .bar {
   background: var(--paper);
   color: var(--ink);
   border-top: 2px solid var(--ink);
 }
-.bar button, .bar select { background: var(--paper); border-color: var(--line); color: var(--ink); }
-.bar #play { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.bar label { color: var(--ink-soft); }
+.bar button,
+.bar select {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.bar #play {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.bar label {
+  color: var(--ink-soft);
+}
 
 /* The Learn hero leaves its teal slab and sits on paper until the sound map is rebuilt. */
-.teal { background: var(--paper); color: var(--ink); }
-.map button { color: var(--ink); }
-.map i { background: var(--rule-strong); }
-.map button:hover i { background: var(--line); }
-.zinfo { background: var(--paper-2); border: var(--hair) solid var(--rule-strong); border-radius: var(--radius); }
+.teal {
+  background: var(--paper);
+  color: var(--ink);
+}
+.map button {
+  color: var(--ink);
+}
+.map i {
+  background: var(--rule-strong);
+}
+.map button:hover i {
+  background: var(--line);
+}
+.zinfo {
+  background: var(--paper-2);
+  border: var(--hair) solid var(--rule-strong);
+  border-radius: var(--radius);
+}

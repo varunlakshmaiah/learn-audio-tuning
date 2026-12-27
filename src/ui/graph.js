@@ -1,8 +1,10 @@
+// Frequency-response graph drawn on semi-log chart paper, with an optional live spectrum behind it.
 import { A } from '../audio/engine.js';
 import { FR } from '../audio/filters.js';
 import { clamp, el } from '../audio/util.js';
+import { Z } from '../audio/zones.js';
+import { drawPaper } from './log-paper.js';
 
-/* ---------- graph and equaliser ---------- */
 export const NS = 'http://www.w3.org/2000/svg',
   sv = (t, a, x) => {
     const e = document.createElementNS(NS, t);
@@ -10,9 +12,14 @@ export const NS = 'http://www.w3.org/2000/svg',
     if (x != null) e.textContent = x;
     return e;
   };
+
+/**
+ * o: { h, range, label, live, nolab, zones, after(g), move(g) }
+ * Lines passed to g.set: { y[220], c colour, w width, dash, n legend name, tc legend colour, fill, draw }
+ */
 export function Graph(root, o = {}) {
   const H = o.h || 300,
-    wrap = el('div'),
+    wrap = el('div', { className: 'graph' }),
     cv = el('canvas'),
     svg = sv('svg', {
       height: H,
@@ -26,33 +33,43 @@ export function Graph(root, o = {}) {
   svg.style.position = 'relative';
   const g = { svg, W: 600, R: o.range || 18, data: [] };
   const l = 34,
-    b = 24,
+    b = o.zones ? 44 : 24,
     t = 8;
   g.x = (f) => l + ((g.W - l - 8) * Math.log(f / 20)) / Math.log(1000);
   g.y = (d) => t + ((H - t - b) * (g.R - d)) / (2 * g.R);
   g.f = (x) => clamp(20 * 1000 ** ((x - l) / (g.W - l - 8)), 20, 20000);
   g.d = (y) => g.R - ((y - t) * 2 * g.R) / (H - t - b);
-  const pathD = (L) =>
-    FR.map((f, i) => (i ? 'L' : 'M') + g.x(f).toFixed(1) + ' ' + g.y(clamp(L.y[i], -g.R - 3, g.R + 3)).toFixed(1)).join(
-      '',
-    );
+  g.selZone = -1;
+
+  const pathD = (L) => {
+    const d = FR.map(
+      (f, i) => (i ? 'L' : 'M') + g.x(f).toFixed(1) + ' ' + g.y(clamp(L.y[i], -g.R - 3, g.R + 3)).toFixed(1),
+    ).join('');
+    return L.fill ? `${d}L${g.x(20000).toFixed(1)} ${g.y(0)}L${g.x(20).toFixed(1)} ${g.y(0)}Z` : d;
+  };
+
   g.draw = () => {
     const w = svg.clientWidth;
     if (!w) return;
     g.W = w;
     svg.setAttribute('viewBox', `0 0 ${w} ${H}`);
     svg.replaceChildren();
+    const x0 = g.x(20),
+      x1 = g.x(20000);
+    svg.append(
+      drawPaper(sv('g', { class: 'paper' }), {
+        x0,
+        x1,
+        top: t,
+        bottom: H - b,
+        zones: o.zones ? Z : null,
+        selected: g.selZone,
+      }),
+    );
     const st = g.R > 20 ? 10 : 6;
     for (let d = -Math.floor(g.R / st) * st; d <= g.R; d += st) {
       svg.append(
-        sv('line', {
-          x1: l,
-          x2: w - 8,
-          y1: g.y(d),
-          y2: g.y(d),
-          stroke: d ? 'var(--line)' : 'var(--mute)',
-          'stroke-width': 1,
-        }),
+        sv('line', { x1: x0, x2: x1, y1: g.y(d), y2: g.y(d), class: d ? 'paper-rule' : 'paper-zero' }),
         sv(
           'text',
           { x: l - 6, y: g.y(d) + 4, 'text-anchor': 'end' },
@@ -60,39 +77,45 @@ export function Graph(root, o = {}) {
         ),
       );
     }
-    for (const f of [
-      20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000, 3000, 4000, 5000, 6000,
-      7000, 8000, 9000, 10000, 20000,
-    ])
-      svg.append(
-        sv('line', {
-          x1: g.x(f),
-          x2: g.x(f),
-          y1: t,
-          y2: H - b,
-          stroke: 'var(--line)',
-          'stroke-width': [100, 1000, 10000].includes(f) ? 1.4 : 0.5,
-        }),
-      );
     if (!o.nolab)
       for (const f of w < 480 ? [50, 200, 1000, 5000] : [30, 50, 100, 200, 500, 1000, 2000, 5000, 10000])
-        svg.append(sv('text', { x: g.x(f), y: H - 6, 'text-anchor': 'middle' }, f < 1000 ? f : f / 1000 + 'k'));
+        svg.append(sv('text', { x: g.x(f), y: H - b + 16, 'text-anchor': 'middle' }, f < 1000 ? f : f / 1000 + 'k'));
+    if (o.zones && w >= 560)
+      Z.forEach((z, i) =>
+        svg.append(
+          sv(
+            'text',
+            {
+              x: (g.x(z.lo) + g.x(z.hi)) / 2,
+              y: H - 8,
+              'text-anchor': 'middle',
+              class: i === g.selZone ? 'zone-name sel' : 'zone-name',
+            },
+            z.n,
+          ),
+        ),
+      );
     const used = [];
     g.paths = [];
     for (const L of g.data) {
       const path = sv('path', {
         d: pathD(L),
-        fill: 'none',
-        stroke: L.c,
+        fill: L.fill ? 'var(--pencil-wash)' : 'none',
+        stroke: L.fill ? 'none' : L.c,
         'stroke-width': L.w || 2.4,
         'stroke-dasharray': L.dash || 'none',
         'stroke-linejoin': 'round',
+        'stroke-linecap': 'round',
       });
+      if (L.draw) {
+        path.setAttribute('pathLength', 1);
+        path.classList.add('pencil-draw');
+      }
       g.paths.push(path);
       svg.append(path);
       if (L.n && used.length < 5) {
         const x = l + 8 + used.reduce((s, n) => s + n, 0);
-        const tx = sv('text', { x: 0, y: 0, style: 'font-weight:650;fill:' + (L.tc || L.c) }, L.n);
+        const tx = sv('text', { x: 0, y: 0, class: 'legend', style: 'fill:' + (L.tc || L.c) }, L.n);
         svg.append(tx);
         const tw = tx.getComputedTextLength?.() || L.n.length * 7;
         const row = Math.floor(x + tw > w - 10 ? 1 : 0);
@@ -107,6 +130,13 @@ export function Graph(root, o = {}) {
   g.set = (d) => {
     g.data = d;
     g.draw();
+  };
+  /** Move the pencil-tinted zone without redrawing the paper. */
+  g.setZone = (i) => {
+    if (i === g.selZone) return;
+    g.selZone = i;
+    svg.querySelectorAll('.paper-zone').forEach((r, k) => r.classList.toggle('sel', k === i));
+    svg.querySelectorAll('.zone-name').forEach((t, k) => t.classList.toggle('sel', k === i));
   };
   /** Cheap redraw while dragging: move the existing curves instead of rebuilding the SVG. */
   g.update = (d) => {
