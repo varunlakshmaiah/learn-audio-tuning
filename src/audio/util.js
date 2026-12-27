@@ -30,3 +30,10 @@ export const hz = (f) =>
   f >= 1000 ? (f / 1000).toFixed(f < 9950 ? 1 : 0).replace(/\.0$/, '') + ' kHz' : Math.round(f) + ' Hz';
 
 export const sgn = (g) => (g > 0 ? '+' : g < 0 ? '\u2212' : '') + Math.abs(g).toFixed(1);
+
+/** Read a typed value like "1.5 kHz", "−7.5 dB" or "1,40". NaN when it isn't a number. */
+export function parseValue(text) {
+  const t = String(text).trim().replace('\u2212', '-').replace(',', '.').toLowerCase();
+  const m = /^([-+]?\d*\.?\d+)\s*(k)?/.exec(t);
+  return m ? +m[1] * (m[2] ? 1000 : 1) : NaN;
+}

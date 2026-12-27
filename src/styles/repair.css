@@ -1,0 +1,226 @@
+/* Repair jobs v3: job rail, steps, tools, flat target, error mark, check bar. */
+.repair {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.job-rail {
+  flex: 1 1 240px;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.job-rail h1 {
+  font-size: clamp(28px, 3.2vw, 36px);
+  margin: 0;
+}
+.job-rail .mute {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+#jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.job {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 1px solid transparent;
+  background: none;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+.job small {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.job small .ic {
+  color: var(--ok);
+}
+.job:hover {
+  border-color: var(--rule-strong);
+}
+.job.on {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+}
+.job-main {
+  flex: 999 1 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+#jt {
+  font-size: clamp(28px, 3.4vw, 40px);
+  margin: 0 !important;
+}
+.job-brief {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 12px 16px;
+  display: flex;
+  gap: 10px 28px;
+  flex-wrap: wrap;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.steps li::before {
+  content: counter(step);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid var(--rule-strong);
+  box-sizing: border-box;
+}
+.steps li.cur {
+  color: var(--ink);
+}
+.steps li.cur::before {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.steps li.done {
+  color: var(--ink);
+}
+.steps li.done::before {
+  content: '\2713';
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.job-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+.job-tools .grow {
+  flex: 1;
+}
+#jfb.pass {
+  background: var(--ok-wash);
+  border-color: var(--ok);
+}
+#jfb:not(:empty) {
+  border-top: 0;
+  padding: 12px 14px;
+  background: var(--paper-2);
+  border-radius: var(--radius);
+  margin: 0;
+}
+svg .err-line {
+  stroke: var(--pencil-text);
+  stroke-width: 2;
+}
+svg .err-label {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--pencil-text);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.checkbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+.checkbar .pri {
+  margin-left: auto;
+  min-height: 52px;
+  font-size: 16px;
+  padding: 0 22px;
+}
+.meter {
+  position: relative;
+  width: 200px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--rule);
+}
+.meter span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  background: var(--ink);
+  width: 0;
+}
+.meter i {
+  position: absolute;
+  left: 70%;
+  top: -5px;
+  height: 20px;
+  border-left: 2px dashed var(--target);
+}
+#jlast {
+  font-size: 15px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .job-rail {
+    max-width: none;
+  }
+  #jobs {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+  .job {
+    flex: none;
+    border-color: var(--rule-strong);
+  }
+  .job-rail .mute {
+    display: none;
+  }
+  .steps li {
+    font-size: 13px;
+  }
+  .checkbar .pri {
+    width: 100%;
+  }
+  .meter {
+    flex: 1;
+  }
+}

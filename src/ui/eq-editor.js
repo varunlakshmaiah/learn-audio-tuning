@@ -67,6 +67,7 @@ export function Ed(root, o) {
       e.label = sv('text', { class: 'eq-label' });
       g.svg.append(e.label);
       showLabel(labelI);
+      o.marks?.(g); // callers can annotate the graph, e.g. the biggest error left
       if (focusI >= 0) e.nodes[focusI]?.focus({ preventScroll: true });
     },
   });

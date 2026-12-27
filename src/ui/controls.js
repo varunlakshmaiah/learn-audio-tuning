@@ -1,4 +1,4 @@
-import { el } from '../audio/util.js';
+import { el, parseValue } from '../audio/util.js';
 
 /* ---------- small helpers ---------- */
 export const rich = (t) => {
@@ -16,18 +16,27 @@ export function slider(label, min, max, step, val, fmt, cb, log) {
       max: log ? 1000 : max,
       step: log ? 1 : step,
     }),
-    b = el('b'),
+    // the readout is also a field: type an exact value ("1.5k", "-3") and press Enter
+    b = el('input', { className: 'slv', type: 'text', inputMode: 'decimal', ariaLabel: `${label}, exact value` }),
     w = el('div', { className: 'sl' }, el('label', { htmlFor: id, textContent: label }), b, r),
     get = () => (log ? min * (max / min) ** (r.value / 1000) : +r.value);
   w.put = (v) => {
     r.value = log ? (1000 * Math.log(v / min)) / Math.log(max / min) : v;
-    b.textContent = fmt(v); // the stored value, so slider, chip and graph label agree
+    b.value = fmt(v); // the stored value, so slider, chip and graph label agree
   };
   w.get = get;
   r.oninput = () => {
-    b.textContent = fmt(get());
+    b.value = fmt(get());
     cb(get());
   };
+  b.onchange = () => {
+    const v = parseValue(b.value);
+    if (Number.isNaN(v)) return w.put(get());
+    const c = Math.min(max, Math.max(min, v));
+    w.put(c);
+    cb(c);
+  };
+  b.onfocus = () => b.select();
   w.put(val);
   return w;
 }
