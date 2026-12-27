@@ -19,6 +19,8 @@ Your EQ can be imported and exported as Equalizer APO text, or exported as XML f
 
 ## Get started
 
+Use it online at https://learn-audio-tuning.psyvar.workers.dev, or:
+
 1. Download `index.html` from the latest GitHub release, or build it yourself (see below).
 2. Open it in a modern browser. It is one self-contained file and works offline, straight from disk.
 3. Put on headphones, start at a low volume, and tap a zone on the sound map.
@@ -36,6 +38,8 @@ npm run smoke    # builds, then clicks through every screen in a local Chromium 
 npm run build    # writes dist/index.html, one self-contained file
 npm run deploy   # builds and deploys to Cloudflare Workers (static assets)
 ```
+
+Every push to `main` is tested and deployed to Cloudflare by `.github/workflows/deploy.yml`. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (a token made from the "Edit Cloudflare Workers" template) and `CLOUDFLARE_ACCOUNT_ID`.
 
 `npm run smoke` uses Brave at its default macOS path. Set `CHROME` to another Chromium browser's executable to use that instead.
 
