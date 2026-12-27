@@ -8,7 +8,7 @@ export const dayKey = (d) =>
 export const levelSetToday = (stored, now = new Date()) => stored === dayKey(now);
 
 /** A card with a check-tone button. Returns the card element. */
-export function levelCard({ compact = false } = {}) {
+export function levelCard({ compact = false, inline = false } = {}) {
   const note = el('span', { className: 'lvl-note', role: 'status' }),
     b = el('button', { type: 'button' });
   const paint = () => {
@@ -25,6 +25,14 @@ export function levelCard({ compact = false } = {}) {
   };
   document.addEventListener('playstate', paint);
   paint();
+  if (inline)
+    return el(
+      'p',
+      { className: 'level-inline' },
+      el('span', { textContent: 'Using headphones? Set a quiet level first.' }),
+      b,
+      note,
+    );
   return el(
     'aside',
     { className: 'level-card' + (compact ? ' compact' : '') },

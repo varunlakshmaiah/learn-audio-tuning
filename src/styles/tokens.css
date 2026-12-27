@@ -141,3 +141,8 @@ input[type='checkbox'] {
 #ldemo input[type='range'] {
   accent-color: var(--pencil);
 }
+
+::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}

@@ -3,7 +3,7 @@
 import { curve, pk, resp, FR } from '../audio/filters.js';
 import { clamp, el, hz, sgn } from '../audio/util.js';
 import { zoneOf } from '../audio/zones.js';
-import { btn, slider } from './controls.js';
+import { btn, icon, slider } from './controls.js';
 import { TN, handleAria, handleLabel, handleY, hitTest, nudge, wheelSteps } from './eq-geometry.js';
 import { Graph, sv } from './graph.js';
 
@@ -226,7 +226,7 @@ export function Ed(root, o) {
         x.setAttribute('aria-pressed', i === e.i);
         return x;
       }),
-      btn('Add filter', () => e.add(pk(1000, 0, 1)), 'pri'),
+      btn(o.compact ? '+ Add filter' : 'Add filter', () => e.add(pk(1000, 0, 1)), o.compact ? 'add' : 'pri'),
     );
     chips.lastChild.disabled = e.b.length >= 10;
     const u = btn('Undo', () => {
@@ -243,18 +243,35 @@ export function Ed(root, o) {
       });
     u.disabled = !e.u.length;
     r.disabled = !e.r.length;
-    chips.append(
-      btn('Remove', () => {
-        mark();
-        e.b.splice(e.i, 1);
-        e.last = snap();
-        e.show();
-        fin();
-      }),
-      u,
-      r,
-      btn('Clear all', () => e.load([])),
-    );
+    const remove = btn('Remove', () => {
+      mark();
+      e.b.splice(e.i, 1);
+      e.last = snap();
+      e.show();
+      fin();
+    });
+    if (o.compact) {
+      // compact: Undo and Redo as small icons, Remove inside the filter panel, Clear all lives in the page's menu
+      for (const [x, ic, label] of [
+        [u, 'undo', 'Undo'],
+        [r, 'redo', 'Redo'],
+      ]) {
+        x.replaceChildren(icon(ic));
+        x.className = 'iconbtn';
+        x.setAttribute('aria-label', label);
+      }
+      remove.textContent = 'Remove this filter';
+      remove.className = 'link';
+      chips.append(el('span', { className: 'grow' }), u, r);
+      box.querySelector('.ed-remove')?.remove();
+      box.append(el('div', { className: 'ed-remove' }, remove));
+    } else
+      chips.append(
+        remove,
+        u,
+        r,
+        btn('Clear all', () => e.load([])),
+      );
     box.hidden = !b;
     if (b) {
       ty.value = b.t;

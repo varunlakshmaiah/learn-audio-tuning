@@ -18,7 +18,17 @@ const GROUPS = [
 let group = 'all';
 function card([a, b, z]) {
   const zone = Z[z],
-    c = el('article', { className: 'sym-card' }, el('b', { textContent: a }), el('span', { textContent: b }));
+    d = el(
+      'details',
+      { className: 'sym-row' },
+      el(
+        'summary',
+        {},
+        el('b', { textContent: a }),
+        el('span', { className: 'mute', textContent: zone ? zone.n : 'Not EQ' }),
+      ),
+    );
+  const body = el('div', { className: 'sym-body' }, el('p', { textContent: b }));
   if (zone) {
     const left = logX(zone.lo, 0, 100),
       bar = el(
@@ -29,13 +39,15 @@ function card([a, b, z]) {
     bar.firstChild.style.cssText = `left:${left}%;width:${logX(zone.hi, 0, 100) - left}%`;
     const play = el('button', { type: 'button' }, icon('play'), `Hear ${zone.n.toLowerCase()}`);
     play.onclick = () => hearZone(z);
-    c.append(bar, el('div', { className: 'row' }, play));
-  } else
-    c.append(
-      el('div', { className: 'axis none', role: 'img', ariaLabel: 'Not a frequency problem' }),
-      el('a', { href: '#calcd', textContent: 'Open the delay calculator' }),
-    );
-  return c;
+    body.append(bar, el('div', { className: 'row' }, play));
+  } else if (/delay/i.test(b)) {
+    // only the timing problem points at the delay calculator
+    const go = el('button', { type: 'button', className: 'link', textContent: 'Open the delay calculator' });
+    go.onclick = () => toolTab('calc');
+    body.append(go);
+  }
+  d.append(body);
+  return d;
 }
 export function tools() {
   const q = $('find').value.toLowerCase(),
@@ -61,7 +73,9 @@ export function tools() {
   if (had >= 0) $('symf').children[had].focus();
   $('sym').replaceChildren(...s.map(card));
   if (!s.length) $('sym').textContent = 'No match. Try a simpler word, such as bass, voice or sharp.';
-  $('gl').replaceChildren(...GL.filter(hit).map(([a, b]) => el('p', {}, el('strong', { textContent: a + '. ' }), b)));
+  const g = GL.filter(hit);
+  $('gl').replaceChildren(...g.map(([a, b]) => el('p', {}, el('strong', { textContent: a + '. ' }), b)));
+  if (!g.length) $('gl').textContent = 'No match. Try a simpler word, such as bass, voice or sharp.';
 }
 $('find').oninput = tools;
 calcP($('calcp'));
@@ -107,3 +121,14 @@ calcP($('calcp'));
   );
   up();
 }
+
+// three tabs: symptoms, calculators, glossary
+export function toolTab(k) {
+  for (const t of ['sym', 'calc', 'gl']) {
+    $('tp-' + t).hidden = t !== k;
+    $('tt-' + t).setAttribute('aria-selected', t === k);
+    $('tt-' + t).className = t === k ? 'on' : '';
+  }
+}
+document.querySelectorAll('.ttabs button').forEach((b) => (b.onclick = () => toolTab(b.dataset.tab)));
+toolTab('sym');

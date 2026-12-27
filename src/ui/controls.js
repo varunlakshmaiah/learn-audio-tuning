@@ -72,6 +72,10 @@ const ICONS = {
   pause: '<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" stroke="none"/>',
   stop: '<path d="M6 6h12v12H6z" fill="currentColor" stroke="none"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none"/>',
+  prev: '<path d="M15 5l-7 7 7 7" fill="none"/>',
+  next: '<path d="M9 5l7 7-7 7" fill="none"/>',
+  undo: '<path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" fill="none"/>',
+  redo: '<path d="M15 7l5 5-5 5M20 12H9a5 5 0 0 0 0 10h2" fill="none"/>',
 };
 export function icon(name) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

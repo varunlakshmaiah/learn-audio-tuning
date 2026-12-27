@@ -1,0 +1,203 @@
+/* Now playing: a small floating control that exists only while sound plays. Replaces the player bar. */
+.bar {
+  display: none;
+  position: fixed;
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+  top: auto;
+  z-index: 8;
+  width: auto;
+  max-width: calc(100vw - 40px);
+  padding: 8px 8px 8px 8px;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: nowrap;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  grid-template-columns: none;
+}
+body.audio-on .bar {
+  display: flex;
+}
+body,
+body[data-view='fix'] {
+  padding-bottom: 32px;
+}
+.bar #play {
+  min-width: 76px;
+  min-height: 44px;
+}
+.bar .pstat {
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.bar .pstat b {
+  display: block;
+  font-size: 14px;
+}
+.bar #ptime {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.psettings {
+  position: relative;
+}
+.psettings summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 14px;
+}
+.psettings summary::-webkit-details-marker {
+  display: none;
+}
+.psettings[open] summary {
+  border-color: var(--ink);
+}
+.psettings-menu {
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+  width: 300px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.psettings-menu label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.psettings-menu select {
+  width: 100%;
+  max-width: none !important;
+}
+.psettings-menu input[type='range'] {
+  width: 100%;
+  height: 36px;
+}
+.bar .lbl {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  overflow: visible;
+}
+#volwarn:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  .bar {
+    left: 10px;
+    right: 10px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .bar .pstat {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+  }
+  .bar .pstat b {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar #ptime {
+    display: block;
+  }
+  body,
+  body[data-view='fix'] {
+    padding-bottom: 84px;
+  }
+  body.audio-on {
+    padding-bottom: 150px;
+  }
+}
+
+/* Docked in the top bar on wider screens, so it never covers a page's own buttons. */
+@media (min-width: 901px) {
+  .bar {
+    top: 6px;
+    bottom: auto;
+    right: 24px;
+    padding: 2px 2px 2px 2px;
+    border-width: 1px;
+    gap: 8px;
+  }
+  .bar #play {
+    min-height: 44px;
+  }
+  .psettings-menu {
+    top: 54px;
+    bottom: auto;
+  }
+  body.audio-on {
+    padding-bottom: 32px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .bar .pstat {
+    display: none;
+  }
+}
+/* Narrower screens: above the tab bar or the page bottom, with room reserved so nothing sits under it. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .bar {
+    left: 16px;
+    right: 16px;
+    bottom: 12px;
+  }
+  body.audio-on {
+    padding-bottom: 96px;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .bar {
+    top: 6px;
+    bottom: auto;
+    left: auto;
+    right: 16px;
+    padding: 2px;
+    border-width: 1px;
+    gap: 6px;
+  }
+  .bar .pstat {
+    display: none;
+  }
+  .psettings-menu {
+    top: 54px;
+    bottom: auto;
+  }
+  body.audio-on {
+    padding-bottom: 32px;
+  }
+  body.audio-on #sections .mark {
+    display: none;
+  }
+}
+/* docked in the top bar it never covers content, so on wider screens it is always there */
+@media (min-width: 761px) {
+  .bar {
+    display: flex;
+  }
+}

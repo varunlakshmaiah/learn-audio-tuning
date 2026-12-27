@@ -23,6 +23,7 @@ export function route() {
       if (view) scrollTo(0, 0);
     }
     view = v;
+    document.body.dataset.view = v;
     document.querySelectorAll('.view').forEach((s) => s.classList.toggle('show', s.id === 'v-' + v));
     document.querySelectorAll('#sections a').forEach((a) => {
       if (a.hash === '#' + v) {

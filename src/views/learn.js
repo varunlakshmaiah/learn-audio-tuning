@@ -73,10 +73,10 @@ export function home() {
       const items = LS.map((l, k) => [l, k]).filter((x) => x[0].s === grp),
         done = items.filter(([, k]) => P.les[k]).length,
         here = items.some(([, k]) => k === nextLesson);
-      return el(
-        'li',
+      const d = el(
+        'details',
         { className: 'route-group' + (done === items.length ? ' done' : here ? ' here' : '') },
-        el('h3', {}, grp, el('small', { textContent: `${done} of ${items.length}` })),
+        el('summary', {}, el('b', { textContent: grp }), el('small', { textContent: `${done} of ${items.length}` })),
         el(
           'ol',
           {},
@@ -90,6 +90,8 @@ export function home() {
           }),
         ),
       );
+      d.open = here || (nextLesson < 0 && grp === 'Fix it');
+      return d;
     }),
   );
   $('practice').replaceChildren(
@@ -148,8 +150,8 @@ export function openLesson(i) {
     'Fix it': ['#fix', 'Put it to work in a repair job'],
   };
   [$('lpractice').href, $('lpractice').textContent] = PRACTICE[l.s] || PRACTICE['Hear it'];
+  lessonStep('read');
   $('lquiz').replaceChildren(
-    el('h2', { textContent: 'Check yourself' }),
     ...l.q.map(([q, o, a, w]) => {
       const fb = el('p', { role: 'status' }),
         bs = o.map((t, k) =>
@@ -229,13 +231,13 @@ export const abBtn = (a, b, fa, fb) => {
 };
 
 // the quiet-level card on the Learn first screen
-$('levelslot').replaceChildren(levelCard());
+$('levelslot').replaceChildren(levelCard({ inline: true }));
 
 // number keys answer the lesson question while a lesson is open
 addEventListener('keydown', (e) => {
   if (cur < 0 || $('lesson').hidden || !$('v-learn').classList.contains('show') || e.altKey || e.ctrlKey || e.metaKey)
     return;
-  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if ($('ls-check').hidden || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; // only on the Check step
   const n = +e.key;
   const opts = $('lquiz').querySelectorAll('button');
   if (n >= 1 && n <= opts.length) {
@@ -244,3 +246,20 @@ addEventListener('keydown', (e) => {
     opts[n - 1].focus();
   }
 });
+
+// a lesson is three steps shown one at a time: Read, Try it, Check yourself
+function lessonStep(step) {
+  for (const k of ['read', 'try', 'check']) {
+    $('ls-' + k).hidden = k !== step;
+    $('lt-' + k).setAttribute('aria-selected', k === step);
+    $('lt-' + k).className = k === step ? 'on' : '';
+  }
+}
+document.querySelectorAll('.lsteps button').forEach((b) => (b.onclick = () => lessonStep(b.dataset.step)));
+document.querySelectorAll('#lesson [data-go]').forEach(
+  (b) =>
+    (b.onclick = () => {
+      lessonStep(b.dataset.go);
+      document.querySelector('.lesson-top').scrollIntoView({ block: 'start' });
+    }),
+);

@@ -77,3 +77,124 @@
 #sym .sym-card .axis {
   height: 10px;
 }
+
+/* ---- simplified Toolbox: three tabs, one-line problems that open ---- */
+.tool2 {
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.tool2 h1 {
+  margin: 0;
+}
+.ttabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--rule-strong);
+  flex-wrap: wrap;
+}
+.ttabs button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.ttabs button.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  background: none;
+}
+.tpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tpanel[hidden] {
+  display: none;
+}
+.tpanel > p {
+  margin: 0;
+}
+.tool2 #sym {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.sym-row {
+  border-top: 1px solid var(--rule-strong);
+}
+.sym-row:last-child {
+  border-bottom: 1px solid var(--rule-strong);
+}
+.sym-row summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.sym-row summary::-webkit-details-marker {
+  display: none;
+}
+.sym-row summary .mute {
+  font-size: 13px;
+}
+.sym-row summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(45deg);
+  margin: 0 4px 3px 0;
+  flex: none;
+}
+.sym-row[open] summary::after {
+  transform: rotate(-135deg);
+  margin-bottom: -3px;
+}
+.sym-row summary b {
+  flex: 1;
+}
+.sym-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 16px;
+}
+.sym-body p {
+  margin: 0;
+}
+.sym-body .axis {
+  position: relative;
+  height: 10px;
+  background: var(--paper-2);
+  border-radius: 2px;
+  max-width: 520px;
+}
+.sym-body .axis i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--ink);
+  border-radius: 2px;
+}
+.sym-body button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tool2 #calcs {
+  gap: 32px;
+}
+.tool2 #find {
+  max-width: 520px;
+  margin: 0;
+}

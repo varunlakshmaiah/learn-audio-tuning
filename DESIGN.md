@@ -113,7 +113,7 @@ components:
 
 **Creative North Star: "The Plotting Sheet"**
 
-The whole app is drawn on the paper a frequency response is plotted on. The ground is printed semi-log graph paper: true logarithmic vertical rulings from 20 Hz to 20 kHz, heavy at each decade and light at 2 through 9, in pale green on near-white paper. Dark green-black ink carries text, structure and measured curves. Red pencil is everything the learner owns. A second, blue ink marks targets. The dark theme is not a different skin; it is the same sheet as a night print, switched by a `prefers-color-scheme` media query from one set of tokens.
+The whole app is drawn on the paper a frequency response is plotted on. The ground is plain near-white paper; the semi-log graph paper (true logarithmic rulings from 20 Hz to 20 kHz, heavy at each decade, light at 2 through 9, pale green) is printed only inside the plots: the sound map, every EQ graph and the ear heatmap. Dark green-black ink carries text, structure and measured curves. Red pencil is everything the learner owns. A second, blue ink marks targets. The dark theme is not a different skin; it is the same sheet as a night print, switched by a `prefers-color-scheme` media query from one set of tokens.
 
 Density is that of a working instrument page: hairline borders, small 3px corners, tabular figures everywhere a number can change, and no decoration that is not also a measurement. Every chart, the sound map and the ear heatmap share one continuous log-frequency axis, so a zone sits in the same column wherever it appears. The system refuses the dark glowing-plugin EQ and the pastel edtech card grid.
 
@@ -178,7 +178,7 @@ A printed sheet: green-black ink on near-white green paper, pale green rulings, 
 
 ## Layout
 
-Content sits in a single column capped at 1180px, with bands padded clamp(24px, 4vw, 52px) vertically and max(5vw, 16px) at the sides. Flexible rows wrap with a 10px gap; multi-column groups use an auto-fit grid with 330px minimum columns and a clamp(20px, 3vw, 40px) gap. The top bar is sticky with a 2px ink rule beneath it; the player is docked at the bottom as a paper strip with a 2px ink rule above it, and the body reserves 132px for it.
+Content sits in a single column capped at 1180px, with bands padded clamp(24px, 4vw, 52px) vertically and max(5vw, 16px) at the sides. Flexible rows wrap with a 10px gap; multi-column groups use an auto-fit grid with 330px minimum columns and a clamp(20px, 3vw, 40px) gap. The top bar is sticky with a 2px ink rule beneath it. There is no player bar: a small now-playing control (Play/Stop, title and time, a Sound menu with source, position and volume) is docked at the right of the top bar on screens wider than 760px and sits above the tab bar on phones once anything has played. Each page does one job at a time: steps (Repair: hear it, fix it; lessons: Read, Try it, Check yourself; Tune my music: three numbered steps), tabs (Toolbox) and disclosures (course groups, Go deeper, More menus) hold the rest.
 
 The printed paper sits behind the whole Learn first screen and behind every other section head, where it fades out (mask to transparent) before the work area so controls never sit on busy rulings. Horizontal rulings fall every 32px.
 
@@ -243,6 +243,10 @@ Results on the same log axis: an ink bar per zone over a 2px ink baseline; zones
 **Compare control.** Every A/B moment uses one control: two halves (for example Before | After my EQ) in a 2px ink frame. Choosing a half starts playback; only the half that is playing is marked, with an ink underline and a drawn pause icon; pressing it again stops. Keys A and B. A status line says what is playing or that the song is loading.
 
 ## Do's and Don'ts
+
+- **Do** give each page one job and one solid primary; put the rest behind a step, a tab, a More menu or a disclosure.
+- **Don't** box things to separate them. Only the plot and the Compare control are framed; use space, type weight and a 1px rule otherwise.
+- **Don't** print rulings behind text; graph paper lives inside plots.
 
 ### Do:
 - **Do** draw every frequency axis with the shared log rulings (20 Hz-20 kHz, heavy decades at 100, 1k and 10k) so zone columns align across views.

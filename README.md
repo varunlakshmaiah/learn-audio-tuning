@@ -11,17 +11,22 @@ It's for three kinds of learner:
 
 Everything runs in your browser. There is no server and no tracking, and songs you load never leave your device.
 
-![Learn home: the sound map on semi-log chart paper, with Body chosen](docs/screenshots/learn.png)
+![Learn home: one Start button and the sound map](docs/screenshots/learn.png)
 
 ## What you can do
 
+Every page does one thing at a time, and everything else waits behind a step, a tab or a **More** menu.
+
 | | |
 |---|---|
-| **Learn**: 14 five-minute lessons, each with a plain explanation, the must-know technical terms, a live demo that stays in view, and a question. | ![A lesson with its Try it now panel](docs/screenshots/lesson.png) |
-| **Train your ear**: four listening games ("Which zone changed?", "Find the frequency", "How many dB?", "Copy the EQ") with six levels that repeat your weak zones. Compare Original and Changed with one control: choose a side and it plays. Keys: A and B to compare, 1 to 9 to answer, Enter for the next question. | ![The ear game after a right answer](docs/screenshots/train-your-ear.png) |
-| **Repair jobs**: eight badly tuned systems to fix with a parametric EQ, scored out of 100. The flat target is always drawn, and the biggest error left is marked on the graph. Type exact values or drag the handles. | ![A repair job after Check my repair](docs/screenshots/repair-jobs.png) |
-| **Tune my music**: load a song to see its loudness, balance and stereo width, and tune it live with loudness-matched A/B. **From a measurement**: load a REW text export, choose a car, room or flat target, and follow a coach that suggests one move at a time. | ![Tuning the example car with the Coach](docs/screenshots/tune-from-a-measurement.png) |
-| **Toolbox**: find the problem in plain words ("boomy", "harsh", "S sounds sting") and hear the zone it lives in. Also a power calculator, a speaker-delay calculator and a glossary. | ![The Toolbox symptom finder](docs/screenshots/toolbox.png) |
+| **Learn**: one button starts your next five-minute lesson. Below it, the sound map: tap a zone to hear only that part of the song and read what it does. | ![Learn: tap a zone on the sound map](docs/screenshots/learn-zone.png) |
+| **Lessons** come in three steps: **Read**, **Try it** (a live demo), **Check yourself**. Technical terms wait behind "Go deeper". | ![A lesson on its Try it step](docs/screenshots/lesson.png) |
+| **Train your ear**: four listening games with six levels that repeat your weak zones. Choose Original or Changed and it plays. Keys: A and B to compare, 1 to 9 to answer, Enter for the next question. | ![The ear game after a right answer](docs/screenshots/train-your-ear.png) |
+| **Repair jobs**: eight badly tuned systems. First hear the problem (Natural vs Broken), then fix it with a parametric EQ against a drawn target, and check your score out of 100. The biggest error left is marked on the graph. | ![A repair job after Check my repair](docs/screenshots/repair-jobs.png) |
+| **Tune my music** in three steps: choose a song or a [REW](https://www.roomeqwizard.com/) measurement (car, room or flat target), tune it with a coach that suggests one move at a time, then take the EQ with you. | ![Tuning the example car with the Coach](docs/screenshots/tune-from-a-measurement.png) |
+| **Toolbox**: find the problem in plain words ("boomy", "harsh", "S sounds sting") and hear the zone it lives in, plus a power calculator, a speaker-delay calculator and a glossary, each on its own tab. | ![The Toolbox symptom finder](docs/screenshots/toolbox.png) |
+
+While sound plays, a small **now-playing** control in the top bar (above the tab bar on phones) lets you stop, switch to pink noise or your own song, seek and set the volume.
 
 Your EQ can be imported and exported as Equalizer APO text, or exported as XML for FiiO Control.
 
@@ -41,7 +46,7 @@ The app works on phones (with a bottom tab bar) and on Android car head-unit bro
 
 ## Design
 
-The interface is drawn on semi-log chart paper, the paper a frequency response is plotted on. One shared logarithmic frequency axis runs through the sound map, the ear heatmap and every EQ graph. The colours have fixed jobs: ink is fact, red pencil is only your own marks (your EQ, your chosen zone, your answers), and dashed blue is the target.
+The interface is plain paper with semi-log chart paper, the paper a frequency response is plotted on, printed only inside the plots. One shared logarithmic frequency axis runs through the sound map, the ear heatmap and every EQ graph. The colours have fixed jobs: ink is fact, red pencil is only your own marks (your EQ, your chosen zone, your answers), and dashed blue is the target.
 
 - [DESIGN.md](DESIGN.md): the design system (colours, type, components and rules), with tokens in [.impeccable/design.json](.impeccable/design.json)
 - [docs/design/mockups/](docs/design/mockups/): the approved redesign mockups for every page, exported from the design canvas
