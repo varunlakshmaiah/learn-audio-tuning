@@ -127,10 +127,10 @@ Density is that of a working instrument page: hairline borders, small 3px corner
 
 ## Colors
 
-A printed sheet: green-black ink on near-white green paper, pale green rulings, one red pencil and one blue target ink. Each light token has a `-night` partner; the source is a single `light-dark()` pair per role in `src/styles/tokens.css`.
+A printed sheet: green-black ink on near-white green paper, pale green rulings, one red pencil and one blue target ink. Each light token has a `-night` partner; the source is one light and one night value per role in `src/styles/tokens.css`.
 
 ### Primary
-- **Red Pencil** (pencil / pencil-night): the learner's marks only. The EQ trace, the selected filter handle, the selected zone column and its 4px base rule, range and checkbox accents, the A/B switch when on, the text caret. Never used for a plain primary action.
+- **Red Pencil** (pencil / pencil-night): the learner's marks only: the EQ trace, the selected filter handle and its chip, the selected zone column and its 4px base rule, EQ and lesson-demo sliders, and their chosen answer. Never a selected tab, a current page, the player or a warning.
 - **Pencil Lead Text** (pencil-text / pencil-text-night): pencil when it has to be read as text: selected zone names, the floating EQ readout, the weakest zones on the heatmap. 6.6:1 on paper (7.8:1 night).
 - **Pencil Wash** (pencil-wash / pencil-wash-night): the translucent fill under a selected chip or segmented option, the drop zone while dragging a file, text selection. Zone tints mix pencil at 7-12% into transparent.
 
@@ -154,7 +154,7 @@ A printed sheet: green-black ink on near-white green paper, pale green rulings, 
 
 **The Three Inks Rule.** Solid ink is fact, pencil is the learner, dashed blue is the target. A new curve picks one of these roles before it picks a colour.
 
-**The Same Sheet Rule.** Every colour is a `light-dark()` pair. A new colour that exists in only one theme is a bug.
+**The Same Sheet Rule.** Every colour has a light and a night value, set in `tokens.css` by a plain `prefers-color-scheme` media query (not `light-dark()`, so Chrome 80 head units still get both). A new colour that exists in only one theme is a bug.
 
 ## Typography
 
@@ -201,11 +201,11 @@ Small, near-square corners (3px) on every button, input, card and sheet; nav lin
 Plain, printed, and quiet until pressed.
 - **Shape:** near-square (3px), at least 44px tall, padding 8px 15px.
 - **Default:** paper background, 1px control-line border, ink text. Hover darkens the border to ink.
-- **Primary:** solid ink with paper text; hover softens to faded ink. One per task (Check my repair, Add filter, Play, Hear only a zone).
+- **Primary:** solid ink with paper text; hover softens to faded ink. One per screen: the page's own action (Start, Next question, Check my repair, Choose a song, Show and apply my move). The player's Play is an ink outline so it never competes.
 - **Disabled:** 45% opacity.
 
 ### Chips and segmented choices
-- **Selected:** pencil wash fill, 2px pencil border, ink text at 650. This covers EQ filter chips and any selected plain choice.
+- **Selected:** an ink outline (2px) or an ink underline, ink text at 650. This covers tabs, mode cards, filters, jobs and the current page. The EQ filter chip is the one exception: it is circled in pencil because it is the learner's own filter.
 - **Unselected:** the default button.
 
 ### Cards / Containers
@@ -222,7 +222,7 @@ Plain, printed, and quiet until pressed.
 
 ### Navigation
 - **Style:** paper top bar with a 2px ink rule beneath. Wordmark at 760, wdth 118%.
-- **Links:** ink, square, padding 17px 12px 14px, a 3px transparent underline. Hover shows the decade ruling as the underline; the current section is underlined in pencil.
+- **Links:** ink, square, padding 17px 12px 14px, a 3px transparent underline. Hover shows the decade ruling as the underline; the current section is underlined in ink. On phones the section links become a bottom tab bar with drawn icons.
 - **Mobile:** links scroll horizontally under the pinned wordmark with a right-edge fade.
 
 ### EQ Graph (signature)
@@ -240,7 +240,7 @@ The first screen is a sheet: the practice song's measured curve in 2.5px ink acr
 Results on the same log axis: an ink bar per zone over a 2px ink baseline; zones the learner is weakest in turn pencil, with pencil-text names.
 
 ### A/B Switch
-A real switch inside a 2px ink-bordered button: a rounded track in decade ruling with a paper thumb that slides (0.18s) and turns the track pencil when the learner's EQ is bypassed.
+**Compare control.** Every A/B moment uses one control: two halves (for example Before | After my EQ) in a 2px ink frame. Choosing a half starts playback; only the half that is playing is marked, with an ink underline and a drawn pause icon; pressing it again stops. Keys A and B. A status line says what is playing or that the song is loading.
 
 ## Do's and Don'ts
 
@@ -248,7 +248,7 @@ A real switch inside a 2px ink-bordered button: a rounded track in decade ruling
 - **Do** draw every frequency axis with the shared log rulings (20 Hz-20 kHz, heavy decades at 100, 1k and 10k) so zone columns align across views.
 - **Do** keep pencil for the learner's own work and solid ink for the one primary action.
 - **Do** dash targets in target blue, and dash anything that is "not yours yet" (bypassed filters, the broken system) in faded ink.
-- **Do** define every new colour as a light-dark() pair and check it against both papers (text at least 4.5:1, control borders at least 3:1).
+- **Do** define every new colour for both themes in tokens.css and check it against both papers (text at least 4.5:1, control borders at least 3:1).
 - **Do** use tabular numerals for every changing number and 44px minimum targets.
 - **Do** give any new motion a reduced-motion state that shows the end result.
 
