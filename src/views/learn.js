@@ -6,6 +6,7 @@ import { LS } from '../content/lessons.js';
 import { P, save } from '../progress.js';
 import { go } from '../router.js';
 import { btn, pick, rich } from '../ui/controls.js';
+import { levelCard } from '../ui/level-check.js';
 import { DEMO } from './demos.js';
 import { E } from './ear.js';
 import { J } from './fix.js';
@@ -33,13 +34,6 @@ export function home() {
   $('nc-learn').textContent = `${d}/${LS.length}`;
   $('nc-fix').textContent = `${j}/${JOBS.length}`;
   $('nc-ear').textContent = t[1] ? `${Math.round((100 * t[0]) / t[1])}%` : '';
-  $('prog').replaceChildren(
-    ...[
-      [`${d} of ${LS.length}`, 'lessons done'],
-      [t[1] ? Math.round((100 * t[0]) / t[1]) + '%' : 'Not yet', 'ear training answers right'],
-      [`${j} of ${JOBS.length}`, 'repair jobs passed'],
-    ].map(([a, b]) => el('span', {}, el('b', { textContent: a }), ' ' + b)),
-  );
   const i = LS.findIndex((_, i) => !P.les[i]);
   let a, why, f;
   if (i >= 0 && (i < 3 || t[1] >= 8 * Math.floor(i / 3))) {
@@ -73,35 +67,45 @@ export function home() {
   $('next').textContent = a;
   $('nextwhy').textContent = why;
   $('next').onclick = f;
+  const nextLesson = LS.findIndex((_, k) => !P.les[k]);
   $('path').replaceChildren(
-    ...['Hear it', 'Shape it', 'Measure it', 'Fix it'].map((s) =>
-      el(
-        'div',
-        {},
-        el(
-          'h3',
-          {},
-          s,
-          el('small', {
-            textContent: (() => {
-              const g = LS.map((l, i) => [l, i]).filter((x) => x[0].s === s);
-              return `${g.filter(([, i]) => P.les[i]).length} of ${g.length}`;
-            })(),
-          }),
-        ),
+    ...['Hear it', 'Shape it', 'Measure it', 'Fix it'].map((grp) => {
+      const items = LS.map((l, k) => [l, k]).filter((x) => x[0].s === grp),
+        done = items.filter(([, k]) => P.les[k]).length,
+        here = items.some(([, k]) => k === nextLesson);
+      return el(
+        'li',
+        { className: 'route-group' + (done === items.length ? ' done' : here ? ' here' : '') },
+        el('h3', {}, grp, el('small', { textContent: `${done} of ${items.length}` })),
         el(
           'ol',
           {},
-          ...LS.map((l, i) => [l, i])
-            .filter((x) => x[0].s === s)
-            .map(([l, i]) => {
-              const b = btn('', () => go('lesson-' + (i + 1)));
-              b.append(el('span', { textContent: l.n }));
-              if (P.les[i]) b.append(el('em', { textContent: 'Done' }));
-              return el('li', {}, b);
-            }),
+          ...items.map(([l, k]) => {
+            const b = btn('', () => go('lesson-' + (k + 1)), k === nextLesson ? 'here' : '');
+            b.append(el('span', { textContent: l.n }));
+            if (P.les[k]) b.append(el('em', { textContent: '✓ Done' }));
+            else if (k === nextLesson)
+              b.append(el('em', { className: 'here-mark', textContent: 'You are here · 5 min' }));
+            return el('li', {}, b);
+          }),
         ),
-      ),
+      );
+    }),
+  );
+  $('practice').replaceChildren(
+    el(
+      'a',
+      { href: '#ear', className: 'practice-card' },
+      el('b', { textContent: 'Train your ear' }),
+      el('span', { textContent: t[1] ? `${t[0]} of ${t[1]} answers right so far` : 'Ten minutes a day works best' }),
+      el('strong', { textContent: 'Start a round →' }),
+    ),
+    el(
+      'a',
+      { href: '#fix', className: 'practice-card' },
+      el('b', { textContent: 'Repair jobs' }),
+      el('span', { textContent: `${j} of ${JOBS.length} passed` }),
+      el('strong', { textContent: 'See the jobs →' }),
     ),
   );
 }
@@ -171,3 +175,6 @@ export const abBtn = (a, b, fa, fb) => {
   );
   return r;
 };
+
+// the quiet-level card on the Learn first screen
+$('levelslot').replaceChildren(levelCard());

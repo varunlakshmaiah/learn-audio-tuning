@@ -13,20 +13,23 @@
   <div class="sheet-head">
    <div class="sheet-intro">
     <h1>Learn to tune sound</h1>
-    <p>Every sound you hear sits somewhere on this map, from deep rumble on the left to sparkle on the right. Tap a zone to hear only that part of a song. Use headphones if you can, because phone speakers can't play the first two.</p>
-    <p class="sheet-go"><button class="pri" id="mapgo"></button></p>
+    <p>Every sound you hear sits somewhere on the map below, from deep rumble on the left to sparkle on the right. Use headphones if you can, because phone speakers can't play the first two zones.</p>
+    <p class="next-row"><button class="pri" id="next">Start</button> <span class="mute" id="nextwhy"></span></p>
+    <p class="map-go"><button class="link" id="mapgo"></button></p>
+   </div>
+   <div id="levelslot"></div>
+  </div>
+  <div class="sheet" id="sheet">
+   <div class="sheet-plot">
+    <svg id="sheetsvg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="map" id="map" role="group" aria-label="Map of sound zones. Choose a zone to hear only that part of the song."></div>
    </div>
    <aside class="sheet-card" id="zinfo" aria-live="polite"></aside>
   </div>
-  <div class="sheet" id="sheet">
-   <svg id="sheetsvg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
-   <div class="map" id="map" role="group" aria-label="Map of sound zones"></div>
-  </div>
  </div></div>
- <div class="band" id="home"><div class="in">
-  <div class="prog" id="prog"></div>
-  <p class="next-row" style="margin:22px 0 30px"><button class="pri" id="next">Start</button> <span class="mute" id="nextwhy"></span></p>
-  <div class="path" id="path"></div>
+ <div class="band" id="home"><div class="in course">
+  <div class="course-main"><h2>Your course</h2><ol class="route" id="path"></ol></div>
+  <aside class="course-side"><h2>Practice alongside</h2><div id="practice"></div></aside>
  </div></div>
  <div class="band" id="lesson" hidden><div class="in">
   <p><button id="lback">All lessons</button></p>
