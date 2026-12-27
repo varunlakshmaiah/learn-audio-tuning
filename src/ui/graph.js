@@ -26,7 +26,7 @@ export function Graph(root, o = {}) {
       role: 'img',
       'aria-label': o.label || 'Frequency response graph',
     });
-  wrap.style.cssText = 'position:relative;touch-action:pan-y';
+  wrap.style.cssText = `position:relative;touch-action:${o.handles ? 'none' : 'pan-y'}`;
   cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
   wrap.append(cv, svg);
   root.append(wrap);

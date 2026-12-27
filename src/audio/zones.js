@@ -90,8 +90,7 @@ export const Z = [
   },
 ];
 
-export const zoneOf = (f) =>
-  Math.max(
-    0,
-    Z.findIndex((z) => f < z.hi),
-  );
+export const zoneOf = (f) => {
+  const i = Z.findIndex((z) => f < z.hi);
+  return i < 0 ? Z.length - 1 : i; // 20 kHz and above belong to Air
+};

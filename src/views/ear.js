@@ -261,7 +261,7 @@ export function ask() {
       bands: [pk(1000, 0, 1)],
       lines: (e) => [
         { y: e.sum, c: 'var(--hot)', tc: 'var(--hott)', w: 3, n: 'Mine' },
-        ...(done ? [{ y: ty, c: 'var(--link)', dash: '6 5', n: 'Target' }] : []),
+        ...(done ? [{ y: ty, c: 'var(--target)', dash: '6 5', n: 'Target' }] : []),
       ],
       change: (e) => {
         if (side) A.set({ e: e.b, pre: autopre(e.b), match: 1 });

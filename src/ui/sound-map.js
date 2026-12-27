@@ -63,6 +63,7 @@ function paintSheet(sel) {
 
 export function paintMap() {
   paintSheet(solo);
+  const had = [...$('map').children].indexOf(document.activeElement);
   $('map').replaceChildren(
     ...Z.map((z, i) => {
       const left = logX(z.lo, 0, 100),
@@ -79,6 +80,7 @@ export function paintMap() {
       return b;
     }),
   );
+  if (had >= 0) $('map').children[had].focus();
   const k = solo < 0 ? 2 : solo,
     q = Z[k];
   $('mapgo').textContent = solo < 0 ? `Hear only ${q.n.toLowerCase()}` : 'Hear the whole song';

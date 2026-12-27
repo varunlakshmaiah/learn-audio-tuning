@@ -40,6 +40,16 @@ export function nudge(band, key, shift) {
   return b;
 }
 
+/**
+ * Wheel to Q steps: one step per 60px of scrolling, so a trackpad flick moves Q a few notches.
+ * Returns [steps, leftover px]; positive steps = scrolled up = narrower.
+ */
+export function wheelSteps(acc, deltaY, deltaMode) {
+  const total = acc + deltaY * (deltaMode === 1 ? 16 : 1);
+  const steps = Math.trunc(-total / 60) || 0; // no negative zero
+  return [steps, total + steps * 60];
+}
+
 /** Pencil label shown beside a dragged handle, e.g. "Body · 450 Hz · −4.5 dB". */
 export const handleLabel = (b) => `${Z[zoneOf(b.f)].n} · ${hz(b.f)} · ${isPass(b) ? TN[b.t] : sgn(b.g) + ' dB'}`;
 

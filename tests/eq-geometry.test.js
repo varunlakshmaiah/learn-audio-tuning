@@ -70,3 +70,18 @@ test('handleLabel names the zone so dragging teaches it', () => {
 test('handleAria reads well in a screen reader', () => {
   assert.equal(handleAria(pk(450, -4.5, 1), 1), 'Filter 2, peak, 450 hertz, minus 4.5 dB, in Body');
 });
+
+import { wheelSteps } from '../src/ui/eq-geometry.js';
+
+test('wheelSteps turns one trackpad flick into a few Q steps, not dozens', () => {
+  let acc = 0,
+    steps = 0;
+  for (let i = 0; i < 40; i++) {
+    const [s, rest] = wheelSteps(acc, -6, 0);
+    steps += s;
+    acc = rest;
+  } // 240px of small deltas
+  assert.equal(steps, 4); // up = narrower: positive steps, one per 60px
+  assert.deepEqual(wheelSteps(0, 120, 0), [-2, 0]);
+  assert.deepEqual(wheelSteps(0, 3, 1), [0, 48]); // line mode: 3 lines ≈ 48px
+});

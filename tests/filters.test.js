@@ -46,3 +46,9 @@ test('analyse matches v1 on a synthetic stereo sine', () => {
   };
   cmp(JSON.parse(JSON.stringify(out)), golden.analyse, 'analyse');
 });
+
+test('zoneOf puts the top of the range in Air, not Sub bass', async () => {
+  const { Z } = await import('../src/audio/zones.js');
+  assert.equal(zoneOf(20000), Z.length - 1);
+  assert.equal(zoneOf(25000), Z.length - 1);
+});

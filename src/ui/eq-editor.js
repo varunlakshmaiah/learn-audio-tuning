@@ -4,7 +4,7 @@ import { curve, pk, resp, FR } from '../audio/filters.js';
 import { clamp, el, hz, sgn } from '../audio/util.js';
 import { zoneOf } from '../audio/zones.js';
 import { btn, slider } from './controls.js';
-import { TN, handleAria, handleLabel, handleY, hitTest, nudge } from './eq-geometry.js';
+import { TN, handleAria, handleLabel, handleY, hitTest, nudge, wheelSteps } from './eq-geometry.js';
 import { Graph, sv } from './graph.js';
 
 export { TN };
@@ -37,6 +37,7 @@ export function Ed(root, o) {
   const g = Graph(root, {
     h: o.h || 340,
     live: 1,
+    handles: 1,
     zones: 1,
     range: o.range,
     label: 'Equaliser graph. Drag a handle, or Tab to it and use the arrow keys. [ and ] change Q.',
@@ -363,9 +364,14 @@ export function Ed(root, o) {
         b = e.b[e.i];
       if (!usesQ(b) || hitTest(e.b, x, y, g) !== e.i) return;
       ev.preventDefault();
-      if (Date.now() - (e.wheelT || 0) > 400) mark(); // one undo step per scroll gesture
+      if (Date.now() - (e.wheelT || 0) > 400) {
+        mark(); // one undo step per scroll gesture
+        e.wheelAcc = 0;
+      }
       e.wheelT = Date.now();
-      e.b[e.i] = nudge(b, ev.deltaY < 0 ? ']' : '[', false);
+      const [steps, rest] = wheelSteps(e.wheelAcc || 0, ev.deltaY, ev.deltaMode);
+      e.wheelAcc = rest;
+      for (let n = 0; n < Math.abs(steps); n++) e.b[e.i] = nudge(e.b[e.i], steps > 0 ? ']' : '[', false);
       e.last = snap();
       q.put(e.b[e.i].q);
       fin(true);
