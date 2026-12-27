@@ -10,3 +10,13 @@ test('the build is one self-contained index.html with no outside requests', () =
   for (const bad of ['src="http', 'href="http', '<script src=', 'fonts.googleapis'])
     assert.ok(!html.includes(bad), `found ${bad}`);
 });
+
+test('the build avoids features that older Android head-unit browsers lack', () => {
+  const html = readFileSync('dist/index.html', 'utf8');
+  for (const bad of ['light-dark(', 'color-mix(', ':has(', '||=', '??=', '.at(-1)', 'inset:'])
+    assert.ok(!html.includes(bad), `found ${bad}`);
+  assert.ok(
+    html.includes('replaceChildren=function') || /replaceChildren\s*=/.test(html),
+    'replaceChildren fallback missing',
+  );
+});

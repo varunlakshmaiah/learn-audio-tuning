@@ -77,7 +77,7 @@ export const smooth = (y, oct) => {
 export const interp = (pts) =>
   FR.map((f) => {
     const i = pts.findIndex((p) => p[0] >= f);
-    if (i < 0) return pts.at(-1)[1];
+    if (i < 0) return pts[pts.length - 1][1];
     if (!i) return pts[0][1];
     const [a, b] = [pts[i - 1], pts[i]];
     const k = Math.log(f / a[0]) / Math.log(b[0] / a[0]);

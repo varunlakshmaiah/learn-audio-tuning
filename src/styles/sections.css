@@ -208,7 +208,7 @@ details summary {
   overflow: hidden;
 }
 #hero {
-  min-height: calc(100svh - 62px - 70px);
+  min-height: calc(100vh - 62px - 70px);
 }
 
 /* Selected states are circled in pencil; solid ink stays for the one primary action. */
@@ -241,6 +241,7 @@ nav .mark {
 }
 @media (max-width: 760px) {
   nav {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
   }
   nav .mark {
@@ -278,7 +279,7 @@ nav .mark {
   font-variant-numeric: tabular-nums;
 }
 
-#home p:has(#next) {
+#home .next-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -321,11 +322,13 @@ details.io[open] summary::before {
 .view > .band:first-child .ruled-bg {
   bottom: auto;
   height: 340px;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
   mask-image: linear-gradient(#000 55%, transparent);
 }
 #hero .ruled-bg {
   bottom: calc(-1 * clamp(24px, 4vw, 52px));
   height: calc(100% + 2 * clamp(24px, 4vw, 52px));
+  -webkit-mask-image: linear-gradient(#000 85%, transparent);
   mask-image: linear-gradient(#000 85%, transparent);
 }
 .graph svg {

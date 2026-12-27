@@ -17,7 +17,7 @@
   fill: var(--paper-2);
 }
 .paper-zone.sel {
-  fill: color-mix(in srgb, var(--pencil) 9%, transparent);
+  fill: var(--pencil-zone);
 }
 svg .zone-name {
   font-size: 12px;

@@ -34,7 +34,7 @@ const node = (t, a) => {
 };
 // Typical balance of a song across the zones (Z[].h), drawn as one ink line through each zone's centre.
 const yOf = (h) => FLOOR - (h / 100) * (FLOOR - TOP - 20);
-const PTS = [[0, yOf(Z[0].h)], ...Z.map((z) => [logX(z.c, 0, W), yOf(z.h)]), [W, yOf(Z.at(-1).h)]];
+const PTS = [[0, yOf(Z[0].h)], ...Z.map((z) => [logX(z.c, 0, W), yOf(z.h)]), [W, yOf(Z[Z.length - 1].h)]];
 const LINE = monotonePath(PTS);
 
 function paintSheet(sel) {

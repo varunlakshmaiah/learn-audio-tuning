@@ -79,7 +79,7 @@
   vector-effect: non-scaling-stroke;
 }
 .sheet .paper-zone.sel {
-  fill: color-mix(in srgb, var(--pencil) 7%, transparent);
+  fill: var(--pencil-zone);
 }
 .sheet-ink {
   fill: none;
@@ -94,7 +94,7 @@
   stroke-linecap: round;
 }
 .sheet-wash {
-  fill: color-mix(in srgb, var(--pencil) 12%, transparent);
+  fill: var(--pencil-fill);
   stroke: none;
 }
 
@@ -133,7 +133,7 @@
   pointer-events: none;
 }
 .sheet .map button:hover {
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  background: var(--ink-hover);
 }
 .sheet .map button:focus-visible {
   outline-offset: -3px;
