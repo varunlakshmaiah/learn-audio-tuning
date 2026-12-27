@@ -5,7 +5,7 @@ import { JOBS } from '../content/jobs.js';
 import { LS } from '../content/lessons.js';
 import { P, save } from '../progress.js';
 import { go } from '../router.js';
-import { btn, pick, rich } from '../ui/controls.js';
+import { btn, icon, rich } from '../ui/controls.js';
 import { levelCard } from '../ui/level-check.js';
 import { DEMO } from './demos.js';
 import { E } from './ear.js';
@@ -83,7 +83,7 @@ export function home() {
           ...items.map(([l, k]) => {
             const b = btn('', () => go('lesson-' + (k + 1)), k === nextLesson ? 'here' : '');
             b.append(el('span', { textContent: l.n }));
-            if (P.les[k]) b.append(el('em', { textContent: '✓ Done' }));
+            if (P.les[k]) b.append(el('em', {}, icon('check'), 'Done'));
             else if (k === nextLesson)
               b.append(el('em', { className: 'here-mark', textContent: 'You are here · 5 min' }));
             return el('li', {}, b);
@@ -174,20 +174,52 @@ $('lnext').onclick = () => go(cur < LS.length - 1 ? 'lesson-' + (cur + 2) : 'fix
 
 /* lesson demos */
 export const note = (t) => el('p', { className: 'mute', textContent: t });
+/**
+ * The one Compare control: two sides that each start playback when chosen, show which is
+ * playing, and stop when the playing side is pressed again. Keys A and B (see ear.js).
+ */
 export const abBtn = (a, b, fa, fb) => {
-  const r = el('div', { className: 'row', style: 'margin:8px 0' });
-  pick(
-    r,
-    [
-      [0, a],
-      [1, b],
-    ],
-    1,
-    (k) => {
-      (k ? fb : fa)();
-      A.play();
-    },
-  );
+  let side = 1;
+  const r = el('div', { className: 'cmp-group' }),
+    group = el('div', { className: 'cmp', role: 'group', ariaLabel: 'Compare' }),
+    status = el('span', { className: 'cmp-status', role: 'status' });
+  const sides = [a, b].map((label, k) => {
+    const x = el('button', { type: 'button' });
+    x.onclick = () => choose(k);
+    return x;
+  });
+  function paint() {
+    if (r.painted && !r.isConnected) return document.removeEventListener('playstate', paint);
+    r.painted = true;
+    sides.forEach((x, k) => {
+      const on = k === side,
+        playing = on && !!A.src;
+      x.setAttribute('aria-pressed', on);
+      x.className = on ? 'on' : '';
+      x.replaceChildren(icon(playing ? 'pause' : 'play'), ` ${k ? b : a} `, el('kbd', { textContent: k ? 'B' : 'A' }));
+    });
+    status.textContent = A.src
+      ? `Playing: ${side ? b : a}`
+      : A.buf.song
+        ? 'Stopped. Choose a side to hear it.'
+        : 'Choose a side to start the song.';
+  }
+  function choose(k) {
+    if (k === side && A.src) {
+      A.stop();
+      return paint();
+    }
+    side = k;
+    (k ? fb : fa)();
+    if (!A.buf.song) status.textContent = 'Preparing the practice song\u2026';
+    A.play();
+    paint();
+  }
+  document.addEventListener('playstate', paint);
+  group.append(...sides);
+  r.append(group, status);
+  r.choose = choose;
+  paint();
   return r;
 };
 

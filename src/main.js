@@ -8,6 +8,7 @@ import './styles/eq.css';
 import './styles/sound-map.css';
 import './styles/sections.css';
 import './styles/learn.css';
+import './styles/ear.css';
 import './ui/player.js';
 import './views/fix.js';
 import './views/studio.js';

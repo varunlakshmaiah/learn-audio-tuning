@@ -1,6 +1,7 @@
 // "Set a quiet level first": a check tone before loud practice, remembered for the day.
 import { A } from '../audio/engine.js';
 import { el, store } from '../audio/util.js';
+import { icon } from './controls.js';
 
 export const dayKey = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -11,8 +12,8 @@ export function levelCard({ compact = false } = {}) {
   const note = el('span', { className: 'lvl-note', role: 'status' }),
     b = el('button', { type: 'button' });
   const paint = () => {
-    b.textContent = A.tone ? '■ Stop check tone' : '▶ Play check tone';
-    note.textContent = levelSetToday(store.get('level', null)) ? '✓ Level set today' : '';
+    b.replaceChildren(icon(A.tone ? 'stop' : 'play'), A.tone ? 'Stop check tone' : 'Play check tone');
+    note.replaceChildren(...(levelSetToday(store.get('level', null)) ? [icon('check'), 'Level set today'] : []));
   };
   b.onclick = async () => {
     if (A.tone) A.toneOff();

@@ -56,3 +56,19 @@ export const pick = (box, opts, cur, cb) => {
   );
 };
 export const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v);
+
+/** Small drawn icons (stroke or fill follows currentColor). */
+const ICONS = {
+  play: '<path d="M7 5l12 7-12 7z" fill="currentColor" stroke="none"/>',
+  pause: '<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" stroke="none"/>',
+  stop: '<path d="M6 6h12v12H6z" fill="currentColor" stroke="none"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none"/>',
+};
+export function icon(name) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('class', 'ic');
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = ICONS[name];
+  return s;
+}
