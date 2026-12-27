@@ -134,12 +134,26 @@ export function openLesson(i) {
   const d = $('ldemo');
   d.replaceChildren();
   DEMO[l.d](d);
+  const grp = LS.map((x, k) => [x, k]).filter((x) => x[0].s === l.s),
+    pos = grp.findIndex(([, k]) => k === i);
+  $('lgroup').textContent = l.s;
+  $('lpos').textContent = `Lesson ${pos + 1} of ${grp.length}`;
+  $('ldots').replaceChildren(
+    ...grp.map(([, k]) => el('span', { className: k === i ? 'cur' : P.les[k] ? 'done' : '' })),
+  );
+  const PRACTICE = {
+    'Hear it': ['#ear', 'Practise zones in Train your ear'],
+    'Shape it': ['#ear', 'Practise in Copy the EQ'],
+    'Measure it': ['#studio', 'Try it on a measurement'],
+    'Fix it': ['#fix', 'Put it to work in a repair job'],
+  };
+  [$('lpractice').href, $('lpractice').textContent] = PRACTICE[l.s] || PRACTICE['Hear it'];
   $('lquiz').replaceChildren(
-    el('h3', { textContent: 'Check yourself' }),
+    el('h2', { textContent: 'Check yourself' }),
     ...l.q.map(([q, o, a, w]) => {
       const fb = el('p', { role: 'status' }),
         bs = o.map((t, k) =>
-          btn(t, (b) => {
+          btn(`${k + 1}  ${t}`, (b) => {
             bs.forEach((x, j) => (x.className = j === a ? 'good' : x === b ? 'bad' : ''));
             fb.textContent = (k === a ? 'Right. ' : 'Not quite. ') + w;
             P.les[i] = 1;
@@ -150,7 +164,8 @@ export function openLesson(i) {
     }),
   );
   $('lprev').disabled = !i;
-  $('lnext').textContent = i < LS.length - 1 ? 'Next lesson' : 'Go to repair jobs';
+  $('lprev').textContent = i ? `← ${LS[i - 1].n}` : '← Previous';
+  $('lnext').textContent = i < LS.length - 1 ? `Next: ${LS[i + 1].n} →` : 'Go to repair jobs →';
   scrollTo(0, 0);
 }
 $('lback').onclick = () => go('learn');
@@ -178,3 +193,16 @@ export const abBtn = (a, b, fa, fb) => {
 
 // the quiet-level card on the Learn first screen
 $('levelslot').replaceChildren(levelCard());
+
+// number keys answer the lesson question while a lesson is open
+addEventListener('keydown', (e) => {
+  if (cur < 0 || $('lesson').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const n = +e.key;
+  const opts = $('lquiz').querySelectorAll('button');
+  if (n >= 1 && n <= opts.length) {
+    e.preventDefault();
+    opts[n - 1].click();
+    opts[n - 1].focus();
+  }
+});

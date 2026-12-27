@@ -31,12 +31,21 @@
   <div class="course-main"><h2>Your course</h2><ol class="route" id="path"></ol></div>
   <aside class="course-side"><h2>Practice alongside</h2><div id="practice"></div></aside>
  </div></div>
- <div class="band" id="lesson" hidden><div class="in">
-  <p><button id="lback">All lessons</button></p>
+ <div class="band" id="lesson" hidden><div class="in lesson">
+  <div class="lesson-top">
+   <nav class="crumbs" aria-label="Breadcrumb"><button class="link" id="lback">Course</button><span aria-hidden="true">/</span><span id="lgroup"></span><span aria-hidden="true">/</span><span id="lpos"></span></nav>
+   <div class="ldots" id="ldots" aria-hidden="true"></div>
+  </div>
   <h1 id="ltitle"></h1>
-  <div class="cols"><div><div id="lidea"></div><h3>Must-know technical part</h3><dl class="tech" id="ltech"></dl></div>
-  <div><div class="demo"><h3>Try it now</h3><div id="ldemo"></div></div><div class="quiz" id="lquiz" style="margin-top:26px"></div></div></div>
-  <p class="row" style="margin-top:24px"><button id="lprev">Previous</button><button id="lnext" class="pri">Next lesson</button></p>
+  <div class="lesson-cols">
+   <article class="lesson-main">
+    <div id="lidea"></div>
+    <section class="lesson-tech"><h2>Must-know technical part</h2><dl class="tech" id="ltech"></dl></section>
+    <section class="quiz" id="lquiz"></section>
+    <div class="lesson-nav"><button id="lprev"></button><a class="link" id="lpractice" href="#ear"></a><button id="lnext" class="pri"></button></div>
+   </article>
+   <aside class="demo lesson-demo" aria-label="Try it now"><h2>Try it now</h2><div id="ldemo"></div><p class="safe-note">Boosts above +6 dB get loud fast. Keep your volume low.</p></aside>
+  </div>
  </div></div>
 </section>
 <section class="view" id="v-ear"><div class="band"><div class="in">

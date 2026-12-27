@@ -260,3 +260,151 @@
     margin-top: 12px;
   }
 }
+
+/* Lesson v3 */
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.lesson-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.crumbs .link {
+  min-height: 32px;
+  font-size: 14px;
+}
+#lpos {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ldots {
+  display: flex;
+  gap: 6px;
+}
+.ldots span {
+  width: 28px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+}
+.ldots .done {
+  background: var(--ok);
+}
+.ldots .cur {
+  background: var(--pencil);
+}
+#ltitle {
+  font-size: clamp(32px, 4.4vw, 48px);
+  margin: 0;
+}
+.lesson-cols {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.lesson-main {
+  flex: 999 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#lidea p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.lesson-tech {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+}
+.lesson-tech h2,
+.quiz h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+.lesson-tech .tech {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) 1fr;
+  gap: 10px 20px;
+  margin: 0;
+}
+.lesson-tech .tech dt {
+  margin: 0;
+}
+.quiz {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 0 !important;
+}
+.quiz button {
+  white-space: pre;
+}
+.quiz p[role='status']:not(:empty) {
+  background: var(--paper-2);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+}
+.lesson-nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+}
+#lpractice {
+  margin-left: auto;
+}
+.lesson-demo {
+  flex: 1 1 340px;
+  position: sticky;
+  top: 16px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.lesson-demo h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.safe-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pencil-text);
+}
+@media (max-width: 760px) {
+  .lesson-demo {
+    position: static;
+    order: -1;
+  }
+  #lpractice {
+    margin-left: 0;
+  }
+  .lesson-nav .pri {
+    width: 100%;
+  }
+}
+/* breadcrumbs are a nav too: keep the top-bar styles off them */
+nav.crumbs {
+  position: static;
+  z-index: auto;
+  border: 0;
+  padding: 0;
+  background: none;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
