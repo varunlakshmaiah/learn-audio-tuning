@@ -237,7 +237,7 @@ $('levelslot').replaceChildren(levelCard({ inline: true }));
 addEventListener('keydown', (e) => {
   if (cur < 0 || $('lesson').hidden || !$('v-learn').classList.contains('show') || e.altKey || e.ctrlKey || e.metaKey)
     return;
-  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if ($('ls-check').hidden || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; // only on the Check step
   const n = +e.key;
   const opts = $('lquiz').querySelectorAll('button');
   if (n >= 1 && n <= opts.length) {
@@ -260,6 +260,6 @@ document.querySelectorAll('#lesson [data-go]').forEach(
   (b) =>
     (b.onclick = () => {
       lessonStep(b.dataset.go);
-      $('ltitle').scrollIntoView({ block: 'start' });
+      document.querySelector('.lesson-top').scrollIntoView({ block: 'start' });
     }),
 );

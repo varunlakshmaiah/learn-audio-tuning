@@ -194,3 +194,7 @@
 .tool2 #calcs {
   gap: 32px;
 }
+.tool2 #find {
+  max-width: 520px;
+  margin: 0;
+}

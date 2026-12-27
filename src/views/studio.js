@@ -575,3 +575,8 @@ export const download = (name, data) => {
 $('aposave').onclick = () => io(() => download('my-tuning-peq.txt', apo()));
 $('xmlsave').onclick = () => io(() => download('my-tuning-fiio.xml', xml()));
 enter.studio = studio;
+
+$('sclear').onclick = () => {
+  $('sclear').closest('details').open = false;
+  sed?.load([]);
+};

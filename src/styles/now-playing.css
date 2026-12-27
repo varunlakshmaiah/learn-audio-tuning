@@ -133,3 +133,71 @@ body[data-view='fix'] {
     padding-bottom: 150px;
   }
 }
+
+/* Docked in the top bar on wider screens, so it never covers a page's own buttons. */
+@media (min-width: 901px) {
+  .bar {
+    top: 6px;
+    bottom: auto;
+    right: 24px;
+    padding: 2px 2px 2px 2px;
+    border-width: 1px;
+    gap: 8px;
+  }
+  .bar #play {
+    min-height: 44px;
+  }
+  .psettings-menu {
+    top: 54px;
+    bottom: auto;
+  }
+  body.audio-on {
+    padding-bottom: 32px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .bar .pstat {
+    display: none;
+  }
+}
+/* Narrower screens: above the tab bar or the page bottom, with room reserved so nothing sits under it. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .bar {
+    left: 16px;
+    right: 16px;
+    bottom: 12px;
+  }
+  body.audio-on {
+    padding-bottom: 96px;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .bar {
+    top: 6px;
+    bottom: auto;
+    left: auto;
+    right: 16px;
+    padding: 2px;
+    border-width: 1px;
+    gap: 6px;
+  }
+  .bar .pstat {
+    display: none;
+  }
+  .psettings-menu {
+    top: 54px;
+    bottom: auto;
+  }
+  body.audio-on {
+    padding-bottom: 32px;
+  }
+  body.audio-on #sections .mark {
+    display: none;
+  }
+}
+/* docked in the top bar it never covers content, so on wider screens it is always there */
+@media (min-width: 761px) {
+  .bar {
+    display: flex;
+  }
+}

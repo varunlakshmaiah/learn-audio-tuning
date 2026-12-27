@@ -510,3 +510,26 @@ kbd {
 .ear2 .game-card {
   flex: none;
 }
+.mode-pick .mode-card.on {
+  box-shadow: none;
+  background: var(--ink-hover);
+}
+.mode-pick .mode-card.on b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* the game stands on the paper: only the Compare control is framed */
+.ear2 .game-card {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.keys-hint {
+  margin: 0;
+  font-size: 13px;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .keys-hint {
+    display: none;
+  }
+}

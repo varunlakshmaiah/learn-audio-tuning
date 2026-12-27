@@ -60,12 +60,25 @@ setInterval(() => {
   showBar();
 }, 250);
 // the now-playing control appears only while something plays (or loads, or its Sound menu is open)
+let everPlayed = false;
 function showBar() {
+  if (A.src || A.tone) everPlayed = true;
+  // once anything has played the control stays (paused shows "· paused"), so focus and resume are never lost
   document.body.classList.toggle(
     'audio-on',
-    !!(A.src || A.tone || $('msg').textContent || document.querySelector('.psettings[open]')),
+    everPlayed || !!($('msg').textContent || document.querySelector('.psettings[open]')),
   );
 }
+// Escape closes any open menu
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const open = document.querySelector(
+    'details.more[open], details.psettings[open], details.job-pick[open], details.mode-pick[open]',
+  );
+  if (!open) return;
+  open.open = false;
+  open.querySelector('summary').focus();
+});
 document.addEventListener('playstate', showBar);
 addEventListener('keydown', (e) => {
   if (

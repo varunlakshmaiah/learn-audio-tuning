@@ -520,3 +520,8 @@ body[data-view='fix'] {
     font-size: 16px;
   }
 }
+@media (min-width: 761px) and (max-height: 620px) {
+  .repair2 .job-brief {
+    display: block;
+  }
+}

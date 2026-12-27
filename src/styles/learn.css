@@ -61,7 +61,6 @@
   z-index: 2;
   min-height: 0;
   border-color: var(--ink);
-  box-shadow: 0 8px 20px -12px rgba(16, 38, 31, 0.45);
 }
 
 .course {
@@ -211,7 +210,6 @@
     position: static;
     width: auto;
     margin-top: 14px;
-    box-shadow: none;
   }
   #levelslot {
     order: 4;
@@ -794,4 +792,7 @@ nav.crumbs {
 .lstep .quiz {
   border: 0;
   padding: 0;
+}
+#ldemo .graph {
+  margin-top: 16px;
 }

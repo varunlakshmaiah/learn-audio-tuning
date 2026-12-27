@@ -150,12 +150,13 @@ $('jgo').onclick = () => {
   A.set(heard(J.ed));
   jui();
   J.ed.paint();
-  $('jfix').querySelector('.cmp button.on, .cmp button')?.focus({ preventScroll: true });
+  ($('jfix').querySelector('.cmp button.on') || $('jfix').querySelector('.cmp button'))?.focus({ preventScroll: true });
 };
 $('jback').onclick = () => {
   closeMore();
   J.stage = 'listen';
   A.set({ f: JOBS[J.k].f, pre: autopre(JOBS[J.k].f), match: 1 });
+  $('jlab').firstChild?.set(1); // the control shows Broken, which is what plays
   jui();
 };
 $('jclear').onclick = () => {

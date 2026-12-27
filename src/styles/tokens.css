@@ -142,4 +142,7 @@ input[type='checkbox'] {
   accent-color: var(--pencil);
 }
 
-::placeholder { color: var(--ink-soft); opacity: 1; }
+::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}

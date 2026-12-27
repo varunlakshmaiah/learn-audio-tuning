@@ -73,7 +73,9 @@ export function tools() {
   if (had >= 0) $('symf').children[had].focus();
   $('sym').replaceChildren(...s.map(card));
   if (!s.length) $('sym').textContent = 'No match. Try a simpler word, such as bass, voice or sharp.';
-  $('gl').replaceChildren(...GL.filter(hit).map(([a, b]) => el('p', {}, el('strong', { textContent: a + '. ' }), b)));
+  const g = GL.filter(hit);
+  $('gl').replaceChildren(...g.map(([a, b]) => el('p', {}, el('strong', { textContent: a + '. ' }), b)));
+  if (!g.length) $('gl').textContent = 'No match. Try a simpler word, such as bass, voice or sharp.';
 }
 $('find').oninput = tools;
 calcP($('calcp'));
