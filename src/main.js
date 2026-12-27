@@ -24,7 +24,7 @@ import { home } from './views/learn.js';
 import { tools } from './views/toolbox.js';
 
 // every section opens on printed chart paper
-document.querySelectorAll('#hero, .view > .band:first-child').forEach(ruleBand);
+document.querySelectorAll('#hero, .view > .band:first-child:not(.plain)').forEach(ruleBand);
 onSave(home);
 onSave(heat);
 addEventListener('hashchange', route);

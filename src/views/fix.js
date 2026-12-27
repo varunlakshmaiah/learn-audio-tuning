@@ -1,11 +1,10 @@
 import { A } from '../audio/engine.js';
 import { FR, autopre, curve, mean, rms } from '../audio/filters.js';
-import { $, clamp, hz, sgn } from '../audio/util.js';
+import { $, clamp, el, hz, sgn } from '../audio/util.js';
 import { Z, zoneOf } from '../audio/zones.js';
 import { JOBS } from '../content/jobs.js';
 import { P, save } from '../progress.js';
 import { enter } from '../enter.js';
-import { el } from '../audio/util.js';
 import { icon } from '../ui/controls.js';
 import { sv } from '../ui/graph.js';
 import { abBtn } from './learn.js';
@@ -28,10 +27,12 @@ export function job(k) {
   J.err = null;
   J.score = null;
   J.heardIt = false;
+  J.stage = 'listen';
   paintJobs();
+  $('jcount').textContent = `Job ${k + 1} of ${JOBS.length}`;
   $('jt').textContent = j.n;
   $('js').textContent = j.s;
-  $('jfb').textContent = 'Press Play, listen, then add your first filter.';
+  $('jfb').textContent = 'Drag a handle, or add a filter, until the black line lies on the dashed blue target.';
   $('jfb').classList.add('prompt');
   $('jfb').classList.remove('pass');
   J.fresh = true;
@@ -39,6 +40,7 @@ export function job(k) {
   const fy = curve(j.f);
   J.ed = Ed($('jed'), {
     h: innerHeight < 640 ? 230 : 340, // short head-unit screens keep the editing row in view
+    compact: 1,
     bands: [],
     lines: (e) => [
       ...(J.see
@@ -78,7 +80,16 @@ export function job(k) {
       A.set(heard(e));
     },
   });
-  A.set(heard(J.ed));
+  // step 1 compares the untouched song with the broken system
+  $('jlab').replaceChildren(
+    abBtn(
+      'Natural',
+      'Broken',
+      () => A.set({}),
+      () => A.set({ f: JOBS[J.k].f, pre: autopre(JOBS[J.k].f), match: 1 }),
+    ),
+  );
+  A.set({ f: j.f, pre: autopre(j.f), match: 1 });
   jui();
 }
 const FLAT = FR.map(() => 0);
@@ -94,7 +105,10 @@ function paintJobs() {
           el('small', {}, ...(s >= 70 ? [icon('check'), String(s)] : [s ? `best ${s}` : 'new'])),
         );
       if (i === J.k) b.setAttribute('aria-current', 'true');
-      b.onclick = () => job(i);
+      b.onclick = () => {
+        $('jobs').closest('details').open = false;
+        job(i);
+      };
       return el('div', { role: 'listitem' }, b);
     }),
   );
@@ -120,31 +134,40 @@ export function jui() {
   }
   const cmp = $('jab').firstChild;
   if (cmp && cmp.side !== +J.on) cmp.set(+J.on);
-  $('jshow').textContent = J.see ? 'Hide measurement' : 'Show measurement';
-  const st = {
-    listen: J.heardIt ? 'done' : 'cur',
-    shape: J.score != null ? 'done' : J.heardIt ? 'cur' : '',
-    check: J.score >= 70 ? 'done' : J.score != null ? 'cur' : '',
-  };
-  $('jsteps')
-    .querySelectorAll('li')
-    .forEach((li) => {
-      li.className = st[li.dataset.s];
-      if (st[li.dataset.s] === 'cur') li.setAttribute('aria-current', 'step');
-      else li.removeAttribute('aria-current');
-    });
+  $('jshow').textContent = J.see ? 'Hide the measurement' : 'Show the measurement';
+  $('jlisten').hidden = J.stage !== 'listen';
+  $('jfix').hidden = J.stage !== 'fix';
   const m = $('jmeter');
   m.firstChild.style.width = `${J.score || 0}%`;
   m.setAttribute('aria-label', J.score == null ? 'No check yet' : `Last check ${J.score} of 100, pass at 70`);
   $('jlast').textContent = J.score == null ? 'Pass at 70' : `Last check: ${J.score} · pass at 70`;
 }
-document.addEventListener('playstate', () => {
-  if (A.src && $('v-fix').classList.contains('show') && !J.heardIt) {
-    J.heardIt = true;
-    jui();
-  }
-});
+const closeMore = () => ($('jfix').querySelector('.more').open = false);
+$('jgo').onclick = () => {
+  J.stage = 'fix';
+  J.heardIt = true;
+  J.on = true;
+  A.set(heard(J.ed));
+  jui();
+  J.ed.paint();
+  $('jfix').querySelector('.cmp button.on, .cmp button')?.focus({ preventScroll: true });
+};
+$('jback').onclick = () => {
+  closeMore();
+  J.stage = 'listen';
+  A.set({ f: JOBS[J.k].f, pre: autopre(JOBS[J.k].f), match: 1 });
+  jui();
+};
+$('jclear').onclick = () => {
+  closeMore();
+  J.ed.load([]);
+};
+$('jprev').onclick = () => job((J.k + JOBS.length - 1) % JOBS.length);
+$('jnext').onclick = () => job((J.k + 1) % JOBS.length);
+$('jprev').append(icon('prev'));
+$('jnext').append(icon('next'));
 $('jreset').onclick = () => {
+  closeMore();
   J.h = 0;
   J.err = null;
   J.score = null;
@@ -153,11 +176,13 @@ $('jreset').onclick = () => {
   jui();
 };
 $('jshow').onclick = () => {
+  closeMore();
   J.see = !J.see;
   J.ed.paint();
   jui();
 };
 $('jhint').onclick = () => {
+  closeMore();
   const h = JOBS[J.k].h;
   $('jfb').textContent = h[J.h];
   J.h = Math.min(J.h + 1, h.length - 1);

@@ -77,20 +77,32 @@
  <div class="heat-block"><h3>Your ear, zone by zone</h3><p class="mute" id="heatnote"></p><div class="heat-sheet" id="heat"></div></div>
 </div></div></section>
 
-<section class="view" id="v-fix"><div class="band"><div class="in repair">
- <aside class="job-rail" aria-label="Jobs">
-  <h1>Repair jobs</h1>
-  <p class="mute">Each job is a badly tuned system. Use the EQ to bring the sound back to natural. Start with the measurement showing, then repeat the job by ear alone.</p>
-  <div id="jobs" role="list"></div>
- </aside>
- <div class="job-main">
-  <h2 id="jt"></h2><p id="js" class="job-brief"></p>
-  <ol class="steps" id="jsteps" aria-label="Steps"><li data-s="listen">Listen to the problem</li><li data-s="shape">Shape the EQ until it matches the target</li><li data-s="check">Check your repair</li></ol>
-  <div class="job-tools"><div id="jab"></div><span class="grow"></span><button id="jshow"></button><button id="jhint">Hint</button><button id="jreset">Reset</button></div>
+<section class="view" id="v-fix"><div class="band plain"><div class="in repair2">
+ <header class="job-head">
+  <div class="job-nav">
+   <button class="iconbtn" id="jprev" aria-label="Previous job"></button>
+   <span id="jcount"></span>
+   <button class="iconbtn" id="jnext" aria-label="Next job"></button>
+   <details class="job-pick"><summary>All jobs</summary><div id="jobs" role="list"></div></details>
+  </div>
+  <h1 id="jt"></h1>
+  <p id="js" class="job-brief"></p>
+ </header>
+ <section class="stage" id="jlisten" aria-label="Step 1: listen">
+  <h2>First, hear the problem</h2>
+  <p class="mute">Switch between the natural song and this broken system until you can hear what is wrong.</p>
+  <div id="jlab"></div>
+  <p><button class="pri" id="jgo">I hear it: fix it</button></p>
+ </section>
+ <section class="stage" id="jfix" aria-label="Step 2: fix" hidden>
+  <div class="fix-bar">
+   <div id="jab"></div>
+   <details class="more"><summary>More</summary><div class="more-menu"><button id="jshow"></button><button id="jhint">Give me a hint</button><button id="jback">Hear natural vs broken again</button><button id="jclear">Clear all filters</button><button id="jreset">Start this job again</button></div></details>
+  </div>
   <div class="fb" id="jfb" aria-live="polite"></div>
   <div id="jed"></div>
   <div class="checkbar"><div class="meter" id="jmeter" role="img" aria-label="No check yet"><span></span><i></i></div><span id="jlast">Pass at 70</span><button id="jcheck" class="pri">Check my repair</button></div>
- </div>
+ </section>
 </div></div></section>
 <section class="view" id="v-studio"><div class="band"><div class="in studio">
  <div class="studio-head"><h1>Tune my music</h1><div id="smode" role="group" aria-label="What to tune"></div></div>
