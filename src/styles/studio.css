@@ -91,3 +91,111 @@
 input[type='checkbox'] {
   accent-color: var(--ink);
 }
+
+/* ---- simplified Tune my music: three numbered steps, Coach above the graph ---- */
+.studio2 {
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.studio2 > h1 {
+  margin: 0;
+}
+.sstep {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sstep h2 {
+  margin: 0;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.snum {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  display: inline-grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex: none;
+}
+.studio2 #smode {
+  align-self: flex-start;
+}
+.studio2 .drop {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.studio2 .drop .small {
+  font-size: 13px;
+  margin: 0;
+}
+.report-box summary,
+.studio2 .io summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+}
+.report-box summary::-webkit-details-marker {
+  display: none;
+}
+.report-box summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(-45deg);
+}
+.report-box[open] summary::before {
+  transform: rotate(45deg);
+}
+.studio2 .coach {
+  position: static;
+  flex: none;
+  border: 0;
+  border-left: 4px solid var(--ink);
+  border-radius: 0;
+  padding: 4px 0 4px 16px;
+  background: none;
+}
+.studio2 .coach h3 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+.studio2 .studio-tools {
+  justify-content: space-between;
+}
+.export-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px 28px;
+}
+.export-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 12px;
+}
+.export-row .mute {
+  font-size: 14px;
+}
+.studio2 .io {
+  margin-top: 0;
+}

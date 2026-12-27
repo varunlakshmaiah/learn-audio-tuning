@@ -94,6 +94,7 @@ export function studio() {
   if (!sed) {
     sed = Ed($('sed'), {
       h: 360,
+      compact: 1,
       range: S.mode === 'meas' ? 24 : 18,
       bands: store.get('eq', []),
       lines: (e) => {
@@ -281,7 +282,7 @@ export function coach() {
     mv = nextMove();
   c.replaceChildren(el('h3', { textContent: 'Coach' }));
   if (!mv) {
-    c.append(el('p', { textContent: 'Press Play once and I will analyse the song.' }));
+    c.append(el('p', { textContent: 'Play the song once (choose Before or After below) and I will analyse it.' }));
     return;
   }
   const m = S.mode === 'meas';

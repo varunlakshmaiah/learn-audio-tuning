@@ -174,3 +174,10 @@ svg .eq-label {
   height: auto;
   width: 7.5em;
 }
+/* calmer graphs: no alternating zone shading; undo and redo sit at the right of the filter row */
+.graph .paper-zone.alt {
+  fill: transparent;
+}
+.eq-chips .grow {
+  flex: 1;
+}

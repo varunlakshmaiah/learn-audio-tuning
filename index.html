@@ -115,26 +115,40 @@
   <div class="checkbar"><div class="meter" id="jmeter" role="img" aria-label="No check yet"><span></span><i></i></div><span id="jlast">Pass at 70</span><button id="jcheck" class="pri">Check my repair</button></div>
  </section>
 </div></div></section>
-<section class="view" id="v-studio"><div class="band"><div class="in studio">
- <div class="studio-head"><h1>Tune my music</h1><div id="smode" role="group" aria-label="What to tune"></div></div>
- <div id="songbox" style="margin-top:18px">
-  <div class="drop" id="drop"><p>Load a song from your device. It is analysed in your browser and never uploaded.</p><p style="margin:0" class="row"><input class="hide" type="file" id="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg"><label class="btn pri" for="file">Choose a song</label><span id="fname" class="mute">Using the practice song for now</span></p></div>
-  <div id="report"></div>
- </div>
- <div id="measbox" hidden style="margin-top:18px">
-  <div class="drop"><p id="mname"></p><p class="row" style="margin:0"><input class="hide" type="file" id="mfile" accept=".txt,.frd,.csv,text/plain"><label class="btn" for="mfile">Load a REW text export</label><button id="mexample">Use the example car</button><label>Target <select id="tsel"></select></label></p></div>
- </div>
- <div class="studio-cols">
-  <div class="studio-main">
-   <div class="studio-tools"><div id="sab"></div><label class="row" style="gap:8px"><input type="checkbox" id="match" checked style="width:22px;height:22px"> Match loudness</label><label>Preset <select id="preset"></select></label></div>
-   <div id="sed"></div>
- <details class="io"><summary>Import or export this EQ</summary>
-  <p class="mute">The text format works in FineTune, Equalizer APO and REW-style tools. Paste one here to load it. The XML is for FiiO Control, holds up to 9 filters, and leaves the tenth slot blank on purpose.</p>
-  <textarea id="apo" aria-label="EQ as text" spellcheck="false"></textarea>
-  <p class="row" style="margin-top:10px"><button id="apoload">Load this text</button><button id="apocopy">Copy text</button><button id="xmlcopy">Copy FiiO XML</button><button id="aposave">Save .txt</button><button id="xmlsave">Save .xml</button><span id="iomsg" role="status"></span></p></details>
+<section class="view" id="v-studio"><div class="band plain"><div class="in studio2">
+ <h1>Tune my music</h1>
+ <section class="sstep" aria-labelledby="ss1">
+  <h2 id="ss1"><span class="snum">1</span>What are you tuning?</h2>
+  <div id="smode" role="group" aria-label="What to tune"></div>
+  <div id="songbox">
+   <div class="drop" id="drop"><p class="row" style="margin:0"><input class="hide" type="file" id="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg"><label class="btn" for="file">Choose a song</label><span id="fname" class="mute">Using the practice song for now</span></p><p class="mute small">Your song is analysed in your browser and never uploaded.</p></div>
+   <details class="report-box"><summary>What the analysis found</summary><div id="report"></div></details>
   </div>
+  <div id="measbox" hidden>
+   <div class="drop"><p id="mname"></p><p class="row" style="margin:0"><input class="hide" type="file" id="mfile" accept=".txt,.frd,.csv,text/plain"><label class="btn" for="mfile">Load a REW text export</label><button id="mexample">Use the example car</button><label>Target <select id="tsel"></select></label></p></div>
+  </div>
+ </section>
+ <section class="sstep" aria-labelledby="ss2">
+  <h2 id="ss2"><span class="snum">2</span>Tune it</h2>
   <aside id="coach" class="coach" aria-live="polite"></aside>
- </div>
+  <div class="studio-tools"><div id="sab"></div>
+   <details class="more"><summary>More</summary><div class="more-menu"><label class="row" style="gap:8px;min-height:44px;padding:0 12px"><input type="checkbox" id="match" checked style="width:22px;height:22px"> Match loudness</label><label style="display:flex;flex-direction:column;gap:4px;padding:6px 12px">Start from a preset <select id="preset"></select></label></div></details>
+  </div>
+  <div id="sed"></div>
+ </section>
+ <section class="sstep" aria-labelledby="ss3">
+  <h2 id="ss3"><span class="snum">3</span>Take it with you</h2>
+  <div class="export-rows">
+   <div class="export-row"><b>Equalizer APO text</b><span class="mute">Works in FineTune, Equalizer APO and REW-style tools.</span><span class="row"><button id="apocopy">Copy text</button><button id="aposave">Save .txt</button></span></div>
+   <div class="export-row"><b>FiiO Control XML</b><span class="mute">Holds up to 9 filters and leaves the tenth slot blank on purpose.</span><span class="row"><button id="xmlcopy">Copy FiiO XML</button><button id="xmlsave">Save .xml</button></span></div>
+  </div>
+  <span id="iomsg" role="status"></span>
+  <details class="io"><summary>Import or export this EQ as text</summary>
+   <p class="mute">Paste an EQ in the text format here to load it.</p>
+   <textarea id="apo" aria-label="EQ as text" spellcheck="false"></textarea>
+   <p class="row" style="margin-top:10px"><button id="apoload">Load this text</button></p>
+  </details>
+ </section>
 </div></div></section>
 <section class="view" id="v-toolbox">
  <div class="band"><div class="in"><h1>What do you hear?</h1><p>Find the problem in plain words, then make the suggested move. Change one thing at a time and compare.</p><input type="search" id="find" placeholder="Search, for example boomy or voice" aria-label="Search problems and terms"><div class="symf" id="symf" role="group" aria-label="Filter by zone"></div><div class="sym" id="sym"></div></div></div>
