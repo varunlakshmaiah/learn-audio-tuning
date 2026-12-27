@@ -1,3 +1,4 @@
+import { drawPaper, logX } from '../ui/log-paper.js';
 import { A } from '../audio/engine.js';
 import { autopre, curve, pk, rms } from '../audio/filters.js';
 import { $, clamp, el, hz, store } from '../audio/util.js';
@@ -47,18 +48,36 @@ export function score(ok, z) {
   return m;
 }
 export function heat() {
+  // same columns as the sound map: each zone as wide as its stretch of the log axis
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 1000 100');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.append(
+    drawPaper(document.createElementNS('http://www.w3.org/2000/svg', 'g'), {
+      x0: 0,
+      x1: 1000,
+      top: 0,
+      bottom: 100,
+      zones: Z,
+    }),
+  );
   $('heat').replaceChildren(
+    svg,
     ...Z.map((z, i) => {
       const s = P.zone[i],
         p = s ? Math.round((100 * s[0]) / s[1]) : 0,
-        r = el(
+        left = logX(z.lo, 0, 100),
+        col = el(
           'div',
-          { className: s && s[1] >= 3 && p < 60 ? 'low' : '' },
-          el('span', { textContent: z.n }),
-          el('i', { style: `--w:${p}%` }),
+          { className: 'heat-col' + (s && s[1] >= 3 && p < 60 ? ' low' : '') + (s ? '' : ' none') },
+          el('i', { style: `--p:${p / 100}` }),
+          el('b', { textContent: z.n }),
           el('span', { textContent: s ? `${s[0]} of ${s[1]}` : '\u2013' }),
         );
-      return r;
+      col.style.left = left + '%';
+      col.style.width = logX(z.hi, 0, 100) - left + '%';
+      return col;
     }),
   );
   const [w, m] = weakest();
