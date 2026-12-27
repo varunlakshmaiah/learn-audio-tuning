@@ -12,8 +12,11 @@ export function route() {
   const h = location.hash.slice(1),
     L = /^lesson-(\d+)$/.exec(h),
     v = L ? 'learn' : VIEWS.includes(h) ? h : 'learn';
+  // an in-page anchor such as the skip link (#main) or #calcd: let the browser scroll there
+  if (h && view && !L && !VIEWS.includes(h) && document.getElementById(h)) return;
   if (v !== view || L) {
     if (v !== view) {
+      if (A.tone) A.toneOff();
       A.set({});
       resetSolo();
       paintMap();
@@ -21,7 +24,7 @@ export function route() {
     }
     view = v;
     document.querySelectorAll('.view').forEach((s) => s.classList.toggle('show', s.id === 'v-' + v));
-    document.querySelectorAll('nav a').forEach((a) => {
+    document.querySelectorAll('#sections a').forEach((a) => {
       if (a.hash === '#' + v) {
         a.setAttribute('aria-current', 'page');
         a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.clientWidth / 2 + a.offsetWidth / 2;

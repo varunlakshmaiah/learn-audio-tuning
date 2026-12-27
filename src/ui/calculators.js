@@ -5,7 +5,7 @@ export function calcP(d) {
   let w = 2,
     b = 6,
     m = 25;
-  const o = el('p', { style: 'font-weight:650;min-height:3.2em' }),
+  const o = el('p', { className: 'calc-out' }),
     up = () => {
       const n = w * 10 ** (b / 10);
       o.textContent =

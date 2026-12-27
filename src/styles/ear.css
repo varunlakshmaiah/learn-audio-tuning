@@ -1,0 +1,367 @@
+/* Train your ear v3: mode cards, question card, Compare control, keys. */
+kbd {
+  font: 700 11px/1 var(--display);
+  font-stretch: 100%;
+  border: 1px solid var(--rule-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 2px 6px;
+  color: var(--ink-soft);
+  background: var(--paper);
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+.mode-card {
+  text-align: left;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 96px;
+}
+.mode-card span {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.mode-card small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: auto;
+}
+.mode-card.on {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+.ear-cols {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.game-card {
+  flex: 999 1 560px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--paper);
+}
+.game-card > p,
+.game-card > h2 {
+  margin: 0;
+}
+.q-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.q-text {
+  font-size: clamp(20px, 2.4vw, 26px);
+}
+.ear-side {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.keys-card {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.keys-card h2 {
+  font-size: 19px;
+  font-stretch: 108%;
+  margin: 0 0 6px;
+}
+.keys-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ink-soft);
+}
+.level-card.compact h2 {
+  font-size: 19px;
+}
+
+.cmp-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 4px 0;
+}
+.cmp {
+  display: flex;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.cmp button {
+  min-height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cmp button + button {
+  border-left: 2px solid var(--ink);
+}
+.cmp button.on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cmp button.on kbd {
+  background: transparent;
+  color: var(--paper);
+  border-color: var(--paper);
+}
+.cmp-status {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.ans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+.ans button {
+  min-height: 60px;
+  text-align: left;
+  display: block;
+  position: relative;
+  padding: 10px 14px 10px 42px;
+}
+.ans .ans-key {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+}
+.game-card .fb {
+  border-top: 0;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
+.game-card .fb:not(:empty) {
+  background: var(--paper-2);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.game-card .fb p {
+  margin: 0;
+  max-width: 60ch;
+}
+.game-card .fb .pri kbd {
+  background: transparent;
+  color: var(--paper);
+  border-color: var(--paper);
+  margin-left: 6px;
+}
+#heat[hidden] {
+  display: none;
+}
+@media (max-width: 760px) {
+  .cmp {
+    width: 100%;
+  }
+  .cmp button {
+    flex: 1 1 50%;
+    justify-content: center;
+    min-height: 60px;
+  }
+  .ear-side {
+    order: 2;
+  }
+  .keys-card {
+    display: none;
+  }
+  .modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mode-card {
+    min-height: 80px;
+    padding: 12px;
+  }
+  .mode-card span {
+    display: none;
+  }
+}
+
+.ic {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.12em;
+}
+.lvl-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.route em {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.level-card button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .cmp kbd,
+  .fb kbd {
+    display: none;
+  }
+}
+/* short head-unit screens: get the question into the first screen */
+@media (min-width: 761px) and (max-height: 620px) {
+  #v-ear .in > p:first-of-type {
+    display: none;
+  }
+  .modes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+  .mode-card {
+    min-height: 0;
+    padding: 8px 10px;
+  }
+  .mode-card span {
+    display: none;
+  }
+  .game-card {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+  .ear-side {
+    display: none;
+  }
+}
+
+/* review fixes: only the playing side is marked, with an ink underline; nothing is filled */
+.cmp button.on {
+  background: var(--ink-hover);
+  color: var(--ink);
+  box-shadow: inset 0 -4px 0 var(--ink);
+}
+.cmp button.on kbd {
+  color: var(--ink-soft);
+  border-color: var(--rule-strong);
+  background: var(--paper);
+}
+.cmp button.sel {
+  box-shadow: inset 0 -2px 0 var(--rule-strong);
+}
+/* the quiet-level check comes before the game on phones and short screens */
+@media (max-width: 760px), (min-width: 761px) and (max-height: 620px) {
+  .ear-side {
+    display: flex;
+    order: -1;
+    flex-basis: 100%;
+  }
+  .ear-side .keys-card {
+    display: none;
+  }
+  .ear-side .level-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+  .ear-side .level-card h2 {
+    font-size: 15px;
+    flex: 1 1 140px;
+  }
+  .ear-side .level-card p {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-height: 620px) {
+  .ans button {
+    min-height: 48px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .ans small {
+    display: none;
+  }
+}
+/* final batch: 800×480 keeps question, Compare and answers in the first screen */
+@media (min-width: 761px) and (max-height: 620px) {
+  #v-ear h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .modes {
+    margin: 4px 0 10px;
+  }
+  .mode-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    min-height: 44px;
+  }
+  .mode-card b {
+    font-size: 14px;
+  }
+  .mode-card small {
+    margin: 0;
+    white-space: nowrap;
+  }
+  .ear-cols {
+    gap: 10px;
+  }
+  .ear-side .level-card {
+    padding: 6px 12px;
+  }
+  .game-card {
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .q-text {
+    font-size: 19px;
+  }
+  .cmp button {
+    min-height: 44px;
+  }
+}
+@media (min-width: 761px) and (max-height: 620px) {
+  .mode-card small {
+    display: none;
+  }
+}

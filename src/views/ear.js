@@ -5,9 +5,10 @@ import { $, clamp, el, hz, store } from '../audio/util.js';
 import { Z, zoneOf } from '../audio/zones.js';
 import { P, save } from '../progress.js';
 import { enter } from '../enter.js';
-import { btn, pick, slider } from '../ui/controls.js';
+import { btn, slider } from '../ui/controls.js';
 import { Ed } from '../ui/eq-editor.js';
 import { abBtn, weakest } from './learn.js';
+import { levelCard } from '../ui/level-check.js';
 
 /* ---------- ear training ---------- */
 export const E = { mode: store.get('mode', 'zone'), focus: -1, s: 0 };
@@ -48,6 +49,7 @@ export function score(ok, z) {
   return m;
 }
 export function heat() {
+  $('heat').hidden = !Object.keys(P.zone).length; // empty until there is something to show
   // same columns as the sound map: each zone as wide as its stretch of the log axis
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 1000 100');
@@ -100,13 +102,26 @@ export function pickZone(set) {
   let r = Math.random() * w.reduce((a, b) => a + b);
   return set[w.findIndex((x) => (r -= x) < 0)] ?? set[0];
 }
+const keyed = (bs) => {
+  bs.slice(0, 9).forEach((b, k) => b.prepend(el('kbd', { className: 'ans-key', textContent: k + 1 })));
+  E.ans = bs;
+};
 export function ask() {
   const G = $('game');
   G.replaceChildren();
   const L = lvl(),
     fb = el('div', { className: 'fb', role: 'status' }),
-    head = (t) => G.append(el('h3', { textContent: `${MODES[E.mode]} Level ${L} of 6` }), el('p', { textContent: t })),
-    next = () => btn('Next question', ask, 'pri');
+    head = (t) => G.append(el('h2', { className: 'q-text', textContent: t })),
+    next = () => {
+      const b = btn('Next question ', ask, 'pri');
+      b.append(el('kbd', { textContent: 'Enter' }));
+      E.next = b;
+      queueMicrotask(() => b.isConnected && b.focus({ preventScroll: true })); // Enter goes on, even after a mouse answer
+      return b;
+    };
+  E.ab = null;
+  E.ans = [];
+  E.next = null;
   let done = 0;
   const ab = (x) => {
     const r = abBtn(
@@ -116,6 +131,7 @@ export function ask() {
       () => A.set(x),
     );
     G.append(r);
+    E.ab = r;
     A.set(x);
   };
   if (E.focus >= 0 && E.mode === 'zone')
@@ -158,6 +174,7 @@ export function ask() {
       q.append(el('strong', { textContent: Z[i].n }), el('br'), el('small', { textContent: Z[i].feel }));
       return q;
     });
+    keyed(bs);
     G.append(el('div', { className: 'ans' }, ...bs));
   } else if (E.mode === 'freq') {
     const g = [12, 12, 10, 9, 7, 6][L - 1],
@@ -205,6 +222,7 @@ export function ask() {
       () => A.set({ pre: -g }),
     );
     G.append(r);
+    E.ab = r;
     A.set({ pre: -g });
     const bs = set.map((v) => {
       const q = btn(v + ' dB', () => {
@@ -222,6 +240,7 @@ export function ask() {
       });
       return q;
     });
+    keyed(bs);
     G.append(el('div', { className: 'ans' }, ...bs));
   } else {
     const n = L < 3 ? 1 : L < 5 ? 2 : 3,
@@ -239,21 +258,20 @@ export function ask() {
     let side = 1,
       ed;
     const mine = () => ({ e: ed.b, pre: autopre(ed.b), match: 1 }),
-      r = el('div', { className: 'row', style: 'margin:8px 0' });
-    pick(
-      r,
-      [
-        [0, 'Target'],
-        [1, 'Mine'],
-      ],
-      1,
-      (k) => {
-        side = k;
-        A.set(k ? mine() : x);
-        A.play();
-      },
-    );
+      r = abBtn(
+        'Target',
+        'Mine',
+        () => {
+          side = 0;
+          A.set(x);
+        },
+        () => {
+          side = 1;
+          A.set(mine());
+        },
+      );
     G.append(r);
+    E.ab = r;
     const box = el('div');
     G.append(box);
     ed = Ed(box, {
@@ -296,12 +314,57 @@ export function ask() {
   }
   G.append(fb);
 }
+const DESC = {
+  zone: 'Name the boosted zone',
+  freq: 'Pin a boost on the axis',
+  lev: 'Judge the size of a change',
+  match: 'Match a hidden EQ by ear',
+};
+function paintModes() {
+  const had = [...$('modes').children].indexOf(document.activeElement);
+  $('modes').replaceChildren(
+    ...Object.entries(MODES).map(([k, name]) => {
+      const b = el(
+        'button',
+        { type: 'button', className: 'mode-card' + (k === E.mode ? ' on' : '') },
+        el('b', { textContent: name }),
+        el('span', { textContent: DESC[k] }),
+        el('small', {
+          textContent: P.lvl[k] ? `Level ${P.lvl[k]} of 6` : k === E.mode ? 'Level 1 of 6' : 'Not started',
+        }),
+      );
+      b.setAttribute('aria-pressed', k === E.mode);
+      b.onclick = () => {
+        E.mode = k;
+        E.s = 0;
+        store.set('mode', k);
+        paintModes();
+        ask();
+      };
+      return b;
+    }),
+  );
+  if (had >= 0) $('modes').children[had].focus();
+}
 enter.ear = () => {
-  pick($('modes'), Object.entries(MODES), E.mode, (k) => {
-    E.mode = k;
-    E.s = 0;
-    store.set('mode', k);
-    ask();
-  });
+  paintModes();
   ask();
 };
+// keys while training: A and B compare, 1–9 answer, Enter goes on
+addEventListener('keydown', (e) => {
+  if ($('v-ear').classList.contains('show') === false || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.closest?.('[role=slider]')) return;
+  const k = e.key.toLowerCase();
+  if ((k === 'a' || k === 'b') && E.ab) {
+    e.preventDefault();
+    E.ab.choose(k === 'a' ? 0 : 1);
+  } else if (/^[1-9]$/.test(k) && E.ans[+k - 1] && !E.next) {
+    e.preventDefault();
+    E.ans[+k - 1].click();
+  } else if (k === 'enter' && E.next && e.target.tagName !== 'BUTTON') {
+    e.preventDefault();
+    E.next.click();
+  }
+});
+
+$('earlevel').replaceChildren(levelCard({ compact: true }));

@@ -17,7 +17,7 @@
   fill: var(--paper-2);
 }
 .paper-zone.sel {
-  fill: color-mix(in srgb, var(--pencil) 9%, transparent);
+  fill: var(--pencil-zone);
 }
 svg .zone-name {
   font-size: 12px;
@@ -148,4 +148,29 @@ svg .eq-label {
 }
 .ab[data-on='true']::after {
   transform: translateX(16px);
+}
+.sl .slv {
+  width: 7.5em;
+  text-align: right;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  padding: 4px 6px;
+  min-height: 36px;
+  font-variant-numeric: tabular-nums;
+}
+.sl .slv:hover {
+  border-color: var(--rule-strong);
+}
+.sl .slv:focus {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+/* the v1 ".sl input" rule spans range inputs across the row; the readout stays beside its label */
+.sl input.slv {
+  grid-column: auto;
+  justify-self: end;
+  height: auto;
+  width: 7.5em;
 }

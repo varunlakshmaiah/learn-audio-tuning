@@ -1,60 +1,99 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Learn audio tuning</title>
-<meta name="description" content="A free, interactive course and practice app for audio tuning and EQ. No music background needed.">
+<title>Learn audio tuning: free EQ and car audio tuning course in your browser</title>
+<meta name="description" content="Free interactive course to learn EQ and audio tuning by ear and by measurement: ear training games, repair jobs, car audio and headphone tuning, REW measurement coach. Runs in your browser, no account.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1a16" media="(prefers-color-scheme: dark)">
+<meta name="keywords" content="audio tuning, learn EQ, equalizer, ear training, car audio tuning, headphone EQ, REW, Room EQ Wizard, Equalizer APO, FiiO, DSP">
+<link rel="canonical" href="https://learn-audio-tuning.psyvar.workers.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f7faf5'/%3E%3Cpath d='M3 22 C8 22 9 9 13 9 S19 17 22 17 S27 13 29 13' fill='none' stroke='%2310261f' stroke-width='2.5'/%3E%3Cpath d='M13 9 S16 12 17 14' fill='none' stroke='%23c8341c' stroke-width='3.5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn audio tuning">
+<meta property="og:title" content="Learn audio tuning: hear it, name it, fix it">
+<meta property="og:description" content="Free interactive course to learn EQ and audio tuning by ear and by measurement: ear training games, repair jobs, car audio and headphone tuning, REW measurement coach. Runs in your browser, no account.">
+<meta property="og:url" content="https://learn-audio-tuning.psyvar.workers.dev/">
+<meta property="og:image" content="https://learn-audio-tuning.psyvar.workers.dev/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Learn audio tuning", "url": "https://learn-audio-tuning.psyvar.workers.dev/", "description": "Free interactive course to learn EQ and audio tuning by ear and by measurement: ear training games, repair jobs, car audio and headphone tuning, REW measurement coach. Runs in your browser, no account.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Chrome 80+, Safari, Firefox; works on phones and Android car head units", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "featureList": ["14 short lessons on frequency, EQ, Q, decibels and targets", "Ear training games with six levels", "Eight repair jobs scored out of 100", "Tune your own music with a live EQ", "Tune a car or room from a REW measurement with a coach", "Equalizer APO text and FiiO Control XML export"], "keywords": "audio tuning, EQ, equalizer, ear training, car audio tuning, headphone EQ, REW, Room EQ Wizard, Equalizer APO, FiiO, DSP, frequency, learn EQ", "sameAs": ["https://github.com/varunlakshmaiah/learn-audio-tuning"], "image": "https://learn-audio-tuning.psyvar.workers.dev/og.png"}</script>
 </head><body>
-<nav aria-label="Sections"><span class="mark">Learn audio tuning</span><a href="#learn">Learn</a><a href="#ear">Train your ear</a><a href="#fix">Repair jobs</a><a href="#studio">Tune my music</a><a href="#toolbox">Toolbox</a></nav>
+<noscript><div style="max-width:68ch;margin:40px auto;padding:0 20px;font:16px/1.6 sans-serif">
+<h1>Learn audio tuning</h1>
+<p>A free, interactive course for learning audio tuning and EQ by ear and by measurement. No music background needed. It needs JavaScript and the Web Audio API to play sound.</p>
+<ul><li>Learn: 14 short lessons on frequency, the eight zones of hearing, decibels, EQ shapes, Q, targets and measurement.</li><li>Train your ear: four listening games with six levels.</li><li>Repair jobs: eight badly tuned systems to fix with a real EQ, scored out of 100.</li><li>Tune my music: analyse your own song and tune it live.</li><li>Tune from a measurement: load a Room EQ Wizard (REW) export and work towards a car, room or flat target with a coach.</li><li>Export to Equalizer APO text or FiiO Control XML.</li></ul>
+<p>Source code: <a href="https://github.com/varunlakshmaiah/learn-audio-tuning">https://github.com/varunlakshmaiah/learn-audio-tuning</a></p></div></noscript>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="sections" aria-label="Sections"><span class="mark">Learn audio tuning</span><a href="#learn"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span class="nl">Learn</span><span class="ns">Learn</span><span class="nc" id="nc-learn"></span></a><a href="#ear"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg><span class="nl">Train your ear</span><span class="ns">Ear</span><span class="nc" id="nc-ear"></span></a><a href="#fix"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-8 8-3-3 8-8a4 4 0 0 0-2-2z"/></svg><span class="nl">Repair jobs</span><span class="ns">Repair</span><span class="nc" id="nc-fix"></span></a><a href="#studio"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 7h4"/></svg><span class="nl">Tune my music</span><span class="ns">Tune</span><span class="nc" id="nc-studio"></span></a><a href="#toolbox"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3"/></svg><span class="nl">Toolbox</span><span class="ns">Toolbox</span><span class="nc" id="nc-toolbox"></span></a></nav>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="view show" id="v-learn">
  <div class="band" id="hero"><div class="in">
   <div class="sheet-head">
    <div class="sheet-intro">
     <h1>Learn to tune sound</h1>
-    <p>Every sound you hear sits somewhere on this map, from deep rumble on the left to sparkle on the right. Tap a zone to hear only that part of a song. Use headphones if you can, because phone speakers can't play the first two.</p>
-    <p class="sheet-go"><button class="pri" id="mapgo"></button></p>
+    <p>Every sound you hear sits somewhere on the map below, from deep rumble on the left to sparkle on the right. Use headphones if you can, because phone speakers can't play the first two zones.</p>
+    <p class="next-row"><button class="pri" id="next">Start</button> <span class="mute" id="nextwhy"></span></p>
+    <p class="map-go"><button class="link" id="mapgo"></button></p>
    </div>
-   <aside class="sheet-card" id="zinfo" aria-live="polite"></aside>
+   <div class="sheet-side"><aside class="sheet-card" id="zinfo" aria-live="polite"></aside><div id="levelslot"></div></div>
   </div>
   <div class="sheet" id="sheet">
-   <svg id="sheetsvg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
-   <div class="map" id="map" role="group" aria-label="Map of sound zones"></div>
+   <div class="sheet-plot">
+    <svg id="sheetsvg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="map" id="map" role="group" aria-label="Map of sound zones. Choose a zone to hear only that part of the song."></div>
+   </div>
   </div>
  </div></div>
- <div class="band" id="home"><div class="in">
-  <div class="prog" id="prog"></div>
-  <p style="margin:22px 0 30px"><button class="pri" id="next">Start</button> <span class="mute" id="nextwhy"></span></p>
-  <div class="path" id="path"></div>
+ <div class="band" id="home"><div class="in course">
+  <div class="course-main"><h2>Your course</h2><ol class="route" id="path"></ol></div>
+  <aside class="course-side"><h2>Practice alongside</h2><div id="practice"></div></aside>
  </div></div>
- <div class="band" id="lesson" hidden><div class="in">
-  <p><button id="lback">All lessons</button></p>
-  <h2 id="ltitle"></h2>
-  <div class="cols"><div><div id="lidea"></div><h3>Must-know technical part</h3><dl class="tech" id="ltech"></dl></div>
-  <div><div class="demo"><h3>Try it now</h3><div id="ldemo"></div></div><div class="quiz" id="lquiz" style="margin-top:26px"></div></div></div>
-  <p class="row" style="margin-top:24px"><button id="lprev">Previous</button><button id="lnext" class="pri">Next lesson</button></p>
+ <div class="band" id="lesson" hidden><div class="in lesson">
+  <div class="lesson-top">
+   <nav class="crumbs" aria-label="Breadcrumb"><button class="link" id="lback">Course</button><span aria-hidden="true">/</span><span id="lgroup"></span><span aria-hidden="true">/</span><span id="lpos"></span></nav>
+   <div class="ldots" id="ldots" aria-hidden="true"></div>
+  </div>
+  <h1 id="ltitle"></h1>
+  <div class="lesson-cols">
+   <article class="lesson-main">
+    <div id="lidea"></div>
+    <section class="lesson-tech"><h2>Must-know technical part</h2><dl class="tech" id="ltech"></dl></section>
+    <section class="quiz" id="lquiz"></section>
+    <div class="lesson-nav"><button id="lprev"></button><a class="link" id="lpractice" href="#ear"></a><button id="lnext" class="pri"></button></div>
+   </article>
+   <aside class="demo lesson-demo" aria-label="Try it now"><h2>Try it now</h2><div id="ldemo"></div><p class="safe-note">Boosts above +6 dB get loud fast. Keep your volume low.</p></aside>
+  </div>
  </div></div>
 </section>
 <section class="view" id="v-ear"><div class="band"><div class="in">
- <h2>Train your ear</h2>
+ <h1>Train your ear</h1>
  <p>Compare the two versions as often as you like, then answer. The level goes up when you do well and down when you struggle. Ten minutes a day works better than an hour once a week.</p>
- <div class="row" id="modes" role="group" aria-label="Exercise"></div>
- <div class="game-wrap"><div id="game"></div></div>
+ <div class="modes" id="modes" role="group" aria-label="Exercise"></div>
+ <div class="ear-cols">
+  <section class="game-card" id="game" aria-label="Question"></section>
+  <aside class="ear-side"><div id="earlevel"></div><div class="keys-card"><h2>Keys</h2><p><kbd>A</kbd> <kbd>B</kbd> compare · <kbd>Space</kbd> play or stop · <kbd>1</kbd>–<kbd>9</kbd> answer · <kbd>Enter</kbd> next</p></div></aside>
+ </div>
  <div class="heat-block"><h3>Your ear, zone by zone</h3><p class="mute" id="heatnote"></p><div class="heat-sheet" id="heat"></div></div>
 </div></div></section>
 
-<section class="view" id="v-fix"><div class="band"><div class="in">
- <h2>Repair jobs</h2>
- <p>Each job is a badly tuned system. Use the EQ to bring the sound back to natural. Start with the measurement showing, then repeat the job by ear alone.</p>
- <div class="row" id="jobs" role="group" aria-label="Jobs"></div>
- <h3 id="jt" style="margin-top:24px"></h3><p id="js"></p>
- <div class="row" style="margin-bottom:12px"><button id="jab" class="ab"></button><button id="jshow"></button><button id="jhint">Give me a hint</button><button id="jcheck" class="pri">Check my repair</button></div>
- <div class="fb" id="jfb" aria-live="polite" style="margin:0 0 16px"></div>
- <div id="jed"></div>
+<section class="view" id="v-fix"><div class="band"><div class="in repair">
+ <aside class="job-rail" aria-label="Jobs">
+  <h1>Repair jobs</h1>
+  <p class="mute">Each job is a badly tuned system. Use the EQ to bring the sound back to natural. Start with the measurement showing, then repeat the job by ear alone.</p>
+  <div id="jobs" role="list"></div>
+ </aside>
+ <div class="job-main">
+  <h2 id="jt"></h2><p id="js" class="job-brief"></p>
+  <ol class="steps" id="jsteps" aria-label="Steps"><li data-s="listen">Listen to the problem</li><li data-s="shape">Shape the EQ until it matches the target</li><li data-s="check">Check your repair</li></ol>
+  <div class="job-tools"><div id="jab"></div><span class="grow"></span><button id="jshow"></button><button id="jhint">Hint</button><button id="jreset">Reset</button></div>
+  <div class="fb" id="jfb" aria-live="polite"></div>
+  <div id="jed"></div>
+  <div class="checkbar"><div class="meter" id="jmeter" role="img" aria-label="No check yet"><span></span><i></i></div><span id="jlast">Pass at 70</span><button id="jcheck" class="pri">Check my repair</button></div>
+ </div>
 </div></div></section>
-<section class="view" id="v-studio"><div class="band"><div class="in">
- <h2>Tune my music</h2>
- <div class="row" id="smode" role="group" aria-label="What to tune"></div>
+<section class="view" id="v-studio"><div class="band"><div class="in studio">
+ <div class="studio-head"><h1>Tune my music</h1><div id="smode" role="group" aria-label="What to tune"></div></div>
  <div id="songbox" style="margin-top:18px">
   <div class="drop" id="drop"><p>Load a song from your device. It is analysed in your browser and never uploaded.</p><p style="margin:0" class="row"><input class="hide" type="file" id="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg"><label class="btn pri" for="file">Choose a song</label><span id="fname" class="mute">Using the practice song for now</span></p></div>
   <div id="report"></div>
@@ -62,21 +101,31 @@
  <div id="measbox" hidden style="margin-top:18px">
   <div class="drop"><p id="mname"></p><p class="row" style="margin:0"><input class="hide" type="file" id="mfile" accept=".txt,.frd,.csv,text/plain"><label class="btn" for="mfile">Load a REW text export</label><button id="mexample">Use the example car</button><label>Target <select id="tsel"></select></label></p></div>
  </div>
- <div id="coach" class="demo" style="margin:0 0 20px" aria-live="polite"></div>
- <div class="row" style="margin-bottom:12px"><button id="sab" class="ab"></button><label class="row" style="gap:6px"><input type="checkbox" id="match" checked style="width:22px;height:22px;accent-color:var(--hot)"> Match loudness</label><label>Preset <select id="preset"></select></label></div>
- <div id="sed"></div>
+ <div class="studio-cols">
+  <div class="studio-main">
+   <div class="studio-tools"><div id="sab"></div><label class="row" style="gap:8px"><input type="checkbox" id="match" checked style="width:22px;height:22px"> Match loudness</label><label>Preset <select id="preset"></select></label></div>
+   <div id="sed"></div>
  <details class="io"><summary>Import or export this EQ</summary>
   <p class="mute">The text format works in FineTune, Equalizer APO and REW-style tools. Paste one here to load it. The XML is for FiiO Control, holds up to 9 filters, and leaves the tenth slot blank on purpose.</p>
   <textarea id="apo" aria-label="EQ as text" spellcheck="false"></textarea>
   <p class="row" style="margin-top:10px"><button id="apoload">Load this text</button><button id="apocopy">Copy text</button><button id="xmlcopy">Copy FiiO XML</button><button id="aposave">Save .txt</button><button id="xmlsave">Save .xml</button><span id="iomsg" role="status"></span></p></details>
+  </div>
+  <aside id="coach" class="coach" aria-live="polite"></aside>
+ </div>
 </div></div></section>
 <section class="view" id="v-toolbox">
- <div class="band"><div class="in"><h2>What do you hear?</h2><p>Find the problem in plain words, then make the suggested move. Change one thing at a time and compare.</p><input type="search" id="find" placeholder="Search, for example boomy or voice" aria-label="Search problems and terms"><div class="sym" id="sym"></div></div></div>
- <div class="band soft"><div class="in"><h2>Two calculators you will use often</h2><div class="cols"><div id="calcp"></div><div id="calcd"></div></div></div></div>
+ <div class="band"><div class="in"><h1>What do you hear?</h1><p>Find the problem in plain words, then make the suggested move. Change one thing at a time and compare.</p><input type="search" id="find" placeholder="Search, for example boomy or voice" aria-label="Search problems and terms"><div class="symf" id="symf" role="group" aria-label="Filter by zone"></div><div class="sym" id="sym"></div></div></div>
+ <div class="band soft" id="calcs"><div class="in"><h2>Two calculators you will use often</h2><div class="cols"><div id="calcp"></div><div id="calcd"></div></div></div></div>
  <div class="band"><div class="in"><h2>Words worth knowing</h2><div class="gl" id="gl"></div></div></div>
 </section>
 </main>
-<div class="bar" role="region" aria-label="Player"><button id="play">Play</button><div class="row" style="flex-wrap:nowrap;gap:12px"><select id="src" aria-label="Sound source"><option value="song">Practice song</option><option value="pink">Pink noise</option><option value="mine" disabled>My song</option></select><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"></div><label>Volume<input type="range" id="vol" min="0" max="100" value="35"></label><span id="msg" role="status"></span></div>
+<div class="bar" role="region" aria-label="Player">
+ <button id="play">Play</button>
+ <div class="pstat"><b id="ptitle">Practice song</b><span id="ptime">Press play</span><span id="msg" role="status"></span></div>
+ <label class="psrc"><span class="lbl">Source</span> <select id="src"><option value="song">Practice song</option><option value="pink">Pink noise</option><option value="mine" disabled>My song (load one in Tune my music)</option></select></label>
+ <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the song">
+ <label class="pvol"><span class="lbl">Volume</span> <input type="range" id="vol" min="0" max="100" value="35"><span id="volwarn" role="status"></span></label>
+</div>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

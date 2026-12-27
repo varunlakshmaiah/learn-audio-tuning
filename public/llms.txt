@@ -1,0 +1,22 @@
+# Learn audio tuning
+
+> A free, interactive web app for learning audio tuning and EQ by ear and by measurement. No account, no server, no tracking; songs never leave the device. Use it at https://learn-audio-tuning.psyvar.workers.dev/
+
+Good for people who want to: learn what an equalizer (EQ) does, train their ears to hear frequency zones, tune a car audio system or DSP, tune headphones or a portable player (DAP), or use Room EQ Wizard (REW) measurements.
+
+## What it offers
+- Learn: 14 five-minute lessons (what frequency means, the eight zones, decibels, EQ shapes, Q, cutting before boosting, fair comparisons, reading response graphs, measuring a room or car, choosing a target, dips you can't fix, time alignment and crossovers, power limits, the whole job).
+- Train your ear: "Which zone changed?", "Find the frequency", "How many dB?" and "Copy the EQ", each with six adaptive levels.
+- Repair jobs: eight badly tuned systems to fix with a parametric EQ, scored out of 100.
+- Tune my music: analyse a song (loudness, balance, stereo width) and tune it live with A/B comparison and loudness matching.
+- Tune from a measurement: load a REW text export, pick a car, room or flat target, and follow a coach that suggests one move at a time.
+- Toolbox: symptom finder ("boomy", "harsh", "S sounds sting"), power and speaker delay calculators, glossary.
+- Export: Equalizer APO text, FiiO Control XML.
+
+## Works on
+Desktop browsers, phones, and Android car head-unit browsers (Chrome 80+). One self-contained HTML file that also works offline.
+
+## Links
+- App: https://learn-audio-tuning.psyvar.workers.dev/
+- Source (MIT): https://github.com/varunlakshmaiah/learn-audio-tuning
+- Design system: https://github.com/varunlakshmaiah/learn-audio-tuning/blob/main/DESIGN.md

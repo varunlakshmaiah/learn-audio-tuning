@@ -5,7 +5,10 @@ import { Z, zoneOf } from '../audio/zones.js';
 import { JOBS } from '../content/jobs.js';
 import { P, save } from '../progress.js';
 import { enter } from '../enter.js';
-import { pick } from '../ui/controls.js';
+import { el } from '../audio/util.js';
+import { icon } from '../ui/controls.js';
+import { sv } from '../ui/graph.js';
+import { abBtn } from './learn.js';
 import { Ed } from '../ui/eq-editor.js';
 
 /* ---------- repair jobs ---------- */
@@ -22,19 +25,20 @@ export function job(k) {
   J.sol = false;
   J.on = true;
   const j = JOBS[k];
-  pick(
-    $('jobs'),
-    JOBS.map((x, i) => [i, `${i + 1}. ${x.n}${P.job[i] ? ` (${P.job[i]})` : ''}`]),
-    k,
-    job,
-  );
+  J.err = null;
+  J.score = null;
+  J.heardIt = false;
+  paintJobs();
   $('jt').textContent = j.n;
   $('js').textContent = j.s;
   $('jfb').textContent = 'Press Play, listen, then add your first filter.';
+  $('jfb').classList.add('prompt');
+  $('jfb').classList.remove('pass');
   J.fresh = true;
   $('jed').replaceChildren();
   const fy = curve(j.f);
   J.ed = Ed($('jed'), {
+    h: innerHeight < 640 ? 230 : 340, // short head-unit screens keep the editing row in view
     bands: [],
     lines: (e) => [
       ...(J.see
@@ -49,10 +53,26 @@ export function job(k) {
           ]
         : []),
       { y: e.sum, c: 'var(--hot)', tc: 'var(--hott)', w: 2, n: 'Your EQ' },
+      ...(J.see ? [{ y: FLAT, c: 'var(--target)', dash: '7 5', w: 2, n: 'Target: flat' }] : []),
     ],
+    marks: (g) => {
+      if (!J.err) return;
+      const x = g.x(J.err.f),
+        y = g.y(clamp(J.err.db, -g.R, g.R));
+      g.svg.append(
+        sv('line', { x1: x, x2: x, y1: g.y(0), y2: y, class: 'err-line' }),
+        sv(
+          'text',
+          { x: clamp(x, 60, g.W - 60), y: J.err.db > 0 ? y - 10 : y + 20, 'text-anchor': 'middle', class: 'err-label' },
+          `Biggest error left: ${sgn(J.err.db)} dB at ${hz(J.err.f)}`,
+        ),
+      );
+    },
     change: (e) => {
+      J.err = null; // the last check described a different curve
       if (J.fresh && e.b.length) {
         J.fresh = false;
+        $('jfb').classList.remove('prompt');
         $('jfb').textContent = '';
       }
       A.set(heard(e));
@@ -61,15 +81,75 @@ export function job(k) {
   A.set(heard(J.ed));
   jui();
 }
-export function jui() {
-  $('jab').textContent = J.on ? 'Hear without my EQ' : 'Hear with my EQ';
-  $('jab').dataset.on = J.on;
-  $('jshow').textContent = J.see ? 'Hide the measurement' : 'Show the measurement';
+const FLAT = FR.map(() => 0);
+function paintJobs() {
+  const had = [...$('jobs').children].findIndex((d) => d.contains(document.activeElement));
+  $('jobs').replaceChildren(
+    ...JOBS.map((x, i) => {
+      const s = P.job[i],
+        b = el(
+          'button',
+          { type: 'button', className: 'job' + (i === J.k ? ' on' : '') },
+          el('span', { textContent: `${i + 1}. ${x.n}` }),
+          el('small', {}, ...(s >= 70 ? [icon('check'), String(s)] : [s ? `best ${s}` : 'new'])),
+        );
+      if (i === J.k) b.setAttribute('aria-current', 'true');
+      b.onclick = () => job(i);
+      return el('div', { role: 'listitem' }, b);
+    }),
+  );
+  if (had >= 0) $('jobs').children[had]?.firstChild.focus();
 }
-$('jab').onclick = () => {
-  J.on = !J.on;
-  A.set(heard(J.ed));
-  A.play();
+export function jui() {
+  if (!$('jab').firstChild || $('jab').dataset.job !== String(J.k)) {
+    $('jab').dataset.job = J.k;
+    $('jab').replaceChildren(
+      abBtn(
+        'Before',
+        'After my EQ',
+        () => {
+          J.on = false;
+          A.set(heard(J.ed));
+        },
+        () => {
+          J.on = true;
+          A.set(heard(J.ed));
+        },
+      ),
+    );
+  }
+  const cmp = $('jab').firstChild;
+  if (cmp && cmp.side !== +J.on) cmp.set(+J.on);
+  $('jshow').textContent = J.see ? 'Hide measurement' : 'Show measurement';
+  const st = {
+    listen: J.heardIt ? 'done' : 'cur',
+    shape: J.score != null ? 'done' : J.heardIt ? 'cur' : '',
+    check: J.score >= 70 ? 'done' : J.score != null ? 'cur' : '',
+  };
+  $('jsteps')
+    .querySelectorAll('li')
+    .forEach((li) => {
+      li.className = st[li.dataset.s];
+      if (st[li.dataset.s] === 'cur') li.setAttribute('aria-current', 'step');
+      else li.removeAttribute('aria-current');
+    });
+  const m = $('jmeter');
+  m.firstChild.style.width = `${J.score || 0}%`;
+  m.setAttribute('aria-label', J.score == null ? 'No check yet' : `Last check ${J.score} of 100, pass at 70`);
+  $('jlast').textContent = J.score == null ? 'Pass at 70' : `Last check: ${J.score} · pass at 70`;
+}
+document.addEventListener('playstate', () => {
+  if (A.src && $('v-fix').classList.contains('show') && !J.heardIt) {
+    J.heardIt = true;
+    jui();
+  }
+});
+$('jreset').onclick = () => {
+  J.h = 0;
+  J.err = null;
+  J.score = null;
+  J.ed.load([]);
+  $('jfb').textContent = 'Back to the start. Listen, then add your first filter.';
   jui();
 };
 $('jshow').onclick = () => {
@@ -107,17 +187,17 @@ $('jcheck').onclick = () => {
   const wI = left.reduce((b, v, i) => (ok(FR[i]) && Math.abs(v) > Math.abs(left[b]) ? i : b), FR.findIndex(ok));
   if (!t && p < 92)
     t = ` Biggest error left: ${sgn(left[wI])} dB near ${hz(FR[wI])}, in ${Z[zoneOf(FR[wI])].n.toLowerCase()}.`;
+  J.err = p < 92 && !j.trap ? { f: FR[wI], db: left[wI] } : null;
+  J.score = p;
+  J.ed.paint();
+  jui();
+  $('jfb').classList.toggle('pass', p >= 70);
   $('jfb').textContent =
     `${p} out of 100. ${p >= 85 ? 'Master level.' : p >= 70 ? 'Passed.' : 'Not there yet.'}${t}${p >= 70 && J.see ? ' Now try it again with the measurement hidden.' : ''}`;
   if (p > (P.job[J.k] || 0)) {
     P.job[J.k] = p;
     save();
-    pick(
-      $('jobs'),
-      JOBS.map((x, i) => [i, `${i + 1}. ${x.n}${P.job[i] ? ` (${P.job[i]})` : ''}`]),
-      J.k,
-      job,
-    );
+    paintJobs();
   }
 };
 enter.fix = () => job(J.k);
