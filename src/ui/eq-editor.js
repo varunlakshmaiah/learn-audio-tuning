@@ -2,6 +2,7 @@ import { curve, pk } from '../audio/filters.js';
 import { clamp, el, hz, sgn } from '../audio/util.js';
 
 import { btn, slider } from './controls.js';
+import { hitTest, handleY } from './eq-geometry.js';
 import { Graph, sv } from './graph.js';
 
 export const TN = {
@@ -24,12 +25,24 @@ export function Ed(root, o) {
       live: 1,
       range: o.range,
       label: 'Equaliser graph. Drag the round handles, or use the controls below.',
+      move: (g) => {
+        e.nodes?.forEach(([c, tx], i) => {
+          const b = e.b[i],
+            x = g.x(b.f),
+            y = handleY(b, g);
+          c.setAttribute('cx', x);
+          c.setAttribute('cy', y);
+          tx.setAttribute('x', x);
+          tx.setAttribute('y', y + 4.5);
+        });
+      },
       after: (g) => {
+        e.nodes = [];
         e.b.forEach((b, i) => {
-          const y = g.y(clamp(b.t === 'HP' || b.t === 'LP' ? 0 : b.g, -g.R, g.R)),
+          const y = handleY(b, g),
             x = g.x(b.f),
             s = i === e.i;
-          g.svg.append(
+          const nodes = [
             sv('circle', {
               cx: x,
               cy: y,
@@ -51,7 +64,9 @@ export function Ed(root, o) {
               },
               i + 1,
             ),
-          );
+          ];
+          e.nodes.push(nodes);
+          g.svg.append(...nodes);
         });
       },
     });
@@ -129,14 +144,14 @@ export function Ed(root, o) {
     hold = 0;
     e.show();
   };
-  const fin = () => {
+  const fin = (fast) => {
     e.sum = curve(e.b);
     o.change?.(e);
-    e.paint();
+    e.paint(fast);
   };
-  e.paint = () => {
+  e.paint = (fast) => {
     e.sum = curve(e.b);
-    g.set(o.lines(e));
+    (fast ? g.update : g.set)(o.lines(e));
   };
   e.show = () => {
     e.i = clamp(e.i, 0, Math.max(0, e.b.length - 1));
@@ -217,16 +232,8 @@ export function Ed(root, o) {
     return [ev.clientX - r.left, ev.clientY - r.top];
   };
   g.svg.addEventListener('pointerdown', (ev) => {
-    const [x, y] = at(ev);
-    let m = 26,
-      k = -1;
-    e.b.forEach((b, i) => {
-      const d = Math.hypot(g.x(b.f) - x, g.y(clamp(b.t === 'HP' || b.t === 'LP' ? 0 : b.g, -g.R, g.R)) - y);
-      if (d < m) {
-        m = d;
-        k = i;
-      }
-    });
+    const [x, y] = at(ev),
+      k = hitTest(e.b, x, y, g);
     if (k < 0) return;
     ev.preventDefault();
     drag = k;
@@ -245,7 +252,7 @@ export function Ed(root, o) {
     if (b.t !== 'HP' && b.t !== 'LP') b.g = Math.round(clamp(g.d(y), -18, 18) * 2) / 2;
     f.put(b.f);
     ga.put(b.g);
-    fin();
+    fin(true);
   });
   for (const n of ['pointerup', 'pointercancel'])
     g.svg.addEventListener(n, () => {
@@ -260,7 +267,7 @@ export function Ed(root, o) {
     (ev) => {
       const t = ev.touches[0],
         [x, y] = at(t);
-      if (e.b.some((b) => Math.hypot(g.x(b.f) - x, g.y(clamp(b.g, -g.R, g.R)) - y) < 26)) ev.preventDefault();
+      if (hitTest(e.b, x, y, g) >= 0) ev.preventDefault();
     },
     { passive: false },
   );

@@ -32,6 +32,10 @@ export function Graph(root, o = {}) {
   g.y = (d) => t + ((H - t - b) * (g.R - d)) / (2 * g.R);
   g.f = (x) => clamp(20 * 1000 ** ((x - l) / (g.W - l - 8)), 20, 20000);
   g.d = (y) => g.R - ((y - t) * 2 * g.R) / (H - t - b);
+  const pathD = (L) =>
+    FR.map((f, i) => (i ? 'L' : 'M') + g.x(f).toFixed(1) + ' ' + g.y(clamp(L.y[i], -g.R - 3, g.R + 3)).toFixed(1)).join(
+      '',
+    );
   g.draw = () => {
     const w = svg.clientWidth;
     if (!w) return;
@@ -74,19 +78,18 @@ export function Graph(root, o = {}) {
       for (const f of w < 480 ? [50, 200, 1000, 5000] : [30, 50, 100, 200, 500, 1000, 2000, 5000, 10000])
         svg.append(sv('text', { x: g.x(f), y: H - 6, 'text-anchor': 'middle' }, f < 1000 ? f : f / 1000 + 'k'));
     const used = [];
+    g.paths = [];
     for (const L of g.data) {
-      svg.append(
-        sv('path', {
-          d: FR.map(
-            (f, i) => (i ? 'L' : 'M') + g.x(f).toFixed(1) + ' ' + g.y(clamp(L.y[i], -g.R - 3, g.R + 3)).toFixed(1),
-          ).join(''),
-          fill: 'none',
-          stroke: L.c,
-          'stroke-width': L.w || 2.4,
-          'stroke-dasharray': L.dash || 'none',
-          'stroke-linejoin': 'round',
-        }),
-      );
+      const path = sv('path', {
+        d: pathD(L),
+        fill: 'none',
+        stroke: L.c,
+        'stroke-width': L.w || 2.4,
+        'stroke-dasharray': L.dash || 'none',
+        'stroke-linejoin': 'round',
+      });
+      g.paths.push(path);
+      svg.append(path);
       if (L.n && used.length < 5) {
         const x = l + 8 + used.reduce((s, n) => s + n, 0);
         const tx = sv('text', { x: 0, y: 0, style: 'font-weight:650;fill:' + (L.tc || L.c) }, L.n);
@@ -105,24 +108,56 @@ export function Graph(root, o = {}) {
     g.data = d;
     g.draw();
   };
+  /** Cheap redraw while dragging: move the existing curves instead of rebuilding the SVG. */
+  g.update = (d) => {
+    if (!g.paths || d.length !== g.paths.length) return g.set(d);
+    g.data = d;
+    d.forEach((L, i) => g.paths[i].setAttribute('d', pathD(L)));
+    o.move?.(g);
+  };
   g.ro = new ResizeObserver(() => g.draw());
   g.ro.observe(svg);
+
+  // Live spectrum: runs only while this graph is live, on screen, and audio is playing.
   const buf = new Float32Array(4096);
-  (function live() {
-    if (!svg.isConnected && g.seen) return;
-    g.seen = g.seen || svg.isConnected;
-    requestAnimationFrame(live);
-    if (!o.live || !svg.clientWidth) return;
-    const c = cv.getContext('2d'),
-      w = svg.clientWidth;
+  let running = false,
+    visible = true,
+    color = '';
+  const readColor = () => (color = getComputedStyle(svg).color);
+  const scheme = matchMedia('(prefers-color-scheme: dark)');
+  const io = new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    start();
+  });
+  const teardown = () => {
+    document.removeEventListener('playstate', start);
+    scheme.removeEventListener('change', readColor);
+    io.disconnect();
+    g.ro.disconnect();
+  };
+  function start() {
+    if (g.seen && !svg.isConnected) return teardown();
+    g.seen ||= svg.isConnected;
+    if (running || !o.live || !svg.isConnected || !visible || !A.src || !A.meter) return;
+    running = true;
+    if (!color) readColor();
+    requestAnimationFrame(frame);
+  }
+  function frame() {
+    const w = svg.clientWidth,
+      c = cv.getContext('2d');
+    if (!svg.isConnected || !visible || !A.src || !w) {
+      running = false;
+      c.clearRect(0, 0, cv.width, cv.height);
+      return start();
+    }
     if (cv.width !== w || cv.height !== H) {
       cv.width = w;
       cv.height = H;
     }
     c.clearRect(0, 0, w, H);
-    if (!A.src || !A.meter) return;
     A.meter.getFloatFrequencyData(buf);
-    c.fillStyle = getComputedStyle(svg).color;
+    c.fillStyle = color;
     c.globalAlpha = 0.16;
     c.beginPath();
     c.moveTo(g.x(20), H - b);
@@ -136,6 +171,13 @@ export function Graph(root, o = {}) {
     });
     c.lineTo(g.x(20000), H - b);
     c.fill();
-  })();
+    requestAnimationFrame(frame);
+  }
+  if (o.live) {
+    document.addEventListener('playstate', start);
+    scheme.addEventListener('change', readColor);
+    io.observe(svg);
+    queueMicrotask(start);
+  }
   return g;
 }
