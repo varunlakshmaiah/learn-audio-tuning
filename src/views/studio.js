@@ -99,7 +99,7 @@ export function studio() {
         if (S.mode === 'meas') {
           const T = interp(TG[S.t][1]);
           return [
-            { y: S.meas, c: 'var(--link)', w: 1.6, n: 'Measured' },
+            { y: S.meas, c: 'var(--ink-soft)', w: 1.4, n: 'Measured' },
             { y: T, c: 'var(--target)', dash: '5 5', w: 1.8, n: 'Target' },
             {
               y: zero(

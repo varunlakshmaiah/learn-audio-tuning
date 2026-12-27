@@ -65,7 +65,7 @@
  <div id="coach" class="demo" style="margin:0 0 20px" aria-live="polite"></div>
  <div class="row" style="margin-bottom:12px"><button id="sab" class="ab"></button><label class="row" style="gap:6px"><input type="checkbox" id="match" checked style="width:22px;height:22px;accent-color:var(--hot)"> Match loudness</label><label>Preset <select id="preset"></select></label></div>
  <div id="sed"></div>
- <details style="margin-top:22px"><summary style="cursor:pointer;min-height:44px;font-weight:650">Import or export this EQ</summary>
+ <details class="io"><summary>Import or export this EQ</summary>
   <p class="mute">The text format works in FineTune, Equalizer APO and REW-style tools. Paste one here to load it. The XML is for FiiO Control, holds up to 9 filters, and leaves the tenth slot blank on purpose.</p>
   <textarea id="apo" aria-label="EQ as text" spellcheck="false"></textarea>
   <p class="row" style="margin-top:10px"><button id="apoload">Load this text</button><button id="apocopy">Copy text</button><button id="xmlcopy">Copy FiiO XML</button><button id="aposave">Save .txt</button><button id="xmlsave">Save .xml</button><span id="iomsg" role="status"></span></p></details>
@@ -76,7 +76,7 @@
  <div class="band"><div class="in"><h2>Words worth knowing</h2><div class="gl" id="gl"></div></div></div>
 </section>
 </main>
-<div class="bar" role="region" aria-label="Player"><button id="play">Play</button><div class="row" style="flex-wrap:nowrap;gap:12px"><select id="src" aria-label="Sound source" style="max-width:180px"><option value="song">Practice song</option><option value="pink">Pink noise</option><option value="mine" disabled>My song</option></select><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"></div><label>Volume<input type="range" id="vol" min="0" max="100" value="35"></label><span id="msg" role="status"></span></div>
+<div class="bar" role="region" aria-label="Player"><button id="play">Play</button><div class="row" style="flex-wrap:nowrap;gap:12px"><select id="src" aria-label="Sound source"><option value="song">Practice song</option><option value="pink">Pink noise</option><option value="mine" disabled>My song</option></select><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"></div><label>Volume<input type="range" id="vol" min="0" max="100" value="35"></label><span id="msg" role="status"></span></div>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

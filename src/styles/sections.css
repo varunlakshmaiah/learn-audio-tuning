@@ -179,3 +179,155 @@ details summary {
 .soft {
   background: var(--paper-2);
 }
+
+/* ---- finish-review fixes ---- */
+
+/* The page ground is printed paper behind every section head (and the whole Learn first screen). */
+#hero .in,
+.view > .band:first-child .in {
+  position: relative;
+}
+.ruled-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * clamp(24px, 4vw, 52px));
+  bottom: calc(-1 * clamp(24px, 4vw, 52px));
+  width: 100%;
+  height: calc(100% + 2 * clamp(24px, 4vw, 52px));
+  z-index: -1;
+  pointer-events: none;
+}
+.ruled-bg line {
+  vector-effect: non-scaling-stroke;
+}
+#hero,
+.view > .band:first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#hero {
+  min-height: calc(100svh - 62px - 70px);
+}
+
+/* Selected states are circled in pencil; solid ink stays for the one primary action. */
+.on,
+.eq-chips .on {
+  background: var(--pencil-wash);
+  border: 2px solid var(--pencil);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* Repair jobs: smaller reserved feedback space; Shape, Frequency, Gain and Q on one row when wide. */
+#jfb {
+  min-height: 3.4em;
+}
+@media (min-width: 1000px) {
+  .eq-controls {
+    grid-template-columns: minmax(220px, auto) repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phones: the name stays pinned while section links scroll under it, with a fade hinting at more. */
+nav .mark {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding-right: 12px;
+  box-shadow: 8px 0 8px -6px var(--paper);
+}
+@media (max-width: 760px) {
+  nav {
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+  nav .mark {
+    font-size: 13px;
+    margin-right: 8px;
+  }
+}
+
+/* Learn progress: one quiet line; counts live in each group heading. */
+.prog {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.prog b {
+  display: inline;
+  font: 700 15px/1.4 var(--display);
+  font-stretch: 108%;
+  color: var(--ink);
+}
+.path h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.path h3 small {
+  font:
+    600 13px/1 'Archivo Variable',
+    Archivo,
+    sans-serif;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+#home p:has(#next) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+/* Player select fits "Practice song"; drawn disclosure chevron. */
+.bar select {
+  min-width: 12.5rem;
+}
+details.io {
+  margin-top: 22px;
+}
+details.io summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 650;
+  list-style: none;
+}
+details.io summary::-webkit-details-marker {
+  display: none;
+}
+details.io summary::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(-45deg);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+details.io[open] summary::before {
+  transform: rotate(45deg);
+}
+
+/* Outside Learn the printed paper sits behind the section head only, fading out before the work area. */
+.view > .band:first-child .ruled-bg {
+  bottom: auto;
+  height: 340px;
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+#hero .ruled-bg {
+  bottom: calc(-1 * clamp(24px, 4vw, 52px));
+  height: calc(100% + 2 * clamp(24px, 4vw, 52px));
+  mask-image: linear-gradient(#000 85%, transparent);
+}
+.graph svg {
+  background: var(--paper);
+}

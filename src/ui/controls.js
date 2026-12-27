@@ -21,7 +21,7 @@ export function slider(label, min, max, step, val, fmt, cb, log) {
     get = () => (log ? min * (max / min) ** (r.value / 1000) : +r.value);
   w.put = (v) => {
     r.value = log ? (1000 * Math.log(v / min)) / Math.log(max / min) : v;
-    b.textContent = fmt(get());
+    b.textContent = fmt(v); // the stored value, so slider, chip and graph label agree
   };
   w.get = get;
   r.oninput = () => {

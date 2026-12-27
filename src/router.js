@@ -24,7 +24,7 @@ export function route() {
     document.querySelectorAll('nav a').forEach((a) => {
       if (a.hash === '#' + v) {
         a.setAttribute('aria-current', 'page');
-        a.parentNode.scrollLeft = a.offsetLeft - 60;
+        a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.clientWidth / 2 + a.offsetWidth / 2;
       } else a.removeAttribute('aria-current');
     });
     enter[v]?.();

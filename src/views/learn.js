@@ -35,7 +35,7 @@ export function home() {
       [`${d} of ${LS.length}`, 'lessons done'],
       [t[1] ? Math.round((100 * t[0]) / t[1]) + '%' : 'Not yet', 'ear training answers right'],
       [`${j} of ${JOBS.length}`, 'repair jobs passed'],
-    ].map(([a, b]) => el('div', {}, el('b', { textContent: a }), b)),
+    ].map(([a, b]) => el('span', {}, el('b', { textContent: a }), ' ' + b)),
   );
   const i = LS.findIndex((_, i) => !P.les[i]);
   let a, why, f;
@@ -75,7 +75,17 @@ export function home() {
       el(
         'div',
         {},
-        el('h3', { textContent: s }),
+        el(
+          'h3',
+          {},
+          s,
+          el('small', {
+            textContent: (() => {
+              const g = LS.map((l, i) => [l, i]).filter((x) => x[0].s === s);
+              return `${g.filter(([, i]) => P.les[i]).length} of ${g.length}`;
+            })(),
+          }),
+        ),
         el(
           'ol',
           {},

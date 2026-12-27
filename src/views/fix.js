@@ -31,6 +31,7 @@ export function job(k) {
   $('jt').textContent = j.n;
   $('js').textContent = j.s;
   $('jfb').textContent = 'Press Play, listen, then add your first filter.';
+  J.fresh = true;
   $('jed').replaceChildren();
   const fy = curve(j.f);
   J.ed = Ed($('jed'), {
@@ -38,7 +39,7 @@ export function job(k) {
     lines: (e) => [
       ...(J.see
         ? [
-            { y: fy, c: 'var(--link)', dash: '6 5', n: 'Broken system' },
+            { y: fy, c: 'var(--ink-soft)', dash: '6 5', w: 1.8, n: 'Broken system' },
             {
               y: e.sum.map((v, i) => v + fy[i]),
               c: 'var(--ink)',
@@ -49,7 +50,13 @@ export function job(k) {
         : []),
       { y: e.sum, c: 'var(--hot)', tc: 'var(--hott)', w: 2, n: 'Your EQ' },
     ],
-    change: (e) => A.set(heard(e)),
+    change: (e) => {
+      if (J.fresh && e.b.length) {
+        J.fresh = false;
+        $('jfb').textContent = '';
+      }
+      A.set(heard(e));
+    },
   });
   A.set(heard(J.ed));
   jui();

@@ -87,3 +87,26 @@ export function monotonePath(pts) {
   }
   return out;
 }
+
+/**
+ * Print the paper behind a whole band: log rulings aligned with the content column's charts,
+ * and horizontal rulings every 32px. Redraws on resize.
+ */
+export function ruleBand(band) {
+  const box = band.querySelector('.in') || band;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'ruled-bg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  box.prepend(svg);
+  const draw = () => {
+    const h = svg.clientHeight,
+      w = 1000;
+    if (!h) return;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const g = drawPaper(node('g', {}), { x0: 0, x1: w, top: 0, bottom: h });
+    for (let y = 32; y < h; y += 32) g.append(node('line', { x1: 0, x2: w, y1: y, y2: y, class: 'paper-rule' }));
+    svg.replaceChildren(g);
+  };
+  new ResizeObserver(draw).observe(svg);
+}

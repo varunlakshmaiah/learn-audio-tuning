@@ -114,13 +114,26 @@ export function Graph(root, o = {}) {
       g.paths.push(path);
       svg.append(path);
       if (L.n && used.length < 5) {
+        // legend entry: a short sample of the line itself, then its name
         const x = l + 8 + used.reduce((s, n) => s + n, 0);
         const tx = sv('text', { x: 0, y: 0, class: 'legend', style: 'fill:' + (L.tc || L.c) }, L.n);
-        svg.append(tx);
-        const tw = tx.getComputedTextLength?.() || L.n.length * 7;
+        const sw = sv('line', {
+          stroke: L.c,
+          'stroke-width': Math.min(L.w || 2.4, 3),
+          'stroke-dasharray': L.dash || 'none',
+          'stroke-linecap': 'round',
+        });
+        svg.append(sw, tx);
+        const tw = (tx.getComputedTextLength?.() || L.n.length * 7) + 28;
         const row = Math.floor(x + tw > w - 10 ? 1 : 0);
-        tx.setAttribute('x', row ? l + 8 + (used.r2 || 0) : x);
-        tx.setAttribute('y', t + 16 + row * 17);
+        const lx = row ? l + 8 + (used.r2 || 0) : x,
+          ly = t + 16 + row * 17;
+        sw.setAttribute('x1', lx);
+        sw.setAttribute('x2', lx + 20);
+        sw.setAttribute('y1', ly - 4);
+        sw.setAttribute('y2', ly - 4);
+        tx.setAttribute('x', lx + 26);
+        tx.setAttribute('y', ly);
         if (row) used.r2 = (used.r2 || 0) + tw + 16;
         else used.push(tw + 16);
       }
