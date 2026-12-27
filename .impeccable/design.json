@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T09:53:20+00:00",
+  "title": "Design System: Learn audio tuning",
+  "extensions": {
+    "colorMeta": {
+      "pencil": {
+        "role": "primary",
+        "displayName": "Red Pencil",
+        "canonical": "light-dark(#c8341c, #ff6a4d)",
+        "tonalRamp": [
+          "oklch(15% 0.096 32)",
+          "oklch(26% 0.145 32)",
+          "oklch(37% 0.176 32)",
+          "oklch(48% 0.188 32)",
+          "oklch(59% 0.182 32)",
+          "oklch(70% 0.158 32)",
+          "oklch(82% 0.111 32)",
+          "oklch(95% 0.036 32)"
+        ]
+      },
+      "pencil-night": {
+        "role": "primary",
+        "displayName": "Red Pencil (night print)",
+        "canonical": "light-dark(#c8341c, #ff6a4d)",
+        "tonalRamp": [
+          "oklch(15% 0.096 32)",
+          "oklch(26% 0.145 32)",
+          "oklch(37% 0.176 32)",
+          "oklch(48% 0.188 32)",
+          "oklch(59% 0.182 32)",
+          "oklch(70% 0.158 32)",
+          "oklch(82% 0.111 32)",
+          "oklch(95% 0.036 32)"
+        ]
+      },
+      "pencil-text": {
+        "role": "primary",
+        "displayName": "Pencil Lead Text",
+        "canonical": "light-dark(#a82a17, #ff8a70)",
+        "tonalRamp": [
+          "oklch(15% 0.084 32)",
+          "oklch(26% 0.127 32)",
+          "oklch(37% 0.154 32)",
+          "oklch(48% 0.165 32)",
+          "oklch(59% 0.160 32)",
+          "oklch(70% 0.139 32)",
+          "oklch(82% 0.098 32)",
+          "oklch(95% 0.031 32)"
+        ]
+      },
+      "pencil-text-night": {
+        "role": "primary",
+        "displayName": "Pencil Lead Text (night print)",
+        "canonical": "light-dark(#a82a17, #ff8a70)",
+        "tonalRamp": [
+          "oklch(15% 0.084 32)",
+          "oklch(26% 0.127 32)",
+          "oklch(37% 0.154 32)",
+          "oklch(48% 0.165 32)",
+          "oklch(59% 0.160 32)",
+          "oklch(70% 0.139 32)",
+          "oklch(82% 0.098 32)",
+          "oklch(95% 0.031 32)"
+        ]
+      },
+      "pencil-wash": {
+        "role": "primary",
+        "displayName": "Pencil Wash",
+        "canonical": "light-dark(#c8341c1f, #ff6a4d26)",
+        "tonalRamp": [
+          "oklch(15% 0.096 32)",
+          "oklch(26% 0.145 32)",
+          "oklch(37% 0.176 32)",
+          "oklch(48% 0.188 32)",
+          "oklch(59% 0.182 32)",
+          "oklch(70% 0.158 32)",
+          "oklch(82% 0.111 32)",
+          "oklch(95% 0.036 32)"
+        ]
+      },
+      "pencil-wash-night": {
+        "role": "primary",
+        "displayName": "Pencil Wash (night print)",
+        "canonical": "light-dark(#c8341c1f, #ff6a4d26)",
+        "tonalRamp": [
+          "oklch(15% 0.096 32)",
+          "oklch(26% 0.145 32)",
+          "oklch(37% 0.176 32)",
+          "oklch(48% 0.188 32)",
+          "oklch(59% 0.182 32)",
+          "oklch(70% 0.158 32)",
+          "oklch(82% 0.111 32)",
+          "oklch(95% 0.036 32)"
+        ]
+      },
+      "on-pencil": {
+        "role": "primary",
+        "displayName": "On Pencil",
+        "canonical": "light-dark(#ffffff, #0d1a16)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(37% 0.000 90)",
+          "oklch(48% 0.000 90)",
+          "oklch(59% 0.000 90)",
+          "oklch(70% 0.000 90)",
+          "oklch(82% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "on-pencil-night": {
+        "role": "primary",
+        "displayName": "On Pencil (night print)",
+        "canonical": "light-dark(#ffffff, #0d1a16)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(37% 0.000 90)",
+          "oklch(48% 0.000 90)",
+          "oklch(59% 0.000 90)",
+          "oklch(70% 0.000 90)",
+          "oklch(82% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "target": {
+        "role": "secondary",
+        "displayName": "Target Blue Ink",
+        "canonical": "light-dark(#2a56a8, #8fb4ff)",
+        "tonalRamp": [
+          "oklch(15% 0.072 261)",
+          "oklch(26% 0.108 261)",
+          "oklch(37% 0.131 261)",
+          "oklch(48% 0.141 261)",
+          "oklch(59% 0.136 261)",
+          "oklch(70% 0.118 261)",
+          "oklch(82% 0.083 261)",
+          "oklch(95% 0.027 261)"
+        ]
+      },
+      "target-night": {
+        "role": "secondary",
+        "displayName": "Target Blue Ink (night print)",
+        "canonical": "light-dark(#2a56a8, #8fb4ff)",
+        "tonalRamp": [
+          "oklch(15% 0.072 261)",
+          "oklch(26% 0.108 261)",
+          "oklch(37% 0.131 261)",
+          "oklch(48% 0.141 261)",
+          "oklch(59% 0.136 261)",
+          "oklch(70% 0.118 261)",
+          "oklch(82% 0.083 261)",
+          "oklch(95% 0.027 261)"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Tick Green",
+        "canonical": "light-dark(#1d6b45, #6fd3a8)",
+        "tonalRamp": [
+          "oklch(15% 0.050 158)",
+          "oklch(26% 0.075 158)",
+          "oklch(37% 0.091 158)",
+          "oklch(48% 0.097 158)",
+          "oklch(59% 0.094 158)",
+          "oklch(70% 0.082 158)",
+          "oklch(82% 0.057 158)",
+          "oklch(95% 0.018 158)"
+        ]
+      },
+      "ok-night": {
+        "role": "tertiary",
+        "displayName": "Tick Green (night print)",
+        "canonical": "light-dark(#1d6b45, #6fd3a8)",
+        "tonalRamp": [
+          "oklch(15% 0.050 158)",
+          "oklch(26% 0.075 158)",
+          "oklch(37% 0.091 158)",
+          "oklch(48% 0.097 158)",
+          "oklch(59% 0.094 158)",
+          "oklch(70% 0.082 158)",
+          "oklch(82% 0.057 158)",
+          "oklch(95% 0.018 158)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Printed Paper",
+        "canonical": "light-dark(#f7faf5, #0d1a16)",
+        "tonalRamp": [
+          "oklch(15% 0.004 132)",
+          "oklch(26% 0.006 132)",
+          "oklch(37% 0.007 132)",
+          "oklch(48% 0.007 132)",
+          "oklch(59% 0.007 132)",
+          "oklch(70% 0.006 132)",
+          "oklch(82% 0.004 132)",
+          "oklch(95% 0.001 132)"
+        ]
+      },
+      "paper-night": {
+        "role": "neutral",
+        "displayName": "Printed Paper (night print)",
+        "canonical": "light-dark(#f7faf5, #0d1a16)",
+        "tonalRamp": [
+          "oklch(15% 0.004 132)",
+          "oklch(26% 0.006 132)",
+          "oklch(37% 0.007 132)",
+          "oklch(48% 0.007 132)",
+          "oklch(59% 0.007 132)",
+          "oklch(70% 0.006 132)",
+          "oklch(82% 0.004 132)",
+          "oklch(95% 0.001 132)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Second Sheet",
+        "canonical": "light-dark(#ecf3ea, #13241f)",
+        "tonalRamp": [
+          "oklch(15% 0.007 139)",
+          "oklch(26% 0.011 139)",
+          "oklch(37% 0.013 139)",
+          "oklch(48% 0.014 139)",
+          "oklch(59% 0.014 139)",
+          "oklch(70% 0.012 139)",
+          "oklch(82% 0.008 139)",
+          "oklch(95% 0.003 139)"
+        ]
+      },
+      "paper-2-night": {
+        "role": "neutral",
+        "displayName": "Second Sheet (night print)",
+        "canonical": "light-dark(#ecf3ea, #13241f)",
+        "tonalRamp": [
+          "oklch(15% 0.007 139)",
+          "oklch(26% 0.011 139)",
+          "oklch(37% 0.013 139)",
+          "oklch(48% 0.014 139)",
+          "oklch(59% 0.014 139)",
+          "oklch(70% 0.012 139)",
+          "oklch(82% 0.008 139)",
+          "oklch(95% 0.003 139)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Plotting Ink",
+        "canonical": "light-dark(#10261f, #e4efe8)",
+        "tonalRamp": [
+          "oklch(15% 0.016 171)",
+          "oklch(26% 0.024 171)",
+          "oklch(37% 0.029 171)",
+          "oklch(48% 0.031 171)",
+          "oklch(59% 0.030 171)",
+          "oklch(70% 0.026 171)",
+          "oklch(82% 0.019 171)",
+          "oklch(95% 0.006 171)"
+        ]
+      },
+      "ink-night": {
+        "role": "neutral",
+        "displayName": "Plotting Ink (night print)",
+        "canonical": "light-dark(#10261f, #e4efe8)",
+        "tonalRamp": [
+          "oklch(15% 0.016 171)",
+          "oklch(26% 0.024 171)",
+          "oklch(37% 0.029 171)",
+          "oklch(48% 0.031 171)",
+          "oklch(59% 0.030 171)",
+          "oklch(70% 0.026 171)",
+          "oklch(82% 0.019 171)",
+          "oklch(95% 0.006 171)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "light-dark(#3d5a51, #a7c0b5)",
+        "tonalRamp": [
+          "oklch(15% 0.019 173)",
+          "oklch(26% 0.029 173)",
+          "oklch(37% 0.035 173)",
+          "oklch(48% 0.038 173)",
+          "oklch(59% 0.036 173)",
+          "oklch(70% 0.032 173)",
+          "oklch(82% 0.022 173)",
+          "oklch(95% 0.007 173)"
+        ]
+      },
+      "ink-soft-night": {
+        "role": "neutral",
+        "displayName": "Faded Ink (night print)",
+        "canonical": "light-dark(#3d5a51, #a7c0b5)",
+        "tonalRamp": [
+          "oklch(15% 0.019 173)",
+          "oklch(26% 0.029 173)",
+          "oklch(37% 0.035 173)",
+          "oklch(48% 0.038 173)",
+          "oklch(59% 0.036 173)",
+          "oklch(70% 0.032 173)",
+          "oklch(82% 0.022 173)",
+          "oklch(95% 0.007 173)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Minor Ruling",
+        "canonical": "light-dark(#d3e6d9, #1c362e)",
+        "tonalRamp": [
+          "oklch(15% 0.014 156)",
+          "oklch(26% 0.021 156)",
+          "oklch(37% 0.025 156)",
+          "oklch(48% 0.027 156)",
+          "oklch(59% 0.026 156)",
+          "oklch(70% 0.022 156)",
+          "oklch(82% 0.016 156)",
+          "oklch(95% 0.005 156)"
+        ]
+      },
+      "rule-night": {
+        "role": "neutral",
+        "displayName": "Minor Ruling (night print)",
+        "canonical": "light-dark(#d3e6d9, #1c362e)",
+        "tonalRamp": [
+          "oklch(15% 0.014 156)",
+          "oklch(26% 0.021 156)",
+          "oklch(37% 0.025 156)",
+          "oklch(48% 0.027 156)",
+          "oklch(59% 0.026 156)",
+          "oklch(70% 0.022 156)",
+          "oklch(82% 0.016 156)",
+          "oklch(95% 0.005 156)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Decade Ruling",
+        "canonical": "light-dark(#93bfa6, #2f5a4b)",
+        "tonalRamp": [
+          "oklch(15% 0.030 160)",
+          "oklch(26% 0.045 160)",
+          "oklch(37% 0.055 160)",
+          "oklch(48% 0.059 160)",
+          "oklch(59% 0.057 160)",
+          "oklch(70% 0.049 160)",
+          "oklch(82% 0.035 160)",
+          "oklch(95% 0.011 160)"
+        ]
+      },
+      "rule-strong-night": {
+        "role": "neutral",
+        "displayName": "Decade Ruling (night print)",
+        "canonical": "light-dark(#93bfa6, #2f5a4b)",
+        "tonalRamp": [
+          "oklch(15% 0.030 160)",
+          "oklch(26% 0.045 160)",
+          "oklch(37% 0.055 160)",
+          "oklch(48% 0.059 160)",
+          "oklch(59% 0.057 160)",
+          "oklch(70% 0.049 160)",
+          "oklch(82% 0.035 160)",
+          "oklch(95% 0.011 160)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Control Line",
+        "canonical": "light-dark(#6f9a85, #56806f)",
+        "tonalRamp": [
+          "oklch(15% 0.029 163)",
+          "oklch(26% 0.044 163)",
+          "oklch(37% 0.053 163)",
+          "oklch(48% 0.056 163)",
+          "oklch(59% 0.055 163)",
+          "oklch(70% 0.048 163)",
+          "oklch(82% 0.033 163)",
+          "oklch(95% 0.011 163)"
+        ]
+      },
+      "line-night": {
+        "role": "neutral",
+        "displayName": "Control Line (night print)",
+        "canonical": "light-dark(#6f9a85, #56806f)",
+        "tonalRamp": [
+          "oklch(15% 0.029 163)",
+          "oklch(26% 0.044 163)",
+          "oklch(37% 0.053 163)",
+          "oklch(48% 0.056 163)",
+          "oklch(59% 0.055 163)",
+          "oklch(70% 0.048 163)",
+          "oklch(82% 0.033 163)",
+          "oklch(95% 0.011 163)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "First-screen headline over the sound map; width axis 116%."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads; page h1 elsewhere is clamp(32px, 5vw, 50px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Lesson groups, repair job names, panel heads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lessons and instructions, 68ch max, tabular figures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Axis labels, zone names, legends, handle numbers (760)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "answer-ring-right",
+        "value": "inset 0 0 0 2px var(--ok)",
+        "purpose": "Quiz answer marked right."
+      },
+      {
+        "name": "answer-ring-wrong",
+        "value": "inset 0 0 0 2px var(--pencil)",
+        "purpose": "Quiz answer marked wrong, with a pencil strike-through."
+      }
+    ],
+    "motion": [
+      {
+        "name": "pencil-draw",
+        "value": "0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "EQ line draws on via stroke-dashoffset after filters load; reduced motion shows it drawn."
+      },
+      {
+        "name": "ease-paper",
+        "value": "0.18s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A/B switch thumb and disclosure chevron."
+      },
+      {
+        "name": "handle-dim",
+        "value": "opacity 0.2s",
+        "purpose": "Unselected EQ handles dimming to 55%."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none; transition: none",
+        "purpose": "Global prefers-reduced-motion override."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-narrow",
+        "value": "560px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "nav-scroll",
+        "value": "760px"
+      },
+      {
+        "name": "eq-one-row",
+        "value": "1000px"
+      },
+      {
+        "name": "container",
+        "value": "1180px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid var(--target); outline-offset: 2px",
+      "purpose": "Every focusable element; EQ handles swap to a 3px target stroke."
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default printed button: paper, hairline control border, ink text.",
+      "html": "<button class=\"ds-btn\">Give me a hint</button>",
+      "css": ".ds-btn{font-family:var(--display,'Archivo Variable',Archivo,'Helvetica Neue',Arial,sans-serif);font-size:16px;min-height:44px;padding:8px 15px;background:var(--paper,#f7faf5);color:var(--ink,#10261f);border:1px solid var(--line,#6f9a85);border-radius:3px;cursor:pointer;transition:border-color .15s}.ds-btn:hover{border-color:var(--ink,#10261f)}.ds-btn:focus-visible{outline:3px solid var(--target,#2a56a8);outline-offset:2px}.ds-btn:disabled{opacity:.45;cursor:default}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink, one per task. Never pencil.",
+      "html": "<button class=\"ds-btn-pri\">Check my repair</button>",
+      "css": ".ds-btn-pri{font-family:var(--display,'Archivo Variable',Archivo,'Helvetica Neue',Arial,sans-serif);font-size:16px;font-weight:650;min-height:44px;padding:8px 15px;background:var(--ink,#10261f);color:var(--paper,#f7faf5);border:1px solid var(--ink,#10261f);border-radius:3px;cursor:pointer;transition:background .15s}.ds-btn-pri:hover{background:var(--ink-soft,#3d5a51);border-color:var(--ink-soft,#3d5a51)}.ds-btn-pri:focus-visible{outline:3px solid var(--target,#2a56a8);outline-offset:2px}"
+    },
+    {
+      "name": "Selected Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "A selected EQ filter or choice: pencil wash and 2px pencil border.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">1 · 162 Hz · −7.5</button><button class=\"ds-chip ds-on\">2 · 4.5 kHz · +5.0</button></div>",
+      "css": ".ds-chips{display:flex;gap:10px;flex-wrap:wrap}.ds-chip{font-family:var(--display,'Archivo Variable',Archivo,'Helvetica Neue',Arial,sans-serif);font-size:16px;font-variant-numeric:tabular-nums;min-height:44px;padding:8px 15px;background:var(--paper,#f7faf5);color:var(--ink,#10261f);border:1px solid var(--line,#6f9a85);border-radius:3px;cursor:pointer}.ds-chip:hover{border-color:var(--ink,#10261f)}.ds-chip:focus-visible{outline:3px solid var(--target,#2a56a8);outline-offset:2px}.ds-chip.ds-on{background:var(--pencil-wash,#c8341c1f);border:2px solid var(--pencil,#c8341c);font-weight:650}"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Native select on paper with a hairline border.",
+      "html": "<label class=\"ds-field\">Shape <select class=\"ds-select\"><option>Peak</option><option>Low shelf</option></select></label>",
+      "css": ".ds-field{font-family:var(--display,'Archivo Variable',Archivo,'Helvetica Neue',Arial,sans-serif);display:inline-flex;gap:10px;align-items:center;color:var(--ink,#10261f)}.ds-select{font:inherit;min-height:44px;padding:8px 15px;background:var(--paper,#f7faf5);color:var(--ink,#10261f);border:1px solid var(--line,#6f9a85);border-radius:3px}.ds-select:focus-visible{outline:3px solid var(--target,#2a56a8);outline-offset:2px}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Paper bar ruled in ink; the current section is underlined in pencil.",
+      "html": "<nav class=\"ds-nav\"><b class=\"ds-mark\">Learn audio tuning</b><a href=\"#\">Learn</a><a href=\"#\">Train your ear</a><a href=\"#\" aria-current=\"page\">Repair jobs</a><a href=\"#\">Tune my music</a></nav>",
+      "css": ".ds-nav{font-family:var(--display,'Archivo Variable',Archivo,'Helvetica Neue',Arial,sans-serif);display:flex;align-items:center;gap:2px;background:var(--paper,#f7faf5);border-bottom:2px solid var(--ink,#10261f);padding:0 16px}.ds-mark{font-weight:760;font-size:15px;font-stretch:118%;margin-right:24px;color:var(--ink,#10261f)}.ds-nav a{color:var(--ink,#10261f);text-decoration:none;padding:17px 12px 14px;border-bottom:3px solid transparent}.ds-nav a:hover{border-bottom-color:var(--rule-strong,#93bfa6)}.ds-nav a:focus-visible{outline:3px solid var(--target,#2a56a8);outline-offset:2px}.ds-nav a[aria-current]{border-bottom-color:var(--pencil,#c8341c)}"
+    },
+    {
+      "name": "Legend Card",
+      "kind": "card",
+      "refersTo": "sheet-card",
+      "description": "Hairline card that keys ink against pencil.",
+      "html": "<div class=\"ds-card\"><ul class=\"ds-key\"><li><i></i>Measured song</li><li><i class=\"p\"></i>Your EQ</li></ul><p><b>Presence</b> 2–5 kHz. Clarity and bite.</p></div>",
+      "css": ".ds-card{font-family:var(--display,'Archivo Variable',Archivo,'Helvetica Neue',Arial,sans-serif);max-width:360px;padding:16px 18px;font-size:15px;background:var(--paper,#f7faf5);color:var(--ink,#10261f);border:1px solid var(--rule-strong,#93bfa6);border-radius:3px}.ds-card p{margin:0}.ds-key{list-style:none;margin:0 0 12px;padding:0 0 10px;display:flex;gap:18px;border-bottom:1px solid var(--rule,#d3e6d9);font-size:13px;color:var(--ink-soft,#3d5a51)}.ds-key li{display:flex;align-items:center;gap:8px}.ds-key i{width:26px;border-top:2.5px solid var(--ink,#10261f)}.ds-key i.p{border-top:3px solid var(--pencil,#c8341c)}"
+    },
+    {
+      "name": "A/B Switch",
+      "kind": "custom",
+      "refersTo": "button",
+      "description": "Bypass switch: pencil track when on.",
+      "html": "<button class=\"ds-ab\" data-on=\"true\">Hear without my EQ</button>",
+      "css": ".ds-ab{font-family:var(--display,'Archivo Variable',Archivo,'Helvetica Neue',Arial,sans-serif);position:relative;font-size:16px;font-weight:680;min-height:52px;padding:10px 18px 10px 62px;background:var(--paper,#f7faf5);color:var(--ink,#10261f);border:2px solid var(--ink,#10261f);border-radius:3px;cursor:pointer}.ds-ab::before,.ds-ab::after{content:\"\";position:absolute;top:50%;transition:transform .18s cubic-bezier(.16,1,.3,1),background .18s}.ds-ab::before{left:16px;width:34px;height:18px;margin-top:-9px;border-radius:9px;background:var(--rule-strong,#93bfa6)}.ds-ab::after{left:19px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--paper,#f7faf5)}.ds-ab[data-on=true]::before{background:var(--pencil,#c8341c)}.ds-ab[data-on=true]::after{transform:translateX(16px)}.ds-ab:focus-visible{outline:3px solid var(--target,#2a56a8);outline-offset:2px}"
+    },
+    {
+      "name": "EQ Graph on Chart Paper",
+      "kind": "custom",
+      "refersTo": "sheet-card",
+      "description": "Semi-log rulings (decades heavy), ink measurement, dashed blue target, pencil EQ and a selected peak handle.",
+      "html": "<svg class=\"ds-eq\" viewBox=\"0 0 600 220\" role=\"img\" aria-label=\"EQ graph\"><g class=\"r\"><line x1=\"0\" x2=\"0\" y1=\"0\" y2=\"200\"/><line x1=\"35\" x2=\"35\" y1=\"0\" y2=\"200\"/><line x1=\"60\" x2=\"60\" y1=\"0\" y2=\"200\"/><line x1=\"80\" x2=\"80\" y1=\"0\" y2=\"200\"/><line x1=\"94\" x2=\"94\" y1=\"0\" y2=\"200\"/><line x1=\"106\" x2=\"106\" y1=\"0\" y2=\"200\"/><line x1=\"116\" x2=\"116\" y1=\"0\" y2=\"200\"/><line x1=\"125\" x2=\"125\" y1=\"0\" y2=\"200\"/><line x1=\"235\" x2=\"235\" y1=\"0\" y2=\"200\"/><line x1=\"270\" x2=\"270\" y1=\"0\" y2=\"200\"/><line x1=\"295\" x2=\"295\" y1=\"0\" y2=\"200\"/><line x1=\"315\" x2=\"315\" y1=\"0\" y2=\"200\"/><line x1=\"330\" x2=\"330\" y1=\"0\" y2=\"200\"/><line x1=\"342\" x2=\"342\" y1=\"0\" y2=\"200\"/><line x1=\"352\" x2=\"352\" y1=\"0\" y2=\"200\"/><line x1=\"361\" x2=\"361\" y1=\"0\" y2=\"200\"/><line x1=\"470\" x2=\"470\" y1=\"0\" y2=\"200\"/><line x1=\"505\" x2=\"505\" y1=\"0\" y2=\"200\"/><line x1=\"530\" x2=\"530\" y1=\"0\" y2=\"200\"/><line x1=\"550\" x2=\"550\" y1=\"0\" y2=\"200\"/><line x1=\"565\" x2=\"565\" y1=\"0\" y2=\"200\"/></g><g class=\"d\"><line x1=\"167\" x2=\"167\" y1=\"0\" y2=\"200\"/><line x1=\"367\" x2=\"367\" y1=\"0\" y2=\"200\"/><line x1=\"567\" x2=\"567\" y1=\"0\" y2=\"200\"/></g><line class=\"z\" x1=\"0\" x2=\"600\" y1=\"100\" y2=\"100\"/><path class=\"t\" d=\"M0 100H600\"/><path class=\"m\" d=\"M0 98C80 92 140 60 180 64S260 104 320 102 460 98 600 100\"/><path class=\"p\" d=\"M0 100C200 100 330 100 400 98S450 70 470 70 520 96 600 100\"/><circle class=\"h\" cx=\"470\" cy=\"70\" r=\"13\"/><text x=\"470\" y=\"74.5\" text-anchor=\"middle\">2</text></svg>",
+      "css": ".ds-eq{display:block;width:100%;max-width:600px;background:var(--paper,#f7faf5);border:1px solid var(--rule-strong,#93bfa6);border-radius:3px}.ds-eq .r line{stroke:var(--rule,#d3e6d9)}.ds-eq .d line{stroke:var(--rule-strong,#93bfa6)}.ds-eq .z{stroke:var(--ink-soft,#3d5a51)}.ds-eq .t{fill:none;stroke:var(--target,#2a56a8);stroke-width:1.8;stroke-dasharray:5 5}.ds-eq .m{fill:none;stroke:var(--ink,#10261f);stroke-width:2.5}.ds-eq .p{fill:none;stroke:var(--pencil,#c8341c);stroke-width:3;stroke-linecap:round}.ds-eq .h{fill:var(--pencil,#c8341c);stroke:var(--ink,#10261f);stroke-width:2}.ds-eq text{font:760 12px \"Archivo Variable\",Archivo,Arial,sans-serif;fill:var(--on-pencil,#fff)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Plotting Sheet",
+    "overview": "The whole app is drawn on the paper a frequency response is plotted on. The ground is printed semi-log graph paper: true logarithmic vertical rulings from 20 Hz to 20 kHz, heavy at each decade and light at 2 through 9, in pale green on near-white paper. Dark green-black ink carries text, structure and measured curves. Red pencil is everything the learner owns. A second, blue ink marks targets. The dark theme is not a different skin; it is the same sheet as a night print, switched by `light-dark()` from one set of tokens.\n\nDensity is that of a working instrument page: hairline borders, small 3px corners, tabular figures everywhere a number can change, and no decoration that is not also a measurement. Every chart, the sound map and the ear heatmap share one continuous log-frequency axis, so a zone sits in the same column wherever it appears. The system refuses the dark glowing-plugin EQ and the pastel edtech card grid.",
+    "keyCharacteristics": [
+      "Real semi-log rulings (decades heavy, 2-9 light) behind every graph, map and section head.",
+      "Three marking roles: ink (fact), pencil (the learner's own), dashed blue (target).",
+      "One axis: zone columns line up across sound map, heatmap, EQ graph and analysis.",
+      "Archivo Variable with the width axis opened for display; tabular numerals throughout.",
+      "Flat paper, 1px hairlines, 3px corners, solid-ink primary actions.",
+      "Light paper and dark night print from the same tokens."
+    ],
+    "rules": [
+      {
+        "name": "The Pencil Is Yours Rule",
+        "body": "Pencil red marks only what the learner made or chose: their EQ, their selection, their answer. A primary action is solid ink, never pencil.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Inks Rule",
+        "body": "Solid ink is fact, pencil is the learner, dashed blue is the target. A new curve picks one of these roles before it picks a colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Sheet Rule",
+        "body": "Every colour is a `light-dark()` pair. A new colour that exists in only one theme is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that can change (Hz, dB, Q, scores, counts) uses tabular numerals, so readouts do not jitter while dragging.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Archivo carries everything. Hierarchy comes from weight and width, not a second face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Sheet Rule",
+        "body": "Nothing lifts off the page. To separate something, rule it, tint it with paper-2, or change the ink weight.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do draw every frequency axis with the shared log rulings (20 Hz-20 kHz, heavy decades at 100, 1k and 10k) so zone columns align across views.",
+      "Do keep pencil for the learner's own work and solid ink for the one primary action.",
+      "Do dash targets in target blue, and dash anything that is \"not yours yet\" (bypassed filters, the broken system) in faded ink.",
+      "Do define every new colour as a light-dark() pair and check it against both papers (text at least 4.5:1, control borders at least 3:1).",
+      "Do use tabular numerals for every changing number and 44px minimum targets.",
+      "Do give any new motion a reduced-motion state that shows the end result."
+    ],
+    "donts": [
+      "Don't make the EQ a dark glowing plugin panel, and don't break the sheet into a pastel card grid.",
+      "Don't use pencil red for primary buttons, generic highlights or alerts.",
+      "Don't add drop shadows or floating cards; the paper is flat.",
+      "Don't round corners past 3px, except the A/B switch and the peak handle.",
+      "Don't draw a frequency axis on a linear scale or with evenly spaced zone columns.",
+      "Don't introduce a second typeface; vary Archivo's weight and width instead."
+    ]
+  }
+}
