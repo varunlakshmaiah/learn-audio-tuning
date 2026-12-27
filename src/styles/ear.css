@@ -316,3 +316,52 @@ kbd {
     display: none;
   }
 }
+/* final batch: 800×480 keeps question, Compare and answers in the first screen */
+@media (min-width: 761px) and (max-height: 620px) {
+  #v-ear h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .modes {
+    margin: 4px 0 10px;
+  }
+  .mode-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    min-height: 44px;
+  }
+  .mode-card b {
+    font-size: 14px;
+  }
+  .mode-card small {
+    margin: 0;
+    white-space: nowrap;
+  }
+  .ear-cols {
+    gap: 10px;
+  }
+  .ear-side .level-card {
+    padding: 6px 12px;
+  }
+  .game-card {
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .q-text {
+    font-size: 19px;
+  }
+  .cmp button {
+    min-height: 44px;
+  }
+}
+@media (min-width: 761px) and (max-height: 620px) {
+  .mode-card small {
+    display: none;
+  }
+}

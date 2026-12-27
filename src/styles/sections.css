@@ -225,7 +225,7 @@ details summary {
   min-height: 3.4em;
 }
 @media (min-width: 1000px) {
-  .eq-controls {
+  .job-main .eq-controls {
     grid-template-columns: minmax(220px, auto) repeat(3, minmax(0, 1fr));
   }
 }

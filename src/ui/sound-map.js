@@ -86,17 +86,25 @@ export function paintMap() {
   $('mapgo').textContent =
     solo < 0 ? `or tap a zone to hear it alone, such as ${q.n.toLowerCase()}` : 'Back to the whole song';
   $('mapgo').onclick = () => hearZone(k);
+  // no zone chosen: a neutral card, so it never names a zone the sheet doesn't show
+  $('zinfo').classList.toggle('neutral', solo < 0);
   $('zinfo').replaceChildren(
     el(
       'ul',
       { className: 'sheet-key', ariaLabel: 'Key' },
       el('li', {}, el('i', { className: 'k-ink' }), 'A typical song'),
-      el('li', {}, el('i', { className: 'k-pencil' }), 'What you hear'),
+      ...(solo < 0 ? [] : [el('li', {}, el('i', { className: 'k-pencil' }), 'What you hear')]),
     ),
-    el('p', {}, el('strong', { textContent: `${q.n}, ${hz(q.lo)} to ${hz(q.hi)}. ` }), q.feel + '. ' + q.is),
-    el('p', {
-      textContent:
-        `Too much: ${q.much} Too little: ${q.little}` + (solo < 0 ? '' : ' Tap it again to hear the whole song.'),
-    }),
+    ...(solo < 0
+      ? [
+          el('p', {
+            textContent:
+              'Tap a zone on the map to hear it alone. What it does, and how too much or too little sounds, appears here.',
+          }),
+        ]
+      : [
+          el('p', {}, el('strong', { textContent: `${q.n}, ${hz(q.lo)} to ${hz(q.hi)}. ` }), q.feel + '. ' + q.is),
+          el('p', { textContent: `Too much: ${q.much} Too little: ${q.little} Tap it again to hear the whole song.` }),
+        ]),
   );
 }

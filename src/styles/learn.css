@@ -474,3 +474,36 @@ nav.crumbs {
     display: none;
   }
 }
+/* final batch: the labelled zone columns stay in the first screen at 1440×900 */
+.sheet-side .level-card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 16px;
+}
+.sheet-side .level-card h2 {
+  font-size: 16px;
+  flex: 1 1 150px;
+}
+.sheet-side .level-card p {
+  display: none;
+}
+.sheet {
+  height: clamp(280px, 26vw, 340px);
+}
+@media (min-width: 761px) and (max-height: 620px) {
+  .sheet-intro > p:first-of-type,
+  .map-go {
+    display: none;
+  }
+  .sheet {
+    height: clamp(220px, 44vh, 280px);
+    margin-top: 14px;
+  }
+}
+@media (min-width: 761px) and (max-height: 620px) {
+  #zinfo.neutral {
+    display: none;
+  }
+}

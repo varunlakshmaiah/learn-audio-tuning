@@ -32,11 +32,13 @@ export function job(k) {
   $('jt').textContent = j.n;
   $('js').textContent = j.s;
   $('jfb').textContent = 'Press Play, listen, then add your first filter.';
+  $('jfb').classList.add('prompt');
   $('jfb').classList.remove('pass');
   J.fresh = true;
   $('jed').replaceChildren();
   const fy = curve(j.f);
   J.ed = Ed($('jed'), {
+    h: innerHeight < 640 ? 230 : 340, // short head-unit screens keep the editing row in view
     bands: [],
     lines: (e) => [
       ...(J.see
@@ -70,6 +72,7 @@ export function job(k) {
       J.err = null; // the last check described a different curve
       if (J.fresh && e.b.length) {
         J.fresh = false;
+        $('jfb').classList.remove('prompt');
         $('jfb').textContent = '';
       }
       A.set(heard(e));
