@@ -1,0 +1,20 @@
+// Entry point: loads every screen, wires progress refreshes, then routes to the current hash.
+import './styles/app.css';
+import './ui/player.js';
+import './views/fix.js';
+import './views/studio.js';
+import { onSave } from './progress.js';
+import { route } from './router.js';
+import { paintMap } from './ui/sound-map.js';
+import { heat } from './views/ear.js';
+import { home } from './views/learn.js';
+import { tools } from './views/toolbox.js';
+
+onSave(home);
+onSave(heat);
+addEventListener('hashchange', route);
+home();
+heat();
+tools();
+paintMap();
+route();

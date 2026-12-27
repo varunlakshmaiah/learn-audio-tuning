@@ -1,0 +1,16 @@
+export const SYM = [
+  ['Boomy, bass hangs on', 'Cut 2 to 6 dB between 80 and 160 Hz, Q about 1.', 1],
+  ['Muddy, voices covered', 'Cut 2 to 4 dB between 180 and 350 Hz.', 2],
+  ['No punch', 'Lift 2 to 3 dB at 60 to 100 Hz, or cut 200 to 300 Hz first.', 1],
+  ['Boxy, like a cardboard box', 'Cut 2 to 4 dB between 350 and 700 Hz.', 3],
+  ['Voice thin or far away', 'Lift 1 to 3 dB between 300 and 800 Hz, and check whether 2 kHz is too loud.', 3],
+  ['Nasal or honky', 'Cut 2 to 4 dB between 800 Hz and 1.6 kHz.', 4],
+  ['Harsh, tiring at volume', 'Cut 2 to 4 dB between 2 and 4.5 kHz.', 5],
+  ['Words hard to follow', 'Lift 1 to 3 dB between 2 and 4 kHz, or cut the mud below.', 5],
+  ['S sounds sting', 'Cut 2 to 5 dB between 5 and 8.5 kHz, Q about 2.', 6],
+  ['Dull, blanket over it', 'Lift a high shelf 2 to 3 dB from 6 kHz.', 7],
+  ['Hissy or brittle', 'Lower a high shelf 2 to 3 dB from 9 kHz.', 7],
+  ['Distorts on deep bass', 'Cut below 50 to 80 Hz, or use a high-pass filter.', 0],
+  ['Singer sits to one side', 'This is timing or balance, not EQ. Delay the near speaker.', -1],
+  ['Loses bass at low volume', 'Normal hearing. Use a loudness control when quiet, not a permanent boost.', -1],
+];
