@@ -8,6 +8,7 @@ import { Z, zoneOf } from '../audio/zones.js';
 
 import { go } from '../router.js';
 import { enter } from '../enter.js';
+import { abBtn } from './learn.js';
 import { btn, pick } from '../ui/controls.js';
 import { Ed, TN } from '../ui/eq-editor.js';
 import { soloF } from '../ui/sound-map.js';
@@ -163,15 +164,22 @@ export function sui() {
   $('songbox').hidden = S.mode !== 'song';
   $('measbox').hidden = S.mode !== 'meas';
   $('mname').textContent = S.mn;
-  $('sab').textContent = S.on ? 'EQ is on' : 'EQ is off';
-  $('sab').dataset.on = S.on;
-  $('sab').setAttribute('aria-pressed', S.on);
+  if (!$('sab').firstChild)
+    $('sab').append(
+      abBtn(
+        'Before',
+        'After my EQ',
+        () => {
+          S.on = false;
+          A.set(played());
+        },
+        () => {
+          S.on = true;
+          A.set(played());
+        },
+      ),
+    );
 }
-$('sab').onclick = () => {
-  S.on = !S.on;
-  A.set(played());
-  sui();
-};
 $('match').onchange = () => A.set(played());
 $('tsel').append(
   ...Object.entries(TG).map(([k, v]) => el('option', { value: k, textContent: v[0], selected: k === S.t })),

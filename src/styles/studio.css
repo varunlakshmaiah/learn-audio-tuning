@@ -1,0 +1,91 @@
+/* Tune my music v3: mode tabs, source cards, tools over the graph, Coach beside it. */
+.studio {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.studio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.studio-head h1 {
+  margin: 0;
+}
+#smode {
+  display: flex;
+  border-bottom: 1px solid var(--rule-strong);
+  gap: 4px;
+}
+#smode button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 14px;
+}
+#smode button.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  background: none;
+}
+#songbox,
+#measbox {
+  margin: 0 !important;
+}
+.studio .drop {
+  margin: 0;
+}
+.studio-cols {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.studio-main {
+  flex: 999 1 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.studio-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+.coach {
+  flex: 1 1 300px;
+  position: sticky;
+  top: 16px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 18px;
+  background: var(--paper);
+  margin: 0 !important;
+}
+.coach h3 {
+  font-size: 22px;
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .coach {
+    position: static;
+    order: -1;
+  }
+  #smode {
+    width: 100%;
+  }
+  #smode button {
+    flex: 1;
+    padding: 0 6px;
+  }
+}
+
+input[type='checkbox'] { accent-color: var(--ink); }
