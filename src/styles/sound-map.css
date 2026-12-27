@@ -1,0 +1,207 @@
+/* The first screen: a sheet of chart paper with the eight zones as columns. */
+#hero {
+  padding-bottom: clamp(20px, 3vw, 36px);
+}
+.sheet-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  gap: 20px clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.sheet-intro h1 {
+  font-size: clamp(36px, 5.4vw, 64px);
+  line-height: 1;
+  margin-bottom: 0.35em;
+}
+.sheet-intro p {
+  color: var(--ink-soft);
+}
+.sheet-go {
+  margin: 18px 0 0;
+}
+.sheet-card {
+  border: var(--hair) solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 16px 18px;
+  font-size: 15px;
+  min-height: 200px;
+}
+.sheet-card p {
+  margin: 0 0 0.7em;
+}
+.sheet-card p:last-child {
+  margin: 0;
+}
+.sheet-key {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0 0 10px;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-bottom: var(--hair) solid var(--rule);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.sheet-key li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sheet-key i {
+  display: inline-block;
+  width: 26px;
+  height: 0;
+  border-top: 2.5px solid var(--ink);
+}
+.sheet-key .k-pencil {
+  border-color: var(--pencil);
+  border-top-width: 3px;
+}
+
+.sheet {
+  position: relative;
+  margin-top: clamp(20px, 3vw, 32px);
+  height: clamp(280px, 32vw, 380px);
+  border: var(--hair) solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow: hidden;
+}
+#sheetsvg {
+  position: absolute;
+  inset: 0 0 64px;
+  width: 100%;
+  height: calc(100% - 64px);
+}
+#sheetsvg * {
+  vector-effect: non-scaling-stroke;
+}
+.sheet .paper-zone.sel {
+  fill: color-mix(in srgb, var(--pencil) 7%, transparent);
+}
+.sheet-ink {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.sheet-pencil {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sheet-wash {
+  fill: color-mix(in srgb, var(--pencil) 12%, transparent);
+  stroke: none;
+}
+
+.sheet .map {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  margin: 0;
+  display: block;
+}
+.sheet .map button {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: auto;
+  min-height: 0;
+  padding: 0 2px 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+}
+.sheet .map button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  border-top: 2px solid var(--ink);
+  pointer-events: none;
+}
+.sheet .map button:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.sheet .map button:focus-visible {
+  outline-offset: -3px;
+}
+.sheet .map span {
+  height: auto;
+  margin: 0;
+  min-height: 0;
+}
+.sheet .map .zn {
+  font-weight: 680;
+  font-size: 14px;
+  line-height: 1.15;
+  text-align: center;
+  min-height: 0;
+}
+.sheet .map .zr {
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.sheet .map button.sel .zn {
+  color: var(--pencil-text);
+}
+.sheet .map button.sel::after {
+  border-top: 4px solid var(--pencil);
+}
+
+@media (max-width: 760px) {
+  /* phones: the sheet comes before the facts card, so the map is in the first screen */
+  #hero .in {
+    display: flex;
+    flex-direction: column;
+  }
+  .sheet-head {
+    display: contents;
+  }
+  .sheet {
+    order: 2;
+  }
+  .sheet-card {
+    order: 3;
+    min-height: 0;
+    margin-top: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .sheet {
+    height: 340px;
+  }
+  #sheetsvg {
+    inset: 0 0 120px;
+    height: calc(100% - 120px);
+  }
+  .sheet .map button::after {
+    height: 120px;
+  }
+  .sheet .map span {
+    height: auto;
+    margin: 0;
+    min-height: 0;
+  }
+  .sheet .map .zn {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 13px;
+  }
+  .sheet .map .zr {
+    display: none;
+  }
+}

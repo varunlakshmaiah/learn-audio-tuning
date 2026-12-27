@@ -54,3 +54,36 @@ export function drawPaper(group, { x0, x1, top, bottom, zones = null, selected =
   }
   return group;
 }
+
+/** Smooth SVG path through [x, y] points that never overshoots them (Fritsch–Carlson monotone cubic). */
+export function monotonePath(pts) {
+  const n = pts.length,
+    d = [],
+    m = [];
+  for (let i = 0; i < n - 1; i++) d.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]));
+  for (let i = 0; i < n; i++)
+    m.push(i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2);
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) {
+      m[i] = m[i + 1] = 0;
+      continue;
+    }
+    const a = m[i] / d[i],
+      b = m[i + 1] / d[i],
+      s = a * a + b * b;
+    if (s > 9) {
+      const t = 3 / Math.sqrt(s);
+      m[i] = t * a * d[i];
+      m[i + 1] = t * b * d[i];
+    }
+  }
+  const r = (v) => +v.toFixed(2);
+  let out = `M${r(pts[0][0])} ${r(pts[0][1])}`;
+  for (let i = 0; i < n - 1; i++) {
+    const [x0, y0] = pts[i],
+      [x1, y1] = pts[i + 1],
+      h = (x1 - x0) / 3;
+    out += `C${r(x0 + h)} ${r(y0 + m[i] * h)} ${r(x1 - h)} ${r(y1 - m[i + 1] * h)} ${r(x1)} ${r(y1)}`;
+  }
+  return out;
+}

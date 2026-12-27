@@ -4,6 +4,7 @@ import './styles/app.css';
 import './styles/tokens.css';
 import './styles/shell.css';
 import './styles/eq.css';
+import './styles/sound-map.css';
 import './ui/player.js';
 import './views/fix.js';
 import './views/studio.js';

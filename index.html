@@ -8,11 +8,19 @@
 
 <main>
 <section class="view show" id="v-learn">
- <div class="band teal" id="hero"><div class="in">
-  <h1>Learn to tune sound</h1>
-  <p>Every sound you hear sits somewhere on this map, from deep rumble on the left to sparkle on the right. Tap a zone to hear only that part of a song. Use headphones if you can, because phone speakers can't play the first two.</p>
-  <div class="map" id="map" role="group" aria-label="Map of sound zones"></div>
-  <div class="zinfo" id="zinfo" aria-live="polite"></div>
+ <div class="band" id="hero"><div class="in">
+  <div class="sheet-head">
+   <div class="sheet-intro">
+    <h1>Learn to tune sound</h1>
+    <p>Every sound you hear sits somewhere on this map, from deep rumble on the left to sparkle on the right. Tap a zone to hear only that part of a song. Use headphones if you can, because phone speakers can't play the first two.</p>
+    <p class="sheet-go"><button class="pri" id="mapgo"></button></p>
+   </div>
+   <aside class="sheet-card" id="zinfo" aria-live="polite"></aside>
+  </div>
+  <div class="sheet" id="sheet">
+   <svg id="sheetsvg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <div class="map" id="map" role="group" aria-label="Map of sound zones"></div>
+  </div>
  </div></div>
  <div class="band" id="home"><div class="in">
   <div class="prog" id="prog"></div>

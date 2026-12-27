@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { handleY, hitTest } from '../src/ui/eq-geometry.js';
 
 // A plain linear stand-in for a Graph: 1px per Hz-ish on x, 10px per dB on y, ±18 dB range.
-const g = { R: 18, x: f => f, y: d => 200 - d * 10 };
+const g = { R: 18, x: (f) => f, y: (d) => 200 - d * 10 };
 
 test('pass filters sit on the 0 dB line whatever their stored gain', () => {
   assert.equal(handleY({ t: 'HP', f: 80, g: 12, q: 0.71 }, g), g.y(0));
@@ -18,7 +18,10 @@ test('a high-pass handle is hit where it is drawn, at 0 dB', () => {
 });
 
 test('the nearer of two handles wins', () => {
-  const bands = [{ t: 'PK', f: 100, g: 0, q: 1 }, { t: 'PK', f: 110, g: 0, q: 1 }];
+  const bands = [
+    { t: 'PK', f: 100, g: 0, q: 1 },
+    { t: 'PK', f: 110, g: 0, q: 1 },
+  ];
   assert.equal(hitTest(bands, 108, g.y(0), g), 1);
 });
 
@@ -29,7 +32,7 @@ test('nothing is hit beyond the radius', () => {
 import { nudge, handleLabel, handleAria } from '../src/ui/eq-geometry.js';
 import { pk } from '../src/audio/filters.js';
 
-const finite = b => ['f', 'g', 'q'].every(k => Number.isFinite(b[k]));
+const finite = (b) => ['f', 'g', 'q'].every((k) => Number.isFinite(b[k]));
 
 test('nudge clamps at every limit and never produces NaN', () => {
   const top = { t: 'PK', f: 20000, g: 18, q: 8 };
