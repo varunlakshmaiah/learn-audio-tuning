@@ -49,7 +49,7 @@ export function score(ok, z) {
   return m;
 }
 export function heat() {
-  $('heat').hidden = !Object.keys(P.zone).length; // empty until there is something to show
+  $('heatbox').hidden = !Object.keys(P.zone).length; // nothing to show until the first answers
   // same columns as the sound map: each zone as wide as its stretch of the log axis
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 1000 100');
@@ -321,6 +321,11 @@ const DESC = {
   match: 'Match a hidden EQ by ear',
 };
 function paintModes() {
+  $('modesum').replaceChildren(
+    el('span', { textContent: 'Game: ' }),
+    el('b', { textContent: MODES[E.mode] }),
+    el('small', { textContent: `Level ${P.lvl[E.mode] || 1} of 6` }),
+  );
   const had = [...$('modes').children].indexOf(document.activeElement);
   $('modes').replaceChildren(
     ...Object.entries(MODES).map(([k, name]) => {
@@ -338,6 +343,7 @@ function paintModes() {
         E.mode = k;
         E.s = 0;
         store.set('mode', k);
+        $('modes').closest('details').open = false;
         paintModes();
         ask();
       };
@@ -367,4 +373,4 @@ addEventListener('keydown', (e) => {
   }
 });
 
-$('earlevel').replaceChildren(levelCard({ compact: true }));
+$('earlevel').replaceChildren(levelCard({ inline: true }));
