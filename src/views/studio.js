@@ -453,6 +453,7 @@ export async function loadSong(f) {
     A.buf.mine = b;
     A.an.mine = analyse(b);
     $('src').querySelector('[value=mine]').disabled = false;
+    $('src').querySelector('[value=mine]').textContent = 'My song';
     A.use('mine');
     n.textContent = `${f.name}, ${Math.floor(b.duration / 60)}:${String(Math.floor(b.duration % 60)).padStart(2, '0')}`;
     report();

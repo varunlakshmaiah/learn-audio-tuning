@@ -21,7 +21,7 @@ export function route() {
     }
     view = v;
     document.querySelectorAll('.view').forEach((s) => s.classList.toggle('show', s.id === 'v-' + v));
-    document.querySelectorAll('nav a').forEach((a) => {
+    document.querySelectorAll('#sections a').forEach((a) => {
       if (a.hash === '#' + v) {
         a.setAttribute('aria-current', 'page');
         a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.clientWidth / 2 + a.offsetWidth / 2;

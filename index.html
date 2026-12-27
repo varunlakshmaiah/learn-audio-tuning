@@ -4,9 +4,10 @@
 <meta name="description" content="A free, interactive course and practice app for audio tuning and EQ. No music background needed.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 </head><body>
-<nav aria-label="Sections"><span class="mark">Learn audio tuning</span><a href="#learn">Learn</a><a href="#ear">Train your ear</a><a href="#fix">Repair jobs</a><a href="#studio">Tune my music</a><a href="#toolbox">Toolbox</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="sections" aria-label="Sections"><span class="mark">Learn audio tuning</span><a href="#learn"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span class="nl">Learn</span><span class="ns">Learn</span><span class="nc" id="nc-learn"></span></a><a href="#ear"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg><span class="nl">Train your ear</span><span class="ns">Ear</span><span class="nc" id="nc-ear"></span></a><a href="#fix"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-8 8-3-3 8-8a4 4 0 0 0-2-2z"/></svg><span class="nl">Repair jobs</span><span class="ns">Repair</span><span class="nc" id="nc-fix"></span></a><a href="#studio"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 7h4"/></svg><span class="nl">Tune my music</span><span class="ns">Tune</span><span class="nc" id="nc-studio"></span></a><a href="#toolbox"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3"/></svg><span class="nl">Toolbox</span><span class="ns">Toolbox</span><span class="nc" id="nc-toolbox"></span></a></nav>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="view show" id="v-learn">
  <div class="band" id="hero"><div class="in">
   <div class="sheet-head">
@@ -29,14 +30,14 @@
  </div></div>
  <div class="band" id="lesson" hidden><div class="in">
   <p><button id="lback">All lessons</button></p>
-  <h2 id="ltitle"></h2>
+  <h1 id="ltitle"></h1>
   <div class="cols"><div><div id="lidea"></div><h3>Must-know technical part</h3><dl class="tech" id="ltech"></dl></div>
   <div><div class="demo"><h3>Try it now</h3><div id="ldemo"></div></div><div class="quiz" id="lquiz" style="margin-top:26px"></div></div></div>
   <p class="row" style="margin-top:24px"><button id="lprev">Previous</button><button id="lnext" class="pri">Next lesson</button></p>
  </div></div>
 </section>
 <section class="view" id="v-ear"><div class="band"><div class="in">
- <h2>Train your ear</h2>
+ <h1>Train your ear</h1>
  <p>Compare the two versions as often as you like, then answer. The level goes up when you do well and down when you struggle. Ten minutes a day works better than an hour once a week.</p>
  <div class="row" id="modes" role="group" aria-label="Exercise"></div>
  <div class="game-wrap"><div id="game"></div></div>
@@ -44,7 +45,7 @@
 </div></div></section>
 
 <section class="view" id="v-fix"><div class="band"><div class="in">
- <h2>Repair jobs</h2>
+ <h1>Repair jobs</h1>
  <p>Each job is a badly tuned system. Use the EQ to bring the sound back to natural. Start with the measurement showing, then repeat the job by ear alone.</p>
  <div class="row" id="jobs" role="group" aria-label="Jobs"></div>
  <h3 id="jt" style="margin-top:24px"></h3><p id="js"></p>
@@ -53,7 +54,7 @@
  <div id="jed"></div>
 </div></div></section>
 <section class="view" id="v-studio"><div class="band"><div class="in">
- <h2>Tune my music</h2>
+ <h1>Tune my music</h1>
  <div class="row" id="smode" role="group" aria-label="What to tune"></div>
  <div id="songbox" style="margin-top:18px">
   <div class="drop" id="drop"><p>Load a song from your device. It is analysed in your browser and never uploaded.</p><p style="margin:0" class="row"><input class="hide" type="file" id="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg"><label class="btn pri" for="file">Choose a song</label><span id="fname" class="mute">Using the practice song for now</span></p></div>
@@ -71,12 +72,18 @@
   <p class="row" style="margin-top:10px"><button id="apoload">Load this text</button><button id="apocopy">Copy text</button><button id="xmlcopy">Copy FiiO XML</button><button id="aposave">Save .txt</button><button id="xmlsave">Save .xml</button><span id="iomsg" role="status"></span></p></details>
 </div></div></section>
 <section class="view" id="v-toolbox">
- <div class="band"><div class="in"><h2>What do you hear?</h2><p>Find the problem in plain words, then make the suggested move. Change one thing at a time and compare.</p><input type="search" id="find" placeholder="Search, for example boomy or voice" aria-label="Search problems and terms"><div class="sym" id="sym"></div></div></div>
+ <div class="band"><div class="in"><h1>What do you hear?</h1><p>Find the problem in plain words, then make the suggested move. Change one thing at a time and compare.</p><input type="search" id="find" placeholder="Search, for example boomy or voice" aria-label="Search problems and terms"><div class="sym" id="sym"></div></div></div>
  <div class="band soft"><div class="in"><h2>Two calculators you will use often</h2><div class="cols"><div id="calcp"></div><div id="calcd"></div></div></div></div>
  <div class="band"><div class="in"><h2>Words worth knowing</h2><div class="gl" id="gl"></div></div></div>
 </section>
 </main>
-<div class="bar" role="region" aria-label="Player"><button id="play">Play</button><div class="row" style="flex-wrap:nowrap;gap:12px"><select id="src" aria-label="Sound source"><option value="song">Practice song</option><option value="pink">Pink noise</option><option value="mine" disabled>My song</option></select><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"></div><label>Volume<input type="range" id="vol" min="0" max="100" value="35"></label><span id="msg" role="status"></span></div>
+<div class="bar" role="region" aria-label="Player">
+ <button id="play">Play</button>
+ <div class="pstat"><b id="ptitle">Practice song</b><span id="ptime">Press play</span><span id="msg" role="status"></span></div>
+ <label class="psrc"><span class="lbl">Source</span> <select id="src"><option value="song">Practice song</option><option value="pink">Pink noise</option><option value="mine" disabled>My song (load one in Tune my music)</option></select></label>
+ <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the song">
+ <label class="pvol"><span class="lbl">Volume</span> <input type="range" id="vol" min="0" max="100" value="35"><span id="volwarn" role="status"></span></label>
+</div>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

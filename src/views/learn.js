@@ -30,6 +30,9 @@ export function home() {
     t = Object.values(P.zone).reduce((s, v) => [s[0] + v[0], s[1] + v[1]], [0, 0]),
     j = Object.values(P.job).filter((x) => x >= 70).length,
     [w, m] = weakest();
+  $('nc-learn').textContent = `${d}/${LS.length}`;
+  $('nc-fix').textContent = `${j}/${JOBS.length}`;
+  $('nc-ear').textContent = t[1] ? `${Math.round((100 * t[0]) / t[1])}%` : '';
   $('prog').replaceChildren(
     ...[
       [`${d} of ${LS.length}`, 'lessons done'],
