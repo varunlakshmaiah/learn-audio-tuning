@@ -1,0 +1,48 @@
+/* Semi-log chart paper. Light is printed paper; dark is the same sheet as a night print.
+   Ink = text and measured curves. Pencil = anything that is the learner's own. Target = dashed blue ink. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f7faf5, #0d1a16);
+  --paper-2: light-dark(#ecf3ea, #13241f);
+  --ink: light-dark(#10261f, #e4efe8);
+  --ink-soft: light-dark(#3d5a51, #a7c0b5);
+  --rule: light-dark(#d3e6d9, #1c362e);
+  --rule-strong: light-dark(#93bfa6, #2f5a4b);
+  --line: light-dark(#6f9a85, #56806f);
+  --pencil: light-dark(#c8341c, #ff6a4d);
+  --pencil-text: light-dark(#a82a17, #ff8a70);
+  --on-pencil: light-dark(#ffffff, #0d1a16);
+  --pencil-wash: light-dark(#c8341c1f, #ff6a4d26);
+  --target: light-dark(#2a56a8, #8fb4ff);
+  --ok: light-dark(#1d6b45, #6fd3a8);
+  --focus: var(--target);
+  --radius: 3px;
+  --hair: 1px;
+  --display: 'Archivo Variable', Archivo, 'Helvetica Neue', Arial, sans-serif;
+
+  /* v1 names, kept so every screen moves into the new world at once */
+  --bg: var(--paper);
+  --mute: var(--ink-soft);
+  --soft: var(--paper-2);
+  --tl: var(--ink);
+  --tl2: var(--ink-soft);
+  --link: var(--ink);
+  --hot: var(--pencil);
+  --hott: var(--pencil-text);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+body { font-variant-numeric: tabular-nums; caret-color: var(--pencil); scrollbar-color: var(--rule-strong) var(--paper); }
+::selection { background: var(--pencil-wash); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.01em; }
+h1, h2 { font-weight: 720; font-stretch: 116%; }
+
+button, select, .btn { border-radius: var(--radius); border-color: var(--line); background: var(--paper); }
+button:hover { border-color: var(--ink); }
+.pri { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pri:hover { background: var(--ink-soft); border-color: var(--ink-soft); }
+.on { background: var(--pencil); border-color: var(--pencil); color: var(--on-pencil); }
+input[type='range'], input[type='checkbox'] { accent-color: var(--pencil); }
