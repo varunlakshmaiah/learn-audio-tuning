@@ -331,3 +331,9 @@ details.io[open] summary::before {
 .graph svg {
   background: var(--paper);
 }
+
+/* Repair jobs: the feedback area takes no space until there is something to say. */
+#jfb:empty {
+  min-height: 0;
+  padding-top: 0;
+}
