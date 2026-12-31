@@ -129,6 +129,8 @@ export function toolTab(k) {
     $('tt-' + t).setAttribute('aria-selected', t === k);
     $('tt-' + t).className = t === k ? 'on' : '';
   }
+  $('find').hidden = k === 'calc' || k === 'set'; // search covers problems and words only
 }
 document.querySelectorAll('.ttabs button').forEach((b) => (b.onclick = () => toolTab(b.dataset.tab)));
 toolTab('sym');
+$('footset').onclick = () => setTimeout(() => toolTab('set'));

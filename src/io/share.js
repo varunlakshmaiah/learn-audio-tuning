@@ -58,11 +58,16 @@ export function parseBackup(text) {
   for (const [k, v] of Object.entries(o.data)) {
     if (typeof v !== 'string') throw Error(NOT_A_BACKUP);
     if (!k.startsWith('tune.')) continue;
+    let parsed;
     try {
-      JSON.parse(v);
+      parsed = JSON.parse(v);
     } catch {
       continue; // a value the app could not read back is skipped
     }
+    // the two structured values must have the shape the app reads, or it would break after reload
+    const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+    if (k === 'tune.eq' && !(Array.isArray(parsed) && parsed.every(isObj))) continue;
+    if (k === 'tune.p' && !isObj(parsed)) continue;
     out.push([k, v]);
   }
   return out;

@@ -14,7 +14,7 @@ export function route() {
     v = L ? 'learn' : VIEWS.includes(h) ? h : 'learn';
   // an in-page anchor such as the skip link (#main) or #calcd: let the browser scroll there
   if (h && view && !L && !VIEWS.includes(h) && document.getElementById(h)) return;
-  if (v !== view || L) {
+  if (v !== view || L || h !== location.hash.slice(1)) {
     if (v !== view) {
       if (A.tone) A.toneOff();
       A.set({});

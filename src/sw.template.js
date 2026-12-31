@@ -22,16 +22,21 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  const key = req.mode === 'navigate' ? '/' : req; // every page is the one app shell
+  const path = new URL(req.url).pathname;
+  // app pages share the one shell; files such as /llms.txt or /robots.txt keep their own entry
+  const shell = req.mode === 'navigate' && !/\.\w+$/.test(path);
+  const key = shell ? '/' : req;
   e.respondWith(
     caches.open(CACHE).then(async (c) => {
       const hit = await c.match(key);
       const fresh = fetch(req)
         .then((res) => {
-          if (res.ok) c.put(key, res.clone());
+          const html = (res.headers.get('content-type') || '').includes('text/html');
+          if (res.ok && (!shell || html)) c.put(key, res.clone());
           return res;
         })
         .catch(() => hit);
+      e.waitUntil(fresh.catch(() => {})); // let the background refresh finish saving
       return hit || fresh;
     }),
   );

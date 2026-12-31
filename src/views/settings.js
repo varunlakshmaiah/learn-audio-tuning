@@ -7,9 +7,15 @@ const THEMES = [
   ['light', 'Light'],
   ['dark', 'Dark'],
 ];
+const BAR = { light: '#f7faf5', dark: '#0d1a16' };
 export function applyTheme(t = store.get('theme', 'auto')) {
   if (t === 'auto') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = t;
+  // the browser bar colour follows a chosen theme; Auto restores the per-scheme values from the page head
+  document.querySelectorAll('meta[name=theme-color]').forEach((m) => {
+    if (!m.dataset.auto) m.dataset.auto = m.content;
+    m.content = t === 'auto' ? m.dataset.auto : BAR[t];
+  });
 }
 applyTheme();
 
@@ -85,8 +91,16 @@ $('restorefile').onchange = async (e) => {
   try {
     const entries = parseBackup(await f.text());
     if (!confirm(`Replace the progress in this browser with the backup (${entries.length} saved items)?`)) return;
-    for (const k of Object.keys(saved())) localStorage.removeItem(k);
-    for (const [k, v] of entries) localStorage.setItem(k, v);
+    const before = saved();
+    try {
+      for (const k of Object.keys(before)) localStorage.removeItem(k);
+      for (const [k, v] of entries) localStorage.setItem(k, v);
+    } catch {
+      // storage full or blocked part-way: put the old progress back rather than leave it half wiped
+      for (const k of Object.keys(saved())) localStorage.removeItem(k);
+      for (const [k, v] of Object.entries(before)) localStorage.setItem(k, v);
+      throw Error('This browser would not save the backup, so your progress was left as it was.');
+    }
     location.reload();
   } catch (err) {
     $('setmsg').textContent = err.message;

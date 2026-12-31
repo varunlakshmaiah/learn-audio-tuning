@@ -145,11 +145,13 @@ export function studio() {
   if (shared) {
     const b = parseShare(shared);
     history.replaceState(null, '', '#studio');
+    const note = $('sharenote');
+    note.hidden = false;
     if (b.length) {
-      sed.load(b);
-      $('iomsg').textContent =
-        `Loaded a shared EQ with ${b.length} filter${b.length > 1 ? 's' : ''}. Choose Before or After to hear it.`;
-    } else $('iomsg').textContent = 'That share link had no filters this app could read.';
+      sed.load(b); // Undo brings back the previous EQ
+      note.textContent = `You opened a shared EQ with ${b.length} filter${b.length > 1 ? 's' : ''}. Choose Before or After to hear it. Undo brings back your own EQ.`;
+    } else note.textContent = 'That share link had no filters this app could read.';
+    requestAnimationFrame(() => $('ss2').scrollIntoView({ block: 'start' }));
   }
   A.set(played());
   sui();
@@ -164,8 +166,18 @@ $('sharecopy').onclick = () =>
     const base = location.protocol.startsWith('http') ? location.origin + location.pathname : SITE;
     const url = `${base}#studio?eq=${encodeShare(live())}`;
     if (!live().length) return 'Add a filter first, then share it.';
-    await navigator.clipboard.writeText(url);
-    return 'Share link copied. Anyone who opens it gets this EQ in Tune my music.';
+    try {
+      await navigator.clipboard.writeText(url);
+      $('sharelink').hidden = true;
+      return 'Share link copied. Anyone who opens it gets this EQ in Tune my music.';
+    } catch {
+      // head-unit browsers often refuse the clipboard: show the link to copy by hand
+      const box = $('sharelink');
+      box.value = url;
+      box.hidden = false;
+      box.select();
+      return 'Copy the link in the box by hand.';
+    }
   });
 export function sui() {
   pick(

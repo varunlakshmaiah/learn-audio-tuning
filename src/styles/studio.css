@@ -205,3 +205,14 @@ input[type='checkbox'] {
   border-top: 1px solid var(--ink);
   padding: 12px 0 0;
 }
+.share-link {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 6px;
+  font: inherit;
+  font-size: 13px;
+}
+.share-link[hidden] {
+  display: none;
+}
+.studio2 h2[id^="ss"] { scroll-margin-top: 76px; }

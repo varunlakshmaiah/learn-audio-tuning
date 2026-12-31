@@ -53,3 +53,13 @@ test('restoring rejects files that are not a backup', () => {
     [['tune.vol', '30']],
   );
 });
+
+test('restoring skips saved values with the wrong shape, so the app cannot break after reload', () => {
+  const data = { 'tune.eq': '"1"', 'tune.p': '5', 'tune.vol': '30', 'tune.theme': '"dark"' };
+  assert.deepEqual(parseBackup(JSON.stringify({ app: 'learn-audio-tuning', data })), [
+    ['tune.vol', '30'],
+    ['tune.theme', '"dark"'],
+  ]);
+  const ok = { 'tune.eq': '[{"t":"PK","f":100,"g":-3,"q":1}]', 'tune.p': '{"les":{}}' };
+  assert.equal(parseBackup(JSON.stringify({ app: 'learn-audio-tuning', data: ok })).length, 2);
+});

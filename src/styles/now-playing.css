@@ -201,3 +201,9 @@ body[data-view='fix'] {
     display: flex;
   }
 }
+/* the docked control needs the top bar's right end: drop the wordmark where five links and the control would collide */
+@media (min-width: 761px) and (max-width: 1000px) {
+  #sections .mark {
+    display: none;
+  }
+}
