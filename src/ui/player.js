@@ -90,3 +90,11 @@ addEventListener('keydown', (e) => {
     $('play').click();
   }
 });
+
+// tapping outside an open menu closes it
+addEventListener('pointerdown', (e) => {
+  for (const d of document.querySelectorAll(
+    'details.more[open], details.psettings[open], details.job-pick[open], details.mode-pick[open]',
+  ))
+    if (!d.contains(e.target)) d.open = false;
+});

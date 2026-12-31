@@ -370,3 +370,45 @@ body {
     clip: rect(0 0 0 0);
   }
 }
+.foot {
+  max-width: 1180px;
+  margin: 40px auto 0;
+  padding: 18px max(5vw, 16px) 24px;
+  border-top: 1px solid var(--rule-strong);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.foot p {
+  margin: 0;
+  max-width: none;
+}
+/* one left edge for every page: narrower page columns line up with the 1180px container instead of centring */
+.learn2,
+.ear2,
+.repair2,
+.studio2,
+.tool2,
+.lesson,
+.in.course {
+  margin-left: max(0px, calc((100% - 1180px) / 2));
+  margin-right: auto;
+}
+.foot {
+  padding: 18px 0 24px;
+  margin: 40px max(5vw, 16px) 0;
+}
+@media (min-width: 1290px) {
+  .foot {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+.share-note {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--paper-2);
+  border-radius: var(--radius);
+}
+.share-note[hidden] {
+  display: none;
+}

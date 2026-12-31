@@ -9,12 +9,12 @@ import { closeLesson, openLesson } from './views/learn.js';
 export const VIEWS = ['learn', 'ear', 'fix', 'studio', 'toolbox'];
 export let view = '';
 export function route() {
-  const h = location.hash.slice(1),
+  const h = location.hash.slice(1).split('?')[0],
     L = /^lesson-(\d+)$/.exec(h),
     v = L ? 'learn' : VIEWS.includes(h) ? h : 'learn';
   // an in-page anchor such as the skip link (#main) or #calcd: let the browser scroll there
   if (h && view && !L && !VIEWS.includes(h) && document.getElementById(h)) return;
-  if (v !== view || L) {
+  if (v !== view || L || h !== location.hash.slice(1)) {
     if (v !== view) {
       if (A.tone) A.toneOff();
       A.set({});

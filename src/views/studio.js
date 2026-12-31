@@ -1,4 +1,5 @@
 import { formatApo, formatFiioXml, parseApo, parseRew } from '../io/formats.js';
+import { encodeShare, parseShare } from '../io/share.js';
 import exampleCar from '../content/example-car.json';
 import { POP, analyse } from '../audio/analysis.js';
 import { A, ensure } from '../audio/engine.js';
@@ -139,6 +140,19 @@ export function studio() {
       },
     });
   }
+  // a shared link (#studio?eq=…) loads that EQ, checked and clamped by parseShare
+  const shared = new URLSearchParams(location.hash.split('?')[1] || '').get('eq');
+  if (shared) {
+    const b = parseShare(shared);
+    history.replaceState(null, '', '#studio');
+    const note = $('sharenote');
+    note.hidden = false;
+    if (b.length) {
+      sed.load(b); // Undo brings back the previous EQ
+      note.textContent = `You opened a shared EQ with ${b.length} filter${b.length > 1 ? 's' : ''}. Choose Before or After to hear it. Undo brings back your own EQ.`;
+    } else note.textContent = 'That share link had no filters this app could read.';
+    requestAnimationFrame(() => $('ss2').scrollIntoView({ block: 'start' }));
+  }
   A.set(played());
   sui();
   report();
@@ -146,6 +160,25 @@ export function studio() {
   text();
   sed.paint();
 }
+const SITE = 'https://learn-audio-tuning.psyvar.workers.dev/';
+$('sharecopy').onclick = () =>
+  io(async () => {
+    const base = location.protocol.startsWith('http') ? location.origin + location.pathname : SITE;
+    const url = `${base}#studio?eq=${encodeShare(live())}`;
+    if (!live().length) return 'Add a filter first, then share it.';
+    try {
+      await navigator.clipboard.writeText(url);
+      $('sharelink').hidden = true;
+      return 'Share link copied. Anyone who opens it gets this EQ in Tune my music.';
+    } catch {
+      // head-unit browsers often refuse the clipboard: show the link to copy by hand
+      const box = $('sharelink');
+      box.value = url;
+      box.hidden = false;
+      box.select();
+      return 'Copy the link in the box by hand.';
+    }
+  });
 export function sui() {
   pick(
     $('smode'),

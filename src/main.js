@@ -1,5 +1,6 @@
 // Entry point: loads every screen, wires progress refreshes, then routes to the current hash.
 import './compat.js';
+import './views/settings.js';
 import './styles/font.css';
 import './styles/app.css';
 import './styles/tokens.css';
@@ -31,3 +32,14 @@ heat();
 tools();
 paintMap();
 route();
+
+// offline and instant reopen once installed; only over http(s), not when the file is opened from disk
+if (location.protocol.startsWith('http')) {
+  // the manifest only over the web: browsers refuse to load it from a file opened from disk
+  document.head.append(
+    Object.assign(document.createElement('link'), { rel: 'manifest', href: '/manifest.webmanifest' }),
+  );
+}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}

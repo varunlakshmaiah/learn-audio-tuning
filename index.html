@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1a16" media="(prefers-color-scheme: dark)">
 <meta name="keywords" content="audio tuning, learn EQ, equalizer, ear training, car audio tuning, headphone EQ, REW, Room EQ Wizard, Equalizer APO, FiiO, DSP">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="canonical" href="https://learn-audio-tuning.psyvar.workers.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f7faf5'/%3E%3Cpath d='M3 22 C8 22 9 9 13 9 S19 17 22 17 S27 13 29 13' fill='none' stroke='%2310261f' stroke-width='2.5'/%3E%3Cpath d='M13 9 S16 12 17 14' fill='none' stroke='%23c8341c' stroke-width='3.5'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -131,6 +132,7 @@
  </section>
  <section class="sstep" aria-labelledby="ss2">
   <h2 id="ss2"><span class="snum">2</span>Tune it</h2>
+  <p class="share-note" id="sharenote" role="status" hidden></p>
   <aside id="coach" class="coach" aria-live="polite"></aside>
   <div class="studio-tools"><div id="sab"></div>
    <details class="more"><summary>More</summary><div class="more-menu"><label class="row" style="gap:8px;min-height:44px;padding:0 12px"><input type="checkbox" id="match" checked style="width:22px;height:22px"> Match loudness</label><label style="display:flex;flex-direction:column;gap:4px;padding:6px 12px">Start from a preset <select id="preset"></select></label><button id="sclear">Clear all filters</button></div></details>
@@ -141,6 +143,7 @@
   <h2 id="ss3"><span class="snum">3</span>Take it with you</h2>
   <div class="export-rows">
    <div class="export-row"><b>Equalizer APO text</b><span class="mute">Works in FineTune, Equalizer APO and REW-style tools.</span><span class="row"><button id="apocopy">Copy text</button><button id="aposave">Save .txt</button></span></div>
+   <div class="export-row"><b>Share it</b><span class="mute">A link that opens this EQ for anyone, so they can hear and copy it.</span><span class="row"><button id="sharecopy">Copy a share link</button></span><input id="sharelink" class="share-link" readonly hidden aria-label="Share link"></div>
    <div class="export-row"><b>FiiO Control XML</b><span class="mute">Holds up to 9 filters and leaves the tenth slot blank on purpose.</span><span class="row"><button id="xmlcopy">Copy FiiO XML</button><button id="xmlsave">Save .xml</button></span></div>
   </div>
   <span id="iomsg" role="status"></span>
@@ -158,6 +161,7 @@
   <button role="tab" id="tt-sym" data-tab="sym">What do you hear?</button>
   <button role="tab" id="tt-calc" data-tab="calc">Calculators</button>
   <button role="tab" id="tt-gl" data-tab="gl">Words worth knowing</button>
+  <button role="tab" id="tt-set" data-tab="set">Settings</button>
  </div>
  <section class="tpanel" id="tp-sym" role="tabpanel" aria-labelledby="tt-sym">
   <p class="mute">Find the problem in plain words, then make the suggested move. Change one thing at a time and compare.</p>
@@ -166,8 +170,15 @@
  </section>
  <section class="tpanel" id="tp-calc" role="tabpanel" aria-labelledby="tt-calc" hidden><div class="cols" id="calcs"><div id="calcp"></div><div id="calcd"></div></div></section>
  <section class="tpanel" id="tp-gl" role="tabpanel" aria-labelledby="tt-gl" hidden><div class="gl" id="gl"></div></section>
+ <section class="tpanel settings" id="tp-set" role="tabpanel" aria-labelledby="tt-set" hidden>
+  <div class="set-row"><h2>Look</h2><div class="seg" role="radiogroup" aria-label="Theme" id="themes"></div><p class="mute">Auto follows your device, so a car's night mode switches it too.</p></div>
+  <div class="set-row"><h2>Use it like an app</h2><p class="mute" id="installnote"></p><p><button id="install" hidden>Install the app</button></p></div>
+  <div class="set-row"><h2>Your progress</h2><p class="mute">Progress is saved only in this browser. Download a backup to keep it safe or move it to another device.</p>
+   <p class="row"><button id="backup">Download a backup</button><input class="hide" type="file" id="restorefile" accept=".json,application/json"><label class="btn" for="restorefile">Restore from a backup</label><button id="reset" class="link">Start over</button></p><p id="setmsg" role="status"></p></div>
+ </section>
 </div></div></section>
 </main>
+<footer class="foot"><p>Free and open source. No account and no tracking: songs and measurements never leave your device. <a href="#toolbox" id="footset">Settings and backup</a> · <a href="https://github.com/varunlakshmaiah/learn-audio-tuning">Source code and help</a></p></footer>
 <div class="bar" role="region" aria-label="Now playing">
  <button id="play">Play</button>
  <div class="pstat"><b id="ptitle">Practice song</b><span id="ptime">Press play</span><span id="msg" role="status"></span></div>

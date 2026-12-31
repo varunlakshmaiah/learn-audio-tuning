@@ -113,7 +113,7 @@ components:
 
 **Creative North Star: "The Plotting Sheet"**
 
-The whole app is drawn on the paper a frequency response is plotted on. The ground is plain near-white paper; the semi-log graph paper (true logarithmic rulings from 20 Hz to 20 kHz, heavy at each decade, light at 2 through 9, pale green) is printed only inside the plots: the sound map, every EQ graph and the ear heatmap. Dark green-black ink carries text, structure and measured curves. Red pencil is everything the learner owns. A second, blue ink marks targets. The dark theme is not a different skin; it is the same sheet as a night print, switched by a `prefers-color-scheme` media query from one set of tokens.
+The whole app is drawn on the paper a frequency response is plotted on. The ground is plain near-white paper; the semi-log graph paper (true logarithmic rulings from 20 Hz to 20 kHz, heavy at each decade, light at 2 through 9, pale green) is printed only inside the plots: the sound map, every EQ graph and the ear heatmap. Dark green-black ink carries text, structure and measured curves. Red pencil is everything the learner owns. A second, blue ink marks targets. The dark theme is not a different skin; it is the same sheet as a night print, switched by a `prefers-color-scheme` media query from one set of tokens, or by the reader in Settings (Auto, Light or Dark), which sets `data-theme` on the root and overrides the media query.
 
 Density is that of a working instrument page: hairline borders, small 3px corners, tabular figures everywhere a number can change, and no decoration that is not also a measurement. Every chart, the sound map and the ear heatmap share one continuous log-frequency axis, so a zone sits in the same column wherever it appears. The system refuses the dark glowing-plugin EQ and the pastel edtech card grid.
 
@@ -154,7 +154,7 @@ A printed sheet: green-black ink on near-white green paper, pale green rulings, 
 
 **The Three Inks Rule.** Solid ink is fact, pencil is the learner, dashed blue is the target. A new curve picks one of these roles before it picks a colour.
 
-**The Same Sheet Rule.** Every colour has a light and a night value, set in `tokens.css` by a plain `prefers-color-scheme` media query (not `light-dark()`, so Chrome 80 head units still get both). A new colour that exists in only one theme is a bug.
+**The Same Sheet Rule.** Every colour has a light and a night value, set in `tokens.css` by a plain `prefers-color-scheme` media query plus matching `:root[data-theme]` overrides for the Settings choice (not `light-dark()`, so Chrome 80 head units still get both). The browser `theme-color` follows the chosen theme too. A new colour that exists in only one theme is a bug.
 
 ## Typography
 
@@ -241,6 +241,12 @@ Results on the same log axis: an ink bar per zone over a 2px ink baseline; zones
 
 ### A/B Switch
 **Compare control.** Every A/B moment uses one control: two halves (for example Before | After my EQ) in a 2px ink frame. Choosing a half starts playback; only the half that is playing is marked, with an ink underline and a drawn pause icon; pressing it again stops. Keys A and B. A status line says what is playing or that the song is loading.
+
+### Settings, sharing and footer
+- **Settings** is the fourth Toolbox tab: a segmented Auto/Light/Dark control (ink underline marks the choice), Install the app (shown only when the browser offers it, otherwise a one-line how-to), and backup rows: Download a backup, Restore from a backup (outline buttons) and Start over (a link, with a confirm). The Toolbox search hides on this tab.
+- **Share it** is one more export row in Tune my music step 3. A link that cannot be copied appears in a read-only box to copy by hand. Opening a link shows a plain note at the top of step 2 that says Undo brings back your own EQ.
+- **Footer**: one hairline-ruled line on the 1180px column with the privacy promise, a Settings and backup link and the source link. No other chrome.
+- **One left edge**: every page's heading starts on the same 1180px column edge, so tabs never shift the headline sideways.
 
 ## Do's and Don'ts
 
