@@ -124,7 +124,7 @@ calcP($('calcp'));
 
 // three tabs: symptoms, calculators, glossary
 export function toolTab(k) {
-  for (const t of ['sym', 'calc', 'gl']) {
+  for (const t of ['sym', 'calc', 'gl', 'set']) {
     $('tp-' + t).hidden = t !== k;
     $('tt-' + t).setAttribute('aria-selected', t === k);
     $('tt-' + t).className = t === k ? 'on' : '';
