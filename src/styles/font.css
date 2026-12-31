@@ -1,9 +1,10 @@
-/* Archivo variable, Latin subset only: inlined into the single file, so other scripts fall back to system fonts. */
+/* Archivo variable, cut to the characters, widths (100–118%) and weights (400–760) the app uses:
+   about 45 KB, inlined into the single file. Rebuild with scripts/subset-font.sh. */
 @font-face {
   font-family: 'Archivo Variable';
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  src: url(@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2) format('woff2-variations');
+  font-weight: 400 760;
+  font-stretch: 100% 118%;
+  src: url(../assets/archivo-subset.woff2) format('woff2-variations'), url(../assets/archivo-subset.woff2) format('woff2');
 }
