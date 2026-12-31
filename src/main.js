@@ -31,3 +31,8 @@ heat();
 tools();
 paintMap();
 route();
+
+// offline and instant reopen once installed; only over http(s), not when the file is opened from disk
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
