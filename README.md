@@ -34,6 +34,8 @@ While sound plays, a small **now-playing** control in the top bar (above the tab
 - **Share an EQ as a link.** In Tune my music, "Copy a share link" makes a link that opens your EQ for anyone.
 - **Back up your progress.** Progress lives only in your browser. Settings (in the Toolbox) can download a backup, restore it on another device, or start over.
 - **Light, dark or auto theme.** Auto follows your device, so a car's night mode switches it too.
+
+![Settings: theme, install and backup](docs/screenshots/settings.png)
 Your EQ can be imported and exported as Equalizer APO text, or exported as XML for FiiO Control.
 
 ### Phones, car head units and dark mode
