@@ -42,4 +42,11 @@ if (location.protocol.startsWith('http')) {
 }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  // a new release took over in the background: offer a reload instead of waiting for the next visit
+  const hadWorker = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadWorker) return; // the very first install is not an update
+    document.getElementById('update').hidden = false;
+    document.getElementById('updatego').onclick = () => location.reload();
+  });
 }

@@ -63,3 +63,10 @@ test('restoring skips saved values with the wrong shape, so the app cannot break
   const ok = { 'tune.eq': '[{"t":"PK","f":100,"g":-3,"q":1}]', 'tune.p': '{"les":{}}' };
   assert.equal(parseBackup(JSON.stringify({ app: 'learn-audio-tuning', data: ok })).length, 2);
 });
+
+test('a backup from a newer version of the app is refused with a clear reason', () => {
+  const newer = JSON.stringify({ app: 'learn-audio-tuning', version: 2, data: { 'tune.vol': '30' } });
+  assert.throws(() => parseBackup(newer), /newer version/);
+  const old = JSON.stringify({ app: 'learn-audio-tuning', data: { 'tune.vol': '30' } }); // no version: treat as 1
+  assert.deepEqual(parseBackup(old), [['tune.vol', '30']]);
+});

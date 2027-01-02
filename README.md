@@ -123,7 +123,7 @@ Issues and pull requests are welcome. Clearer lesson wording, new repair jobs an
 - The "typical mix" used in song analysis is an approximation, and loudness readings are estimates.
 - The FiiO XML layout is not officially documented. It was tried on a Snowsky Retro Nano. Check the values in FiiO Control after loading, and before listening.
 - Progress is stored in one browser. Clearing its site data removes it, so download a backup from Settings.
-- After a new release, an open or installed copy updates on its next visit.
+- After a new release, an open or installed copy shows "A new version is ready" with a reload button.
 - On a custom Cloudflare domain, keep Rocket Loader, Email Obfuscation and automatic Web Analytics off: they rewrite the page, and the security policy then blocks its script.
 
 ## Hearing safety

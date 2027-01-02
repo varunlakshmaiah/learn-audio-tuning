@@ -215,4 +215,6 @@ input[type='checkbox'] {
 .share-link[hidden] {
   display: none;
 }
-.studio2 h2[id^="ss"] { scroll-margin-top: 76px; }
+.studio2 h2[id^='ss'] {
+  scroll-margin-top: 76px;
+}

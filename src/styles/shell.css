@@ -412,3 +412,13 @@ body {
 .share-note[hidden] {
   display: none;
 }
+.update {
+  margin: 0;
+  padding: 10px max(5vw, 16px);
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--rule-strong);
+  max-width: none;
+}
+.update[hidden] {
+  display: none;
+}
