@@ -54,6 +54,8 @@ export function parseBackup(text) {
     throw Error(NOT_A_BACKUP);
   }
   if (!o || o.app !== APP || typeof o.data !== 'object' || !o.data) throw Error(NOT_A_BACKUP);
+  if ((o.version || 1) > 1)
+    throw Error('This backup was made by a newer version of the app. Reload the page to update, then restore it.');
   const out = [];
   for (const [k, v] of Object.entries(o.data)) {
     if (typeof v !== 'string') throw Error(NOT_A_BACKUP);
